@@ -8,7 +8,9 @@ The purpose of this student-organized workshop is to introduce and familiarize g
 
 If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) or Daniel (daniel.latorre@berkeley.edu) know!
 
-# Schedule (tentative)
+# Schedule
+The schedule is still tentative, but we hope it gives a rough idea of the ground we are planning to cover!
+
 * 8th January (Monday)
     * Basics
         * Objects (vectors, data frames, lists)
