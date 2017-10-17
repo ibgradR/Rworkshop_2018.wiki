@@ -10,4 +10,17 @@ If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) 
 
 # Schedule (tentative)
 * 8th January (Monday)
-** adf
+
+** Basics
+
+*** Objects (vectors, data frames, lists)
+
+*** Indexing
+
+*** Functions
+
+** Data frames
+
+*** Import/export
+
+*** Manipulatin
