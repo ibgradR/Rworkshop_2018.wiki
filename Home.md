@@ -6,21 +6,34 @@ Venue: 4110
 
 The purpose of this student-organized workshop is to introduce and familiarize graduate students with little or no prior programming to the basics of R. Participants should leave with the appropriate skill set to employ commonly-used packages in R and write/troubleshoot their own code.
 
+We believe that practice is the best way to experience the nuances of the language and get comfortable with it. Hopefully, it'll be like riding a bike!
+
 If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) or Daniel know!
 
 # Schedule (tentative)
 * 8th January (Monday)
-
-** Basics
-
-*** Objects (vectors, data frames, lists)
-
-*** Indexing
-
-*** Functions
-
-** Data frames
-
-*** Import/export
-
-*** Manipulatin
+    * Basics
+        * Objects (vectors, data frames, lists)
+        * Indexing
+        * Functions
+        * Basic plotting
+    * Data frames
+        * Import/export
+        * Manipulation
+    * Exercises
+* 9th January (Tues)
+    * Review / practice session
+* 10th January (Wed)
+    * Flow operators (`if`, `else`, `while`, `for`)
+    * Apply, ddply
+    * Statistics
+    * Exercises
+* 11th January (Thurs)
+    * Review / practice sessions
+* 12th January (Fri)
+    * To be confirmed, but possible topics include
+        * Regular expressions
+        * Advanced string manipulation
+        * Advanced plotting
+        * GIS
+        * Phylogenetics
