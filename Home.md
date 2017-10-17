@@ -6,7 +6,7 @@ Venue: 4110
 
 The purpose of this student-organized workshop is to introduce and familiarize graduate students with little or no prior programming to the basics of R. Participants should leave with the appropriate skill set to employ commonly-used packages in R and write/troubleshoot their own code. We believe that practice is the best way to experience the nuances of the language and get comfortable with it. Hopefully, it'll be like riding a bike!
 
-If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) or Daniel (daniel.latorre@berkeley.edu) know!
+If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) or Daniel (daniel.latorre.at.berkeley.edu) know, or fill in the following form https://goo.gl/forms/u9bTxnlFbB8sZfeW2
 
 # Schedule
 The schedule is still tentative, but we hope it gives a rough idea of the ground we are planning to cover!
