@@ -1,14 +1,12 @@
 Welcome to the IB Grad Students R workshop 2018!
 
-Date: 8 - 12th Jan 2017
+Date: 8 - 12th Jan 2018
 Time: 9am - 5pm
 Venue: 4110
 
-The purpose of this student-organized workshop is to introduce and familiarize graduate students with little or no prior programming to the basics of R. Participants should leave with the appropriate skill set to employ commonly-used packages in R and write/troubleshoot their own code.
+The purpose of this student-organized workshop is to introduce and familiarize graduate students with little or no prior programming to the basics of R. Participants should leave with the appropriate skill set to employ commonly-used packages in R and write/troubleshoot their own code. We believe that practice is the best way to experience the nuances of the language and get comfortable with it. Hopefully, it'll be like riding a bike!
 
-We believe that practice is the best way to experience the nuances of the language and get comfortable with it. Hopefully, it'll be like riding a bike!
-
-If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) or Daniel know!
+If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) or Daniel (daniel.latorre@berkeley.edu) know!
 
 # Schedule (tentative)
 * 8th January (Monday)
