@@ -10,6 +10,10 @@ If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) 
 
 # Schedule
 The schedule is still tentative, but we hope it gives a rough idea of the ground we are planning to cover!
+* By 7th January:
+    * Install RStudio: www.rstudio.com
+    * Install the most recent R version
+    * Run Exercise 0
 
 * 8th January (Monday)
     * Basics
