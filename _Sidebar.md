@@ -4,6 +4,6 @@
 * Day 3
 * Day 4
 * Day 5
-* Extra Resources 
+* Extra Resources (e.g. 2017)
 
 [//]: # (e.g. https://github.com/ibgradR/Rworkshop_2017/wiki/Resources)
