@@ -12,8 +12,8 @@ If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) 
 The schedule is still tentative, but we hope it gives a rough idea of the ground we are planning to cover!
 * By 7th January:
     * Install RStudio: www.rstudio.com
-    * Install the most recent R version
-    * Run Exercise 0
+    * Install the most recent R version: https://cran.cnr.berkeley.edu/
+    * Run Exercise 0: (Coming soon!)
 
 * 8th January (Monday)
     * Basics
