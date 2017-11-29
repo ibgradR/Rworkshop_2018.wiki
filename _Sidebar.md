@@ -1,4 +1,5 @@
 * [Home](https://github.com/ibgradR/Rworkshop_2018/wiki)
+* [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0)
 * Day 1
 * [Day 2](https://github.com/ibgradR/Rworkshop_2018/wiki/Day-2)
 * Day 3
