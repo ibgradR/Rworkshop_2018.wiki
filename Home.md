@@ -29,6 +29,7 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
     * Review / practice session
 * 10th January (Wed)
     * Flow operators (`if`, `else`, `while`, `for`)
+    * Writing basic functions
     * Apply, ddply
     * Statistics
     * Exercises
