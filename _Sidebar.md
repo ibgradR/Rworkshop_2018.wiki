@@ -1,7 +1,7 @@
 * [Home](https://github.com/ibgradR/Rworkshop_2018/wiki)
 * [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0)
 * Day 1
-    * Basics
+    * [Basics](https://github.com/ibgradR/Rworkshop_2018/wiki/sybtys)
     * [Dataframes](https://github.com/ibgradR/Rworkshop_2018/wiki/Dataframes)
 * [Day 2](https://github.com/ibgradR/Rworkshop_2018/wiki/Day-2)
 * Day 3
