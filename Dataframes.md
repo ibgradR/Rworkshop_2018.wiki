@@ -1,6 +1,6 @@
 # What is a dataframe?
 
-Dataframes are two-dimensional objects used to store data in rows and columns.  Matrices are also 2D but can only store a single data type (usually numeric).  Dataframes are more flexible and can store multiple data types (numeric, character, logical, etc).  Rows are observations; columns are variables.
+Dataframes are two-dimensional objects used to store data in rows (horizontal) and columns (vertical).  Matrices are also 2D but can only store a single data type (typically of class `numeric`).  Dataframes are more flexible and can store multiple data types (`numeric`, `character`, `logical`, etc), but each column can only .  Rows are observations; columns are variables.
 
 
 # Where do dataframes come from?
