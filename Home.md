@@ -1,7 +1,9 @@
 Welcome to the IB Grad Students R workshop 2018!
 
 Date: 8 - 12th Jan 2018
+
 Time: 9am - 5pm
+
 Venue: 4110
 
 The purpose of this student-organized workshop is to introduce and familiarize graduate students with little or no prior programming to the basics of R. Participants should leave with the appropriate skill set to employ commonly-used packages in R and write/troubleshoot their own code. We believe that practice is the best way to experience the nuances of the language and get comfortable with it. Hopefully, it'll be like riding a bike!
@@ -10,12 +12,13 @@ If you are interested in attending, please let Jun (junyinglim.at.berkeley.edu) 
 
 # Schedule
 The schedule is still tentative, but we hope it gives a rough idea of the ground we are planning to cover!
+
 * By 7th January:
     * Install RStudio: www.rstudio.com
     * Install the most recent R version: https://cran.cnr.berkeley.edu/
     * Run [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0): (Coming soon!)
 
-* 8th January (Monday)
+* 8th January (Mon)
     * Basics
         * Objects (vectors, data frames, lists)
         * Indexing
