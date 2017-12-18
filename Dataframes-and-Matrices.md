@@ -1,14 +1,69 @@
-# What is a dataframe?
+# Introduction
+Dataframes and matrices are two-dimensional objects. As a consequence, they both store data in rows (horizontal) and columns (vertical). Where they differ, however, is the types of data they can store.
 
-Dataframes are two-dimensional objects used to store data in rows (horizontal) and columns (vertical).  Matrices are also 2D but can only store a single data type (typically of class `numeric`).  Dataframes are more flexible and can store multiple data types (`numeric`, `character`, `logical`, etc), but each column can only .  Rows are observations; columns are variables.
+**Matrices** can only store a single data type (e.g., `numeric` or `character`). One source of data that is often represented as a matrix is ecological survey data (e.g., site-by-species).
+
+**Dataframes** serve a different function; each column can store a different data type (`numeric`, `character`, `logical`, etc).
+
+# Matrices
+## Indexing matrices
+Indexing in matrices (like in lists and vectors) is done with square brackets (e.g., `[]`). However, because there are two dimensions, we will have to specify the row and columns. 
+
+Let's create a matrix from scratch to see how this works:
+```R
+# Create a matrix with 3 rows and 3 columns and fill them up with the numbers 1 - 9, starting with the first row
+numMatrix <- matrix(1:9, nrow = 3, ncol = 3)
+
+# Let's take a look. Note how the matrix was filled!
+print(numMatrix)
+
+# We can use the argument "byrow" to specify how we want a matrix to be filled
+numMatrix <- matrix(1:9, nrow = 3, ncol = 3, byrow = TRUE)
+print(numMatrix)
+```
+Let's now try to extract values from this matrix using square brackets. You will now need a comma separator within the square brackets to distinguish between the row and column you want to index. The row index always come before the column index (i.e., yourmatrix[row,column])
+
+## Exercise
+Before running the code, try to predict what R would return to you!
+
+* `numMatrix[1,]`
+* `numMatrix[2]`
+* `numMatrix[1,]`
+* `numMatrix[4,]`
+* `numMatrix[,3]`
+
+## Row and column methods
+R has a number of in-built methods to handle matrices which can be useful. Let's take a look at a couple of them
+
+```R
+rowMeans(numMatrix)
+colSums(numMatrix)
+```
+
+These are convenient functions, but they are essentially of the `apply` family, that is, they are functions that iteratively apply a specified function to each row or column of the matrix. We will be learning more about these sort of functions tomorrow, and learning how to write more complex ones of your own (should we want to do more tasks with our matrix).
+
+
+## Importing a matrix
+There is no good way to import
+
+## Row and column names
+
+
+
+## Exercise
+<- 
+
+
+
+## What is a dataframe?
 
 
 # Where do dataframes come from?
 Dataframes are one of the object types that you will work with most frequently.  They will typically come from one of three sources:
 
-1. Created by you in a script from scratch, from other dataframes, or from other object types
+1. Created in R from scratch
 
-2. Loaded from file (.txt or .csv typically)
+2. Loaded from a file (.txt or .csv typically)
 
 3. Built-in datasets from base R or packages
 
