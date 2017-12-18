@@ -3,13 +3,16 @@
 * Day 1
     * [Basics](https://github.com/ibgradR/Rworkshop_2018/wiki/Basics)
     * [Dataframes](https://github.com/ibgradR/Rworkshop_2018/wiki/Dataframes)
-* [Day 2](https://github.com/ibgradR/Rworkshop_2018/wiki/Day-2)
+* Day 2
+    * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review_1)
 * Day 3
     * Flow operators (if, else, while, for)
+    * Writing basic functions
     * Apply, ddply
     * Statistics
     * Exercises
 * Day 4
+    * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review_2)
 * Day 5
 * Extra Resources (e.g. 2017)
 
