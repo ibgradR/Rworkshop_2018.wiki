@@ -20,17 +20,23 @@ print(numMatrix)
 # We can use the argument "byrow" to specify how we want a matrix to be filled
 numMatrix <- matrix(1:9, nrow = 3, ncol = 3, byrow = TRUE)
 print(numMatrix)
+dim(numMatrix)
 ```
 Let's now try to extract values from this matrix using square brackets. You will now need a comma separator within the square brackets to distinguish between the row and column you want to index. The row index always come before the column index (i.e., yourmatrix[row,column])
 
-## Exercise
-Before running the code, try to predict what R would return to you!
+## Exercise 1
+1. Create a 3 by 4 matrix filled with numbers 1 to 12 by column. Call this matrix `newMatrix`
 
-* `numMatrix[1,]`
-* `numMatrix[2]`
-* `numMatrix[1,]`
-* `numMatrix[4,]`
-* `numMatrix[,3]`
+2. What do you expect to get with the following operators on `newMatrix`? Make your predictions before running any code.
+
+* `newMatrix[1,]`
+* `newMatrix[1:2,]`
+* `newMatrix[,1:3]`
+* `newMatrix[2]`
+* `newMatrix[1,]`
+* `newMatrix[4,]`
+* `newMatrix[,3]`
+
 
 ## Row and column methods
 R has a number of in-built methods to handle matrices which can be useful. Let's take a look at a couple of them
@@ -42,73 +48,36 @@ colSums(numMatrix)
 
 These are convenient functions, but they are essentially of the `apply` family, that is, they are functions that iteratively apply a specified function to each row or column of the matrix. We will be learning more about these sort of functions tomorrow, and learning how to write more complex ones of your own (should we want to do more tasks with our matrix).
 
-
-## Importing a matrix
-There is no good way to import
-
-## Row and column names
-
-
-
-## Exercise
-<- 
-
-
-
-## What is a dataframe?
-
-
-# Where do dataframes come from?
-Dataframes are one of the object types that you will work with most frequently.  They will typically come from one of three sources:
-
-1. Created in R from scratch
-
-2. Loaded from a file (.txt or .csv typically)
-
-3. Built-in datasets from base R or packages
-
-
-## 1. Creating a dataframe from scratch
-
-You can enter data directly in a script, usually using either `scan()` or concatenate `c()`.  Vectors can be stitched together into dataframes using `data.frame()`, `rbind`, or `cbind`.  Matrices and some other object types can be coerced in dataframes using `as.data.frame()`.
-
+One may also add rows and columns to an existing matrix
 ```R
-# scan opens a vector which can then be filled one entry at a time
-# the default separator is whitespace
-> vec1 <- scan()   
-> 4 3 2 1          
-> 
-# Enter a blank line to end scanning                 
+numMatrix <- rbind(numMatrix, c(3,3,3,3))
+numMatrix <- cbind(numMatrix, c(1,1,1,1))
 ```
 
-It's beyond the scope of this section, but `scan()` is a really useful function if you use data that comes in odd or irregular forms, like observations with different numbers of variables or lots of missing entries.
+# Dataframes
+Because data frames
+
+## Creating a data frame from scratch
+You can create a data frame from scratch using data.frame(), by inputting any number of named vectors.
 
 ```R
-> vec2 <- c(1,2,3,4,5,6,7,8,9)  
-# It's more common to enter elements in the concatenate function separated by commas.
+> fruitDatabase <- data.frame(fruit = c("apple", "banana", "blueberry", "bell pepper"),
+                              colors = c("red", "yellow", "blue", "green"),
+                              weights = c(1.2, 3.4, 5.6, 7.8),
+                              yummy = c(TRUE, TRUE, TRUE, FALSE))
 
-> mat1 <- matrix(vec1, nrow=2)  
-# Notice the matrix was filled by columns.  This is R's default convention. 
-
-> mat2 <- matrix(vec2, byrow=T, nrow=3)  
-# We can also fill matrices by rows.
-
-> dat <- as.data.frame(mat2)  
-# Matrices can be coerced into dataframes.
-
+# Alternatively, these vectors may already exist separately
+> fruit <- c("apple", "banana", "blueberry", "bell pepper")
 > colors <- c("red", "yellow", "blue", "green")
 > weights <- c(1.2, 3.4, 5.6, 7.8)
-> yummy <- c(TRUE, FALSE, FALSE, TRUE)
+> yummy <- c(TRUE, TRUE, TRUE, FALSE)
 
-> jellybeans <- data.frame(colors, weights, yummy)  
-# Vectors can be stitched together into dataframes.
+> fruitDatabase <- data.frame(fruit, colors, weights, yummy)  
 ```
 
 Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
-
 ```R
-> jelly5 <- c("yellow", 9.1, TRUE)  
-# We've tried a new jellybean.  It's yellow, heavy, and delicious!
+> rbind("")
 
 > jellybeans <- rbind(jellybeans, jelly5)  
 # Bind it to the bottom of your dataframe.
@@ -117,32 +86,9 @@ Rows and columns can be added to an existing dataframe using `rbind` and `cbind`
 > jellybeans <- cbind(jellybeans, sticky)
 # Bind our new variable sticky to the dataframe.
 ```
+However, ideally, this is not how you would add new data to your data for analysis. We would recommend making edits (new data or correcting wrong entries) directly in the raw file.
 
-You can also merge two dataframes that share entries into a single dataframe.
-
-```R
-> flavors <- c("lemon", "cherry", "raspberry", "apple")
-> jellyflavors <- data.frame(colors, flavors)
-
-> jelly.w.flavors <- merge(jellybeans, jellyflavors)
-```
-
-
-
-**EXERCISE**:  Create a dataframe called "apples" that contains the data below:
-
-| variety | diameter | bruised |
-| --- | --- | --- |
-| mcintosh | 10.2 | FALSE
-| mcintosh | 9.0 | TRUE
-| fuji | 12.2 | TRUE
-| fuji | 12.1 | FALSE
-
-Turn to your neighbor and discuss.  What steps did you take to create this dataframe?  Did you both use the same strategy?  How else could you have approached this task?
-
-
-## 2. Loading a dataframe from a file
-
+## Loading data frames from file
 Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv` to create a dataframe from a file containing a table.  You can use `read.table` to read in comma- or tab-delimited tables, but it's default is tab-delimited.  
 
 By default `read.table` and `read.csv` will interpret strings as factors.  We'll talk a bit more about what this means and how to make sure your strings were read in properly in "Checking out your dataframe" below.  If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can cause errors. Avoid character strings with spaces if possible or save this type of table in a comma-delimited rather than tab-delimited form.  
@@ -177,7 +123,29 @@ Let's try reading in a dataframe together.  Download the seed_production.csv and
 > class(seeds)
 ```
 
-There are many functions for reading other types of files, such as output from SAS or Stata.  The package `foreign` is a good place to start.
+There are many packages and functions for reading other types of files, such as output from SAS or Stata, or even googlesheets!
+
+
+
+
+
+
+
+
+
+You can also merge two dataframes that share entries into a single dataframe.
+
+```R
+> flavors <- c("lemon", "cherry", "raspberry", "apple")
+> jellyflavors <- data.frame(colors, flavors)
+
+> jelly.w.flavors <- merge(jellybeans, jellyflavors)
+```
+
+
+
+
+## 2. Loading a dataframe from a file
 
 
 ## 3. Dataframes from the built-in datasets package or other packages
