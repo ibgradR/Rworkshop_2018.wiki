@@ -55,7 +55,7 @@ numMatrix <- cbind(numMatrix, c(1,1,1,1))
 ```
 
 # Dataframes
-Because data frames
+Because data frames are two-dimensional objects like matrices, many of the same functions are interoperable (e.g., `rbind`, `cbind`, `dim`, `colnames`, `rownames`). However, as each column in a dataframe can hold different kinds of data, one has to be a little bit more cautious when manipulating a dataframe.
 
 ## Creating a data frame from scratch
 You can create a data frame from scratch using data.frame(), by inputting any number of named vectors.
@@ -75,21 +75,22 @@ You can create a data frame from scratch using data.frame(), by inputting any nu
 > fruitDatabase <- data.frame(fruit, colors, weights, yummy)  
 ```
 
-Rows and columns can be added to an existing dataframe using `rbind` and `cbind`.  
-```R
-> rbind("")
-
-> jellybeans <- rbind(jellybeans, jelly5)  
-# Bind it to the bottom of your dataframe.
-
-> sticky <- c(FALSE, FALSE, FALSE, TRUE, FALSE)
-> jellybeans <- cbind(jellybeans, sticky)
-# Bind our new variable sticky to the dataframe.
-```
-However, ideally, this is not how you would add new data to your data for analysis. We would recommend making edits (new data or correcting wrong entries) directly in the raw file.
-
 ## Loading data frames from file
-Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases. You can use `read.table` or `read.csv` to create a dataframe from a file containing a table.  You can use `read.table` to read in comma- or tab-delimited tables, but it's default is tab-delimited.  
+Typically you'll want to load dataframes into R from other sources, like data entry spreadsheets or databases.
+
+To input data into R, your data has to be in a flat text format (unlike spreadsheets which have a lot of extra formatting information), meaning that the tabular format of the data is represented in a simple text file. To preserve the tabular format of the data in such text files, values in individual columns are separated by standardized characters. For example, they may be separated by commas, as is the case in a comma-seperated variable (.csv) file or separated by tabs, as is the case in a tab-delimited (.txt) file.
+
+To ensure that R is able to "interpret" such files properly, one must thus use the right R functions. In this case, we have a comma-separated file and so we can read files in using the `read.csv` function. If you unsure, you can always open up the file in a text editor to see the seperators used.
+
+```R
+setwd("~/Desktop/") # one must tell R where to find the file!
+airbnbChicagoData <- read.csv('airbnb_chicago_0164_2015-10-03.csv')
+```
+
+
+
+http://tomslee.net/airbnb-data-collection-get-the-data
+
 
 By default `read.table` and `read.csv` will interpret strings as factors.  We'll talk a bit more about what this means and how to make sure your strings were read in properly in "Checking out your dataframe" below.  If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can cause errors. Avoid character strings with spaces if possible or save this type of table in a comma-delimited rather than tab-delimited form.  
 
@@ -124,6 +125,20 @@ Let's try reading in a dataframe together.  Download the seed_production.csv and
 ```
 
 There are many packages and functions for reading other types of files, such as output from SAS or Stata, or even googlesheets!
+
+
+## Factors and levels
+Factors are a special class of vector, where the values represent categorical values. Some examples may include  treatments in an experimental study, or species in a comparative study.
+
+Let's take a look at the first column of our fruit database 
+```R
+fruitDatabase[,1]
+```
+
+
+
+
+
 
 
 
