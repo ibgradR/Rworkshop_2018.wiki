@@ -2,7 +2,7 @@
 * [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0)
 * Day 1
     * [Basics](https://github.com/ibgradR/Rworkshop_2018/wiki/Basics)
-    * [Dataframes](https://github.com/ibgradR/Rworkshop_2018/wiki/Dataframes)
+    * [Matrices and Data Frames](https://github.com/ibgradR/Rworkshop_2018/wiki/Dataframes-and-Matrices)
 * Day 2
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review_1)
 * Day 3
