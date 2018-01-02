@@ -80,51 +80,68 @@ Typically you'll want to load dataframes into R from other sources, like data en
 
 To input data into R, your data has to be in a flat text format (unlike spreadsheets which have a lot of extra formatting information), meaning that the tabular format of the data is represented in a simple text file. To preserve the tabular format of the data in such text files, values in individual columns are separated by standardized characters. For example, they may be separated by commas, as is the case in a comma-seperated variable (.csv) file or separated by tabs, as is the case in a tab-delimited (.txt) file.
 
-To ensure that R is able to "interpret" such files properly, one must thus use the right R functions. In this case, we have a comma-separated file and so we can read files in using the `read.csv` function. If you unsure, you can always open up the file in a text editor to see the seperators used.
+To ensure that R is able to "interpret" such files properly, one must thus use the right R functions. In this case, we use the `read.csv` function for comma-seperated files and `read.table` for space-delimited ones. If you unsure, you can always open up the file in a text editor to see the seperators used. 
+
+Why are there different separators? It depends on the data. For example, your data might contain characters such as tabs or spaces that might make a `.txt` file not feasible and unreadable. In these cases, one may want to consider a comma-seperated data format.
+
+Let's see `read.csv` and `read.table` work using some AirBNB data (http://tomslee.net/airbnb-data-collection-get-the-data). You may download them by right clicking the following links and clicking Save As [.txt][.csv]
 
 ```R
 setwd("~/Desktop/") # one must tell R where to find the file!
-airbnbChicagoData <- read.csv('airbnb_chicago_0164_2015-10-03.csv')
+airbnbChicagoData <- read.table('airbnb_chicago_2015-10-03.txt')
+
+# Alternatively, one may simply specify the file path directly.
+airbnbChicagoData <- read.table("~/Desktop/airbnb_chicago_2015-10-03.txt")
 ```
 
-
-
-http://tomslee.net/airbnb-data-collection-get-the-data
-
-
-By default `read.table` and `read.csv` will interpret strings as factors.  We'll talk a bit more about what this means and how to make sure your strings were read in properly in "Checking out your dataframe" below.  If your data contains character strings with spaces (e.g. "Grafton Ridge"), this can cause errors. Avoid character strings with spaces if possible or save this type of table in a comma-delimited rather than tab-delimited form.  
-
-If the first row of your table contains variable names, use the argument `headers=TRUE`.  It is absolutely critical that your variable names contain no spaces!
-
-Let's try reading in a dataframe together.  Download the seed_production.csv and seed_production.txt files from the workshop code tab to the directory you plan to work from.
+That's interesting. Let's look at the documentation for `read.table`
+```R
+?read.table
+```
+Here we see that the default separator for `read.table` seems to be any form of white space, including tabs but we can see that there are a lot of blanks (empty values) in the original file. Perhaps we have to tell `read.table` to specifically search for tabs.
 
 ```R
-> setwd("C:/Users/hmkur/Dropbox/Documents/Berkeley/Rworkshop")  
-# Don't forget to set your working directory!
-
-> seeds <- read.table("seed_production.txt")
-> head(seeds)  # take a look at the first few rows
-# Hmm, doesn't look quite right...
-
-> seeds <- read.table("seed_production.txt", header=T)  
-# Try again with the header argument.
-> head(seeds)  # Hurrah!
-
-> seeds <- read.table("seed_production.csv", header=T)  
-# Does it work for our comma-separated file?
-> head(seeds)  # Yikes!
-
-> seeds <- read.table("seed_production.csv", sep=",", header=T)  
-# Specify the separator.
-> head(seeds)  # Much better!
-
-> seeds <- read.csv("seed_production.csv")  # Or just read it as a csv!
-> head(seeds)
-
-> class(seeds)
+airbnbChicagoData <- read.table("~/Desktop/airbnb_chicago_2015-10-03.txt", sep = "\t")
+airbnbChicagoData
 ```
 
-There are many packages and functions for reading other types of files, such as output from SAS or Stata, or even googlesheets!
+We can then take a look at the data using the `head` and `tail` functions. `head` automatically prints just the first 6 rows of a data frame.
+
+```R
+head(airbnbChicagoData)
+tail(airbnbChicagoData)
+```
+
+Do you notice anything strange? Here is another hair-tearing example of the default in some commonly used R functions. To specify that the first row are actually column names, you will have to use the argument `header=TRUE`. 
+
+```R
+airbnbChicagoData <- read.table("~/Desktop/airbnb_chicago_2015-10-03.txt", sep = "\t", header = TRUE)
+head(airbnbChicagoData)
+```
+It is ideal that your variable names contain no spaces, but let's see how R deals with them!
+
+## Exercise 3
+* Import the .csv version of the same file
+* To the .txt file, add a space to one of the column names and try importing it
+* To the .txt file, add a tab to one of the column names and try importing it
+
+By default `read.table` and `read.csv` will interpret strings as factors.  We'll talk a bit more about what this means and how to make sure your strings were read in properly in "Checking out your dataframe" below.    
+
+## Checking out your dataframe
+So far, we've learnt two basic functions (`head` and `tail`). Because data.frames are two-dimensional objects, they will have some of the same methods as that of matrices (e.g., `dim`, `nrow`, `ncol`).
+
+In addition, there are a bunch of other useful functions such as `str`, which gives the structure of the data frame
+
+```R
+dim(airbnbChicagoData)
+str(airbnbChicagoData)
+```
+
+You can also return a vector of column names in your data frame using the `names`. This will become incredibly useful if you want to use particular columns to subset you data
+
+
+
+
 
 
 ## Factors and levels
