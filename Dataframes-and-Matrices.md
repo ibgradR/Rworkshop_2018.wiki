@@ -22,9 +22,9 @@ numMatrix <- matrix(1:9, nrow = 3, ncol = 3, byrow = TRUE)
 print(numMatrix)
 dim(numMatrix)
 ```
-Let's now try to extract values from this matrix using square brackets. You will now need a comma separator within the square brackets to distinguish between the row and column you want to index. The row index always come before the column index (i.e., yourmatrix[row,column])
+Let's now try to extract values from this matrix using square brackets. You will now need a comma separator within the square brackets to distinguish between the row and column you want to index. The row index always come before the column index (i.e., yourmatrix[row,column]) By convention, when a subscript is left blank, it means 'all,' so `yourmatrix[,4]` would refer to all the rows in column 4, while `yourmatrix[3,]` would refer to all the columns in row 3. Sequences and logical operators can also be used in indices.
 
-## Exercise 1
+**EXERCISE**
 1. Create a 3 by 4 matrix filled with numbers 1 to 12 by column. Call this matrix `newMatrix`
 
 2. What do you expect to get with the following operators on `newMatrix`? Make your predictions before running any code.
@@ -120,12 +120,10 @@ head(airbnbChicagoData)
 ```
 It is ideal that your variable names contain no spaces, but let's see how R deals with them!
 
-## Exercise 3
+**EXERCISE**
 * Import the .csv version of the same file
 * To the .txt file, add a space to one of the column names and try importing it
 * To the .txt file, add a tab to one of the column names and try importing it
-
-By default `read.table` and `read.csv` will interpret strings as factors.  We'll talk a bit more about what this means and how to make sure your strings were read in properly in "Checking out your dataframe" below.    
 
 ## Checking out your dataframe
 So far, we've learnt two basic functions (`head` and `tail`). Because data.frames are two-dimensional objects, they will have some of the same methods as that of matrices (e.g., `dim`, `nrow`, `ncol`).
@@ -133,105 +131,51 @@ So far, we've learnt two basic functions (`head` and `tail`). Because data.frame
 In addition, there are a bunch of other useful functions such as `str`, which gives the structure of the data frame
 
 ```R
+class(airbnbChicagoData)
 dim(airbnbChicagoData)
 str(airbnbChicagoData)
 ```
 
+These are probably the most useful diagnostic functions in your R toolbox! Whenever you are getting any errors of any sort, it is quite often because your input is not in the right format (or typos)
+
 You can also return a vector of column names in your data frame using the `names`. This will become incredibly useful if you want to use particular columns to subset you data
 
-
-
-
-
-
-## Factors and levels
-Factors are a special class of vector, where the values represent categorical values. Some examples may include  treatments in an experimental study, or species in a comparative study.
-
-Let's take a look at the first column of our fruit database 
 ```R
-fruitDatabase[,1]
+> names(airbnbChicagoData)
 ```
 
+There are also functions
+> unique(airbnbChicagoData)
 
+> unique(chickwts$feed)
+> range(chickwts$weight)
 
-
-
-
-
-
-
-
-
-
-
-
-You can also merge two dataframes that share entries into a single dataframe.
-
-```R
-> flavors <- c("lemon", "cherry", "raspberry", "apple")
-> jellyflavors <- data.frame(colors, flavors)
-
-> jelly.w.flavors <- merge(jellybeans, jellyflavors)
+> chickwts[order(chickwts$weight),]
+> chickwts[rev(order(chickwts$weight)),]
+> chickwts[order(chickwts$feed,chickwts$weight),]
 ```
 
+**EXERCISE**: Take a few minutes to explore the AirBnB dataset `airbnbChicagoData`.  How many variables does it contain?  What data types are each variable?  
 
+Sort the dataframe `seeds` from the most seeds to the least seeds.  In the sorted data choose a sample of any 5 values of the variable `Length`.
 
-
-## 2. Loading a dataframe from a file
-
-
-## 3. Dataframes from the built-in datasets package or other packages
-
-The built-in package `datasets` contains many dataframes that can be used to try out functions.  Many other packages also come with dataframes.  To see what dataframes are available from `datasets`:
-
-```R
-> data()
-```
-
-To see all available dataframes (from base and installed packages):
-
-```R
-> data(package = .packages(all.available = T))
-```
-
-You can use a help query to find documentation for built-in datasets:
-
-```R
-> ?iris
-```
 
 
 # Indexing and naming vectors within dataframes
 
-Dataframes are objects and should be assigned names according to the naming conventions we previously dicussed - avoid underscores and hyphens.  
+Dataframes are objects and should be assigned names according to the naming conventions we previously discussed - avoid underscores and hyphens.
 
-In a dataframe, rows and columns are numbered.  Each location in a dataframe is called a cell or element and can be referred to by its numbered coordinates, which are called subscripts or indices and are surrounded by square brackets in the format [row#, column#].  So in our dataframe `jellybeans`, the index `jellybeans[3,4]` would call the element in the 3rd row and 4th column.  
+Similar to matrices, each location in a dataframe is called a cell or element and can be referred to by its numbered coordinates, which are called subscripts or indices and are surrounded by square brackets in the format [row, column].
 
-By convention, when a subscript is left blank, it means 'all,' so `jellybeans[,4]` would refer to all the rows in column 4, while `jellybeans[3,]` would refer to all the columns in row 3.  Sequences and logical operators can also be used in indices.   
-
-```R
-> jellybeans[3,4]
-> jellybeans[3,]
-> jellybeans[,4]
-
-
-```
-
-
-**EXERCISE**:  Use indexing to call columns 3 and 4 of rows 1 through 3.
-
-
-Rows and columns can also be assigned names.
+However, because each column has an associated name, we have an added way by which we can index particular columns in a dataframe. To do this, we use the `$` operator to refer to variables within dataframes.  For example `airbnbChicagoData$neighborhood` will refer to the variable `neighborhood` in the dataframe `airbnbChicagoData`.
 
 ```R
-> rownames(dat) <- c("first", "second", "third")
-> colnames(dat) <- c("col1", "col2", "col3")
-> dimnames(dat) <- list(c("f","s","t"), c("f","s","t"))
+airbnbChicagoData$neighborhood
+airbnbChicagoData$reviews
 ```
 
 The function `attach` allows variables in a dataframe to be called directly by name.  Unfortunately, use of this function can cause serious problems if variable names are duplicated in multiple dataframes.  It is good to know what `attach` does, you'll likely run across it, but avoid using it in your own work.  If you really want to use `attach` you MUST scrupulously `detach` the dataframe when you are finished with it.
 
-Instead, use the `$` operator to refer to variables within dataframes.  For example `jellybeans$colors` will refer to the variable `colors` in the dataframe `jellybeans`.
 
 Many functions also have an argument 'data=' which allows you to specify the dataframe to be used with the function.  We'll see some excellent examples of this in the statistics section on day 3.  You can also use embed your function inside the function `with`.
 
@@ -260,6 +204,50 @@ One cool feature of indices in R is that negative indices can be used to remove 
 
 > datmin <- dat[-1,] # Remove the first row.
 ```
+
+
+
+
+
+
+
+## Factors and levels
+Factors are a special class of vector, where the values represent categorical values. Some examples may include  treatments in an experimental study, or species in a comparative study.
+
+In the case of the AirBnB data, `room_type`, `neighborhood` and `last_modified` were imported as factors. By default `read.table` and `read.csv` will interpret columns that contain any strings as factors. 
+
+```R
+levels(airbnbChicagoData)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+You can also merge two dataframes that share entries into a single dataframe.
+
+```R
+> flavors <- c("lemon", "cherry", "raspberry", "apple")
+> jellyflavors <- data.frame(colors, flavors)
+
+> jelly.w.flavors <- merge(jellybeans, jellyflavors)
+```
+
+
+
+
+
+
+
 
 
 # Checking out your dataframe
