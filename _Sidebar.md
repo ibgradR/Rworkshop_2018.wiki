@@ -14,7 +14,7 @@
 * Day 4
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review_2)
 * Day 5
-    * [ggplot2]
+    * [ggplot2](https://github.com/ibgradR/Rworkshop_2018/wiki/ggplot2)
 * Extra Resources (e.g. 2017)
 
 [//]: # (e.g. https://github.com/ibgradR/Rworkshop_2017/wiki/Resources)
