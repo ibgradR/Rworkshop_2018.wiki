@@ -163,29 +163,29 @@ grape == "red" | grape == 2
 Vectors are one-dimensional collection of objects - just a line of values (each one called an element). You can create vectors using the concatenate function `c()`. All components of the vector must be of the same class, so the entire vector only has one class.
 
 ```R
-> a <- c(3, 6, 15, 20)
-> a
-[1] 3 6 15 20
-> class(a)
+> myVector <- c(1, 2, 3)
+> myVector
+[1] 1 2 3
+> class(myVector)
 [1] "numeric"
-> a*3
-[1] 9 18 45 60
+> myVector*3
+[1] 3 6 9
 ```
 
 Actions you take on vectors (like multiplying by 3) happen recursively — each element is effected in sequence.
 
 ```R
-a > 5
+myVector > 5
 ```
 
 You can add new things to vectors.
 ```R
-> a <- c(a,"thing") # note, we're using a variable to rewrite itself!
-> a
-[1] "3" "6" "15" "20" "thing"
-> class(a)
+> myVector2 <- c(myVector,"thing")
+> myVector2
+[1] "1" "2" "3" "thing"
+> class(myVector)
 [1] "character"
-> a*3
+> myVector*3
 Error in a * 3 : non-numeric argument to binary operator
 ```
 Notice that by adding a different type of data (a string instead of another numeric), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
@@ -193,6 +193,10 @@ Notice that by adding a different type of data (a string instead of another nume
 ### Matrices
 
 Matrices are 2-dimensional vectors. Like vectors, they can only have a single class. We'll explain these in more detail later.
+
+```R
+myMatrix <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9), nrow=3)
+```
 
 ### Arrays
 
@@ -206,6 +210,7 @@ Data frames are matrices where the columns can be different data types (a column
 # a few examples data frames that come with base R
 iris
 mtcars
+myDataFrame <- data.frame(column1 = c("blue","red","green"), column2 = c(1,2,3))
 ```
 
 ### Lists
@@ -213,9 +218,6 @@ mtcars
 Lists are collections of objects.  These objects can be anything.  The point of a list is that it can store together a bunch of different kinds of objects - strings, data frames, more lists, weird specialized objects like model outputs.  If variables are the labeled cardboard boxes you use to find your objects, lists are the garages that store those.
 
 ```R
-myVector <- c(1, 2, 3)
-myMatrix <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9), nrow=3)
-myDataFrame <- data.frame(column1 = c("blue","red","green"), column2 = c(1,2,3))
 myList <- list(myVector, myMatrix, myDataFrame)
 myList
 ```
