@@ -29,7 +29,7 @@ ___
 ``` {R message= FALSE} 
 library(ggplot2)
 ```
-\
+
 ggplot works like a language, but instead of words you, string together different layers to build your plot. Just like any language ggplot has a grammar to make it interpretable. 
 
 Before we can plot the data we need to go over a few terms.
@@ -56,8 +56,8 @@ library(ggplot2)
 We will use the `Orange` data set in base R. Which shows the circumference of 5 orange trees at different ages.   
   
 Let's plot the circumference of trees against their age.
-\
-We start by using `ggplot()` to define the data and how it will be mapped \
+
+We start by using `ggplot()` to define the data and how it will be mapped 
 `aes()` stands for aesthetics
 
 ``` {R eval= FALSE}
@@ -72,7 +72,7 @@ ggplot(data = Orange, mapping= aes(x = age, y = circumference))
 
 We add additional layers using the `+` sign.  
 We need to add a geom, so that we can place some actual marks on our plot.
-\  
+
   
 * Geoms all take the form `geom_xxx`   
     * `geom_point`  
@@ -95,7 +95,7 @@ ggplot(data = Orange, mapping= aes(x = age, y = circumference)) +
 
 
 ```
-\ 
+
 
 **But** we have no idea which points correspond to which trees. 
 Let's assign each tree a different color in a new plot.
@@ -104,12 +104,12 @@ Let's assign each tree a different color in a new plot.
 ggplot(data = Orange, aes(x = age, y = circumference)) + 
   geom_point(aes(color= Tree))
 ```
-\  
+  
 
 Notice how I can have my layers be on a separates line?
 Placing each layer on a separate line can increase the readibility of your code
-\  
-\  
+  
+  
 
 **Variables** it is possible to use variables to save time while making a ggplot. I can save my base `ggplot()` function to a variable, so that I do not have to keep typing it as I make different plots.
 
@@ -119,11 +119,8 @@ orange.plot <- ggplot(data = Orange, aes(x = age, y = circumference))
 
 ```
 
-\  
-\  
-\  
 **EXERCISE** What happens when you run these commands?
-\  
+
 
 ``` {R eval= FALSE}
 # 1
@@ -135,9 +132,9 @@ orange.plot +
   geom_point(color= "purple")
 
 ```
-\  
+
 Anytime you specify an aesthetic characteristic outside the `aes()` command, ggplot will apply that quality to all marks in that particular geom. The size of points is something that we usually want to apply globally, but sometimes we might want it to relate to the variables.
-\  
+
 
 **EXERCISE** What does the `size` command do in each of these plots?
 ``` {R eval= FALSE}
@@ -156,7 +153,7 @@ orange.plot +
   geom_point(aes(color= Tree, size= 3))
 
 ```
-\  
+
 We can continue to build our plot with more layers. Let's add lines to connect the points that belong to each tree. Let's make the size of our points so they are easier to see too.
 
 ``` {R}
@@ -177,12 +174,12 @@ orange.plot.group +
   geom_line()
 ```
 
-\  
+
 **Much better** 
-\  
+
 What happens if you switch the order of the `geom_point()` and `geom_line()` layers?
 How could we get the color of the lines to match the `Tree`?  
-\  
+  
 
 #### EXERCISE: Building your own plot  
 
@@ -194,24 +191,15 @@ Build a scatter plot (`geom_point`) of y= Sepal.Width and x= Sepal.Length with e
 head(iris)
 
 ```
-
-\  
-\  
-\  
-\  
-
-***
-\  
+  
 ``` {R echo= FALSE}
 ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
   geom_point(aes(color= Species, shape= Species), size= 3) 
 ```
 
-\
-\
 Now we will see how to use the same data and make a more complicated plot. 
 Here will be our end result, so lets work through how to build this figure.
-\
+
 ```{R echo= FALSE}
 # Define data and positionings
 iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
@@ -237,7 +225,6 @@ iris.plot +
         legend.background = element_rect(color = "black"))
 ```
 
-
 #### Adding trendlines
 `geom_smooth` will plot linear regression lines on your data, as well as non-linear smoothing lines. This is a helpful way to aid your eye in seeing the patterns in your data, think of these as qualitative. They should not be a substitute for a formal statistical test.
 
@@ -259,8 +246,7 @@ iris.plot +
   geom_point(aes(color= Species, shape= Species), size= 3) + 
     geom_smooth(aes(color= Species, fill= Species, group= Species), size= 0.75,  method= "lm", alpha= 0.2)
  ```
-\  
-\  
+
 
 ```{R eval= FALSE} 
  ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
@@ -276,18 +262,18 @@ iris.plot +
 #### Customization using `scales`  
 
 This is our first introduction to ggplots use of scales. Scales exemplify the grammar of graphics. You will see a set of rules and conventions consistently applied to a variety of commands and functions.
-\
+
 Scales associate values in your data to values within a given aesthetic characteristic (e.g. `shape`, `color`, etc.).
-Your data are most likely either continuous or discrete, and aesthetics are also continuous or discrete.\
-\
+Your data are most likely either continuous or discrete, and aesthetics are also continuous or discrete.
+
 Scales have a constant naming convention:   
-\
+
 first `scale_`,    
-then the name of the aesthetic `scale_color`, \
-then type of data `scale_color_discrete()`\
+then the name of the aesthetic `scale_color`, 
+then type of data `scale_color_discrete()`
 This applies to all aesthetics: shape, color, fill, size, x, y, linetype
-\
-\
+
+
 There are a few arguments common to all scales:
 
 * **name**: the label that will appear on the axis or legend
@@ -311,7 +297,7 @@ There are a few arguments common to all scales:
     * if the same variables are used with more than one aesthetic, then ggplot will merge the legends together
 * the `breaks` argument in `scale_xx_xx()` commands determine how to draw the keys
 * All merged legends must have the same `name` in the `scale_xx_xx()` command
-\
+
 
 ``` {R}
 # Breaks= what  appears on the axis or legend
@@ -326,11 +312,11 @@ ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) +
   scale_x_continuous(limits= c(4, 6)) +
   scale_color_hue(name= "Iris Species", limits= "setosa")
 ```
-\
-\
-There is also an option to make manual scales `scale_color_manual`, which allows you to create your own discrete scale using the `values` argument.\
+
+
+There is also an option to make manual scales `scale_color_manual`, which allows you to create your own discrete scale using the `values` argument.
 `scale_color_manual(values= c("white", "orange", "purple"))`
-\
+
 
 Shapes can also be customized using `scale_shape_manual`
 
@@ -339,9 +325,6 @@ Shapes can also be customized using `scale_shape_manual`
 
 
 
-      
-
-\
 ```{R echo= FALSE}
 d=data.frame(p=c(0:25))
 ggplot() +
@@ -359,8 +342,7 @@ ggplot() +
 * Use `scale_xxx_manual` commands to adjust the colors to match the black, red, and blue of the following plot. The point, lines, and std. error ribbon should all be the same colors.
 * Change the shapes of the points
 * Use the 'names' argument to change the legend title to also match the plot
-\
-\
+
 ```{R echo= FALSE}
 iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
 species.colors <- c("black", "red", "blue")
@@ -383,7 +365,7 @@ Making variables for your ggplots can save time and help you organize your plots
 * It is common for people to assign their `ggplot()` command to a variable, then add layers onto that variable.
 * You can also assign information that will be used on multiple layers in your plots to a variable, then when you need to change that information. You can change your variable once, rather than changing the information on each layer.
 * If a layer has many arguments and is becoming long, you can split it up over multiple lines. This will increase the readibility of your code. Hitting cmd-i, will auto align the lines.
-\
+
 ```{R eval= FALSE}
 iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
 species.colors <- c("black", "red", "blue")
@@ -399,13 +381,10 @@ iris.plot +
   scale_shape_manual(name= legend.title, values= species.shapes)
 
 ```
-\
+
 
 **Task 3**    
 Recode your ggplot with variables to simplify and streamline your ggplot
-\
-\
-
 
 ### Customizing axes
 
@@ -424,10 +403,10 @@ Other commands are also available if you just want to modify some specifics
 `labs(x= "?", y="?")`: modify the axis names  
 `ylim(min, max)`: modify only the y axis limits  
 `xlim(min, max)`: modify only the x axis limits  
-\
+
 **Task 4**
 Update the axis name to match the plot below
-\  
+
 
 ```{R echo= FALSE}
 iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
@@ -444,7 +423,6 @@ iris.plot +
   scale_shape_manual(name= legend.title, values= species.shapes)
 ```
 
-\  
 
 ```{R eval= FALSE}
   labs(x= "Sepal Length (cm)", y= "Sepal Width (cm)") +
@@ -466,7 +444,7 @@ To ggplot, themes are all the non-data elements of a plot. And consist of two co
 
 The theme is modified using a nested syntax with the `theme()` function. You can then string together as many theme elements as you desire, each one separated by a comma.    
 `theme(axis.text = element_text(size= 20), panel.background = element_rect(color= "white"))`
-\  
+
 There are also several pre-loaded theme functions that can be called
 
 * `theme_grey()` (the default theme)
@@ -474,13 +452,13 @@ There are also several pre-loaded theme functions that can be called
 * `theme_classic()`: no grid lines
 * and more
   
-\  
+
 It is possible to call an pre-loaded theme and then alter it further by adding an additional `theme()` layer.  
 
 `myplot + theme_bw() + theme(legend.position = "top")`    
 
 You can also save your own custom themes as their own variable, then add the new variable to your ggplot    
-\  
+
 
 ```{R eval= FALSE}
 # Create custom theme
@@ -489,16 +467,15 @@ my.theme <- theme(axis.text = element_text(size= 20),
 
 # Add new theme to plot
 my.plot + geom_point() + my.theme
-```
-\    
+```    
 
 The command `base_size` is a quick convenient way to increase the font size of all text in your plots. This is helpful in preparing figures for PPT presentations  
 `myplot + theme_bw(base_size= 22)`  
-\   
+  
   
 There are many theme elements and the ggplot website has excellent documentation for modifying themes:  
 http://docs.ggplot2.org/dev/vignettes/themes.html  
-\  
+ 
 
 ```{R}
 orange.plot.group + 
@@ -506,9 +483,6 @@ orange.plot.group +
   geom_line(aes(color= Tree)) +
   theme(axis.text.x = element_text(angle = 45))
 ```
-\  
-\
-\
 
 **Task 5**
 Change the theme from the default theme to match the plot below. After each step below, re-generate the plot so you can see how the theme changes.  
@@ -526,19 +500,14 @@ Change the theme from the default theme to match the plot below. After each step
         legend.background = element_rect(color = "black"))
 
 ```
-\
-\
 
 The plot looks quite different. There are many different ways to change themes, now that you are familiar with the basic syntax your options are limitless!
-\
-\
-\
 
 
 #### We are finished!  
 
 #### Your code and plot should now look something like this:
-\
+
 ```{R}
 # Define data and positionings
 iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
@@ -564,8 +533,6 @@ iris.plot +
         legend.position = c(0.85, 0.85), 
         legend.background = element_rect(color = "black"))
 ```
-\
-\
 
 
 #### ggplot vs. base R graphics
@@ -601,7 +568,6 @@ abline(fit.setosa, col= "black", lwd= 2)
 abline(fit.versicolor, col= "red", lwd= 2)
 abline(fit.virginica, col= "blue", lwd= 2)
 ```
-\
 
 
 #### Saving plots 
@@ -642,7 +608,7 @@ iris.plot +
   facet_grid(. ~ Species) + 
   theme_bw(base_size = 20)
 ```
-\  
+
 
 * `facet_grid` arguments
     * Creates a 2-dimensional grid of facets based on the variables you assign
@@ -650,16 +616,15 @@ iris.plot +
     * `facet_grid(. ~ Species)`: single row, `Species` variable as multiple columns
     * `facet_grid(Species ~ .)`: single column, `Species` variable as multiple rows
     * `facet_grid(Species ~ another variable)`: `Species` as rows, another variable as columns
-\    
+
 
 * `facet_wrap` arguments
     * takes a 1d vector and wraps it into 2 dimensions.
     * This is helpful if you have a variable with many levels and you want to specify the number of rows and columns in your plot
     * `facet_wrap(~ Species, nrow= ?, ncol= ?)`: you specify a single variable, always preceded by a `~`, then define the rows and columns for the wrap.
    
-\  
-To practice faceting we will use fuel efficency data (`mpg3`) from the EPA based on number of cylinders (`cyl`) in the car and the type of drive train (`drv`) front wheel drive (`"f"`) and 4wd (`"4"`).
-\  
+
+To practice faceting we will use fuel efficency data (`mpg3`) from the EPA based on number of cylinders (`cyl`) in the car and the type of drive train (`drv`) front wheel drive (`"f"`) and 4wd (`"4"`).  
 
 ```{R}
 mpg2 <- as.data.frame(subset(mpg, cyl != 5 & drv %in% c("4", "f")))
@@ -689,11 +654,8 @@ head(mpg3)
    * Facet labels are called strips. Use `theme(strip.background = element_rect())` to change the color and fill. Pick any color combinations you like.
 5. Remove the `cyl` legend using the `guide= FALSE` argument inside a `scale_xx_xx` function. You need to figure out which scale function to use.  
 
-\  
 Your plot should look something like this:
-\  
-\  
-\  
+
 
    
 ```{R}
@@ -707,20 +669,16 @@ mpg.plot +
   theme(strip.background = element_rect(fill = "white", color= "black"))
 ```
 
-\  
-
 ### Bar plots and histograms
 
 Bar plots are used for showing counts of things, the ggplot function is   `geom_bar()`
-\  
+ 
 
 When making a bar plot, `geom_bar()` can either plot the count of whatever variable you specify in the x-axis, or an actual value specified in the y-axis this is controlled using the `stat` argument  
 
 * `stat= "count"`: plots counts of the variable in the x-axis, the y value is left empty
     * this is the default if `stat` is not specified
 * `stat= "identity`": plots the value specified in the y-axis
-
-\  
 
 ```{R message= FALSE}
 ## Create datasets to demonstrate stat bin/identity for geom_bar()
@@ -749,7 +707,6 @@ bar.plot1 + geom_bar() + theme_bw(base_size= 22)
 
 ```
 
-\  
 In other situations we may know the count of the data, and we want to feed it directly to ggplot, in that case we also define a y value
 
 ```{R}
@@ -805,10 +762,8 @@ wpl.bar.plot +
 
 ```
 
-\  
-
 **Histograms** can  be made with `geom_histogram` defining only x-axis variable in `aes()`. The x-axis variable must be continuous, otherwise for discrete variables use `geom_bar(stat= "count")`.  
-\  
+ 
 
 **Task 8**  
 
@@ -839,7 +794,6 @@ chick.wt <- ddply(ChickWeight[which(ChickWeight$Time == 21), ], .(Diet), summari
 head(chick.wt)
 ```
 
-\  
 
 To use `geom_error bar` first plot the mean value using a different `geom_xx` layer. Then you specify the range of the errorbars within the `geom_errorbar(aes(ymin= ?, ymax= ?))`layer.  
 ```{R}
@@ -852,7 +806,6 @@ errorbar.plot +
   theme_bw(base_size = 20)
 ```
 
-\  
 
 ### Conclusion
 
