@@ -1,4 +1,4 @@
-= ggplot 2
+#  ggplot 2
 
 This module will introduce the plotting package ggplot2. Base R is good for quick visualizations, but for most public purposes, PPTs and publications, you will want to use a visualization package. The most common package for R is ggplot2.
 
