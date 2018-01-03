@@ -2,10 +2,7 @@
 
 This module will introduce the plotting package ggplot2. Base R is good for quick visualizations, but for most public purposes, PPTs and publications, you will want to use a visualization package. The most common package for R is ggplot2.
 
-See the pdf file <Rworkshop2018_ggplot2.pdf> for the complete Rcode and figure output for this module. The wiki only shows the R-code, but not the figures.
-
-
-== Plotting in base R
+## Plotting in base R
 
 The basic plotting function is `plot()`, which takes a formula `plot(y ~ x)` or explicit definitions of the x and y axis `plot(x= , y= )`. The inputs can be vectors or columns in a data frame. If columns in a data frame, then the data frame must also be defined, `plot(y ~ x, data= ?)`. Let's make some plots with `CO2` data frame, which shows different CO2 uptake rates for plants.
 
@@ -23,13 +20,16 @@ plot(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
 lines(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
 ```
 
-== ggplot: the grammar of graphics
+___
 
 
-```{R message= FALSE} 
+## ggplot: the grammar of graphics
+
+
+``` {R message= FALSE} 
 library(ggplot2)
 ```
-
+\
 ggplot works like a language, but instead of words you, string together different layers to build your plot. Just like any language ggplot has a grammar to make it interpretable. 
 
 Before we can plot the data we need to go over a few terms.
@@ -43,19 +43,21 @@ These define the visual qualities (i.e. aesthetics) of the geoms on the plot
 - position, size, color, fill, linetype.
   
 We will start with the `Orange` dataset. 
-
-```{R}
+``` {R eval= F}
 head(Orange)
-```
 
+# install.packages(ggplot2)
+library(ggplot2)
 
-== Building a ggplot
+```  
+
+## Building a ggplot
 
 We will use the `Orange` data set in base R. Which shows the circumference of 5 orange trees at different ages.   
   
 Let's plot the circumference of trees against their age.
-
-We start by using `ggplot()` to define the data and how it will be mapped 
+\
+We start by using `ggplot()` to define the data and how it will be mapped \
 `aes()` stands for aesthetics
 
 ``` {R eval= FALSE}
@@ -70,7 +72,7 @@ ggplot(data = Orange, mapping= aes(x = age, y = circumference))
 
 We add additional layers using the `+` sign.  
 We need to add a geom, so that we can place some actual marks on our plot.
-
+\  
   
 * Geoms all take the form `geom_xxx`   
     * `geom_point`  
@@ -93,7 +95,7 @@ ggplot(data = Orange, mapping= aes(x = age, y = circumference)) +
 
 
 ```
-
+\ 
 
 **But** we have no idea which points correspond to which trees. 
 Let's assign each tree a different color in a new plot.
@@ -102,10 +104,12 @@ Let's assign each tree a different color in a new plot.
 ggplot(data = Orange, aes(x = age, y = circumference)) + 
   geom_point(aes(color= Tree))
 ```
-  
+\  
 
 Notice how I can have my layers be on a separates line?
 Placing each layer on a separate line can increase the readibility of your code
+\  
+\  
 
 **Variables** it is possible to use variables to save time while making a ggplot. I can save my base `ggplot()` function to a variable, so that I do not have to keep typing it as I make different plots.
 
@@ -115,8 +119,11 @@ orange.plot <- ggplot(data = Orange, aes(x = age, y = circumference))
 
 ```
 
+\  
+\  
+\  
 **EXERCISE** What happens when you run these commands?
-  
+\  
 
 ``` {R eval= FALSE}
 # 1
@@ -128,9 +135,9 @@ orange.plot +
   geom_point(color= "purple")
 
 ```
-  
+\  
 Anytime you specify an aesthetic characteristic outside the `aes()` command, ggplot will apply that quality to all marks in that particular geom. The size of points is something that we usually want to apply globally, but sometimes we might want it to relate to the variables.
-  
+\  
 
 **EXERCISE** What does the `size` command do in each of these plots?
 ``` {R eval= FALSE}
@@ -149,7 +156,7 @@ orange.plot +
   geom_point(aes(color= Tree, size= 3))
 
 ```
-
+\  
 We can continue to build our plot with more layers. Let's add lines to connect the points that belong to each tree. Let's make the size of our points so they are easier to see too.
 
 ``` {R}
@@ -170,14 +177,14 @@ orange.plot.group +
   geom_line()
 ```
 
-
+\  
 **Much better** 
- 
+\  
 What happens if you switch the order of the `geom_point()` and `geom_line()` layers?
 How could we get the color of the lines to match the `Tree`?  
-  
+\  
 
-=== EXERCISE: Building your own plot  
+#### EXERCISE: Building your own plot  
 
 Look at the the 'iris' dataset. This is a dataset of leaf measurements for 3 different species of iris.
 
@@ -188,17 +195,23 @@ head(iris)
 
 ```
 
+\  
+\  
+\  
+\  
+
 ***
-  
+\  
 ``` {R echo= FALSE}
 ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
   geom_point(aes(color= Species, shape= Species), size= 3) 
 ```
 
+\
+\
 Now we will see how to use the same data and make a more complicated plot. 
 Here will be our end result, so lets work through how to build this figure.
-
-
+\
 ```{R echo= FALSE}
 # Define data and positionings
 iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
@@ -225,7 +238,7 @@ iris.plot +
 ```
 
 
-===  Adding trendlines
+#### Adding trendlines
 `geom_smooth` will plot linear regression lines on your data, as well as non-linear smoothing lines. This is a helpful way to aid your eye in seeing the patterns in your data, think of these as qualitative. They should not be a substitute for a formal statistical test.
 
 
@@ -246,7 +259,8 @@ iris.plot +
   geom_point(aes(color= Species, shape= Species), size= 3) + 
     geom_smooth(aes(color= Species, fill= Species, group= Species), size= 0.75,  method= "lm", alpha= 0.2)
  ```
-
+\  
+\  
 
 ```{R eval= FALSE} 
  ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
@@ -259,19 +273,21 @@ iris.plot +
 
 
 
-===  Customization using `scales`  
+#### Customization using `scales`  
 
 This is our first introduction to ggplots use of scales. Scales exemplify the grammar of graphics. You will see a set of rules and conventions consistently applied to a variety of commands and functions.
-
+\
 Scales associate values in your data to values within a given aesthetic characteristic (e.g. `shape`, `color`, etc.).
-Your data are most likely either continuous or discrete, and aesthetics are also continuous or discrete.
+Your data are most likely either continuous or discrete, and aesthetics are also continuous or discrete.\
+\
 Scales have a constant naming convention:   
-
+\
 first `scale_`,    
-then the name of the aesthetic `scale_color`, 
-then type of data `scale_color_discrete()`
+then the name of the aesthetic `scale_color`, \
+then type of data `scale_color_discrete()`\
 This applies to all aesthetics: shape, color, fill, size, x, y, linetype
-
+\
+\
 There are a few arguments common to all scales:
 
 * **name**: the label that will appear on the axis or legend
@@ -295,7 +311,7 @@ There are a few arguments common to all scales:
     * if the same variables are used with more than one aesthetic, then ggplot will merge the legends together
 * the `breaks` argument in `scale_xx_xx()` commands determine how to draw the keys
 * All merged legends must have the same `name` in the `scale_xx_xx()` command
-
+\
 
 ``` {R}
 # Breaks= what  appears on the axis or legend
@@ -361,7 +377,7 @@ iris.plot +
 ```
 
 
-===  Variables and ggplot  
+#### Variables and ggplot  
 Making variables for your ggplots can save time and help you organize your plots.  
 
 * It is common for people to assign their `ggplot()` command to a variable, then add layers onto that variable.
@@ -391,7 +407,7 @@ Recode your ggplot with variables to simplify and streamline your ggplot
 \
 
 
-===  Customizing axes
+### Customizing axes
 
 Axis components include:
 
@@ -436,7 +452,7 @@ iris.plot +
 ```
 
 
-=== Themes
+### Themes
 
 To ggplot, themes are all the non-data elements of a plot. And consist of two components:
 
@@ -552,7 +568,7 @@ iris.plot +
 \
 
 
-== ggplot vs. base R graphics
+#### ggplot vs. base R graphics
 
 Here is that same plot generated with base R graphics. Way more code and it still doesn't look as good. (I eventually got tired of figuring out how to further customize the plot)
 
@@ -588,7 +604,7 @@ abline(fit.virginica, col= "blue", lwd= 2)
 \
 
 
-===  Saving plots 
+#### Saving plots 
 
 Arguments for `ggsave()`  
 
@@ -612,7 +628,7 @@ ggsave(our.plot, filename= "RWorkshopPlot.pdf", width= 7, height= 5, units= "in"
 You can also use the export tab in the RStudio graphics window to save plots
 
 
-===  Faceting
+### Faceting
 
 Ggplot allows you to break up your data into differen subsets and then plot these subsets together. This called faceting, and is also known as latticing. This is a powerful way to detect patterns among subsets of your data, however it is designed to be used on subsets that share a common scale.
 
@@ -693,7 +709,7 @@ mpg.plot +
 
 \  
 
-===  Bar plots and histograms
+### Bar plots and histograms
 
 Bar plots are used for showing counts of things, the ggplot function is   `geom_bar()`
 \  
@@ -806,7 +822,7 @@ ggplot(data= faithful, aes(x= waiting)) +
   theme_bw(base_size= 20)
 ``` 
 
-=== Plotting Errorbars
+### Plotting Errorbars
 
 Error bars can be plotted with `geom_errorbar`. First you need to have a data frame where the min and max of the error bar are already calculated. In this example we will be plotting the standard error of chicken weights across 4 different diets.
 
@@ -838,7 +854,7 @@ errorbar.plot +
 
 \  
 
-===  Conclusion
+### Conclusion
 
 This should give you a strong foundation to make plots using ggplot. You are now equipped to read the help documentation and explore additional ggplot capabilities. 
 
