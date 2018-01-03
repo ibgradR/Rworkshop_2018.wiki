@@ -41,11 +41,9 @@ These define the visual qualities (i.e. aesthetics) of the geoms on the plot
 - position, size, color, fill, linetype.
   
 We will start with the `Orange` dataset. 
+
 ``` {R eval= F}
 head(Orange)
-
-# install.packages(ggplot2)
-library(ggplot2)
 ```  
 
 
