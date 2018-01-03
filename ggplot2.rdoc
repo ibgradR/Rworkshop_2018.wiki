@@ -2,6 +2,8 @@
 
 This module will introduce the plotting package ggplot2. Base R is good for quick visualizations, but for most public purposes, PPTs and publications, you will want to use a visualization package. The most common package for R is ggplot2.
 
+See the pdf file <Rworkshop2018_ggplot2.pdf> for the complete Rcode and figure output for this module. The wiki only shows the R-code, but not the figures.
+
 
 == Plotting in base R
 
