@@ -31,8 +31,10 @@ You can manipulate variables.
 [1] 10
 ```
 
-> ### PRO TIP
-> Typing out `<-` every time is slow, but there is a shortcut in R. Just type `option+dash` and R will automatically write out an arrow wit spaces on either side.
+
+### PRO TIP
+Typing out `<-` every time is slow, but there is a shortcut in R. Just type `option+dash` and R will automatically write out `<-` complete with spaces on either side. Start getting in the habit right now, and save time forever!
+
 
 **Namespace Violations** Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.  Examples include: `c`, `T`, `F`, and `NA`.
 
