@@ -1,5 +1,7 @@
 # Plotting in base R
 
+See the file Rworkshop2018_basicRplot.pdf for the R code and figure output.
+
 The basic plotting function is `plot()`, which takes a formula `plot(y ~ x)` or explicit definitions of the x and y axis `plot(x= , y= )`. The inputs can be vectors or columns in a data frame. If columns in a data frame, then the data frame must also be defined, `plot(y ~ x, data= ?)` or `plot(dataframe$y ~ dataframe$x)`. Let's make some plots with `CO2` data frame, which shows different CO2 uptake rates for plants.
 
 ```{R}
@@ -79,7 +81,7 @@ pairs(iris)
 ##  Using plot with different R objects
 
 More complex objects can also be plotted using `plot` and many package developers will use `plot` to work with different R objects.
-\
+
 
 ### Statistical models
 We can make a linear regression of our eruptions vs. waiting. Using `plot` on the statistical model automatically generates 4 plots to help evaluation of the model
