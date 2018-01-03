@@ -23,9 +23,22 @@ R Studio is a user interface for R that provides more graphical features.  When 
 * **Environment and History** (top right): an easy way to see all the R objects you've created and stored
 * **Plots, Files, Packages, and Help** (bottom right): where you can view plots and help screens that you generate
 
+## R Console
+
+The console works like a calculator. You type something in, hit enter, and receive a response.
+
+Let's try some basics. You can use simple arithmetic operators you are already familiar with.
+`+` for addition
+`-` for subtraction
+`*` for multiplication
+`/` for division
+`^` for exponents
+
+
+
 ## The Script
 
-Scripts are the workhorses of R and where you will spend most of your time working. A script is a series of commands that is executed by R to achieve author's goals.
+A script is a document composed of a series of commands that is executed by R to achieve author's goals. Scripts are the workhorses of R and where you will spend most of your time working. In contrast to working directly in the console, scripts allow you to iteratively edit and work with the code until you get the desired result.
 * In R, scripts are saved as .R files
 * You can open and save them like any other file on your computer
 * You can access other scripts within a script by using the `source()` command
