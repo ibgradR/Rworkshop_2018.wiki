@@ -1,3 +1,5 @@
+[To continue with the basics, you need to know that functions perform actions. Function names can be recognized by the parentheses that follow them: functionName(). We will go into much more detail over functions in a little bit.]
+
 ## What is a variable?
 
 Variables are the names you assign objects to.  They hold information and, just like variables in formulas (e.g., the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
@@ -44,10 +46,11 @@ Typing `option+dash` in R will automatically write out `<-` complete with spaces
 
 > The entities that R creates and manipulates are known as objects. These may be variables, arrays of numbers, character strings, functions, or more general structures built from such components. 
 
-Question: Which is the object and which is the variable?
-```R
-> location <- "berkeley"
-```
+These are some common types of objects you will encounter:
+* Vectors
+* Matrices
+* Data Frames
+* Functions
 
 ## Modes and classes
 
@@ -61,7 +64,10 @@ In the simplest cases, an object's mode is also its class.  Other classes can ex
 
 The type of object you are working with affects what functions can be performed on them. `2 + 2` means something to R, but `2 + "2"` does not. You can always use the function `class()` to discover what type of data you are working with.
 
-Two simple functions will help us explore different classes of objects: `is.xxx()` where xxx is a class and `class()`.
+These simple functions will help us explore different classes of objects: 
+* `is.xxx()` where xxx is a class. This function asks: Is the object of class xxx?
+* `class()` asks: What class is this object?
+* `as.xxx()` can sometimes be used to coerce an object into a new class (but only if it follows certain rules).
 
 Try these functions:
 ```R
@@ -70,6 +76,7 @@ Try these functions:
 > class("two")
 > class(is.numeric("two")) # a function inside of another function!
 ```
+
 
 ### Numeric
 
@@ -91,7 +98,7 @@ Example: "cat", "apple", "A sentence or something", "U.arctos"
 ```R
 class(grape)
 
-grapeChar <- as.character(grape) # coerce grape the number into a string which we'll store in grapeChar
+grapeChar <- as.character(grape) # coerce grape the number into a string which we'll store in the variable grapeChar
 
 grapeChar
 class(grapeChar)
@@ -153,7 +160,7 @@ grape == "red" | grape == 2
 
 ### Vectors
 
-Vectors are one-dimensional collection of objects - just a line of values (each one called an element). You can create vectors using the concatenate function `c()`.
+Vectors are one-dimensional collection of objects - just a line of values (each one called an element). You can create vectors using the concatenate function `c()`. All components of the vector must be of the same class, so the entire vector only has one class.
 
 ```R
 > a <- c(3, 6, 15, 20)
@@ -165,7 +172,7 @@ Vectors are one-dimensional collection of objects - just a line of values (each 
 [1] 9 18 45 60
 ```
 
-Actions you take on vectors (like multiplying by 3) happen recursively - each element is effected in sequence.
+Actions you take on vectors (like multiplying by 3) happen recursively — each element is effected in sequence.
 
 ```R
 a > 5
@@ -185,7 +192,7 @@ Notice that by adding a different type of data (a string instead of another nume
 
 ### Matrices
 
-Matrices are 2-dimensional vectors.
+Matrices are 2-dimensional vectors. Like vectors, they can only have a single class. We'll explain these in more detail later.
 
 ### Arrays
 
@@ -205,6 +212,14 @@ mtcars
 
 Lists are collections of objects.  These objects can be anything.  The point of a list is that it can store together a bunch of different kinds of objects - strings, data frames, more lists, weird specialized objects like model outputs.  If variables are the labeled cardboard boxes you use to find your objects, lists are the garages that store those.
 
+```R
+myVector <- c(1, 2, 3)
+myMatrix <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9), nrow=3)
+myDataFrame <- data.frame(column1 = c("blue","red","green"), column2 = c(1,2,3))
+myList <- list(myVector, myMatrix, myDataFrame)
+myList
+```
+
 ## Indexing
 
 The function `str()` is great for exploring the structure and dimensions of your variables.
@@ -215,7 +230,7 @@ Vectors are 1-dimensional - you need one piece of information (index) to locate 
 
 ```R
 # build a vector called ten storing the values 1 through 10
-ten <- c(1,2,3,4,5,6,7,8,9,10)
+ten <- c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
 
 # another way to do this is
 ten <- c(1:10) ## this is a little shortcut to generate a sequence of numbers
