@@ -24,7 +24,7 @@ lines(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
 == ggplot: the grammar of graphics
 
 
-``` {R message= FALSE} 
+```{R message= FALSE} 
 library(ggplot2)
 ```
 
@@ -42,9 +42,9 @@ These define the visual qualities (i.e. aesthetics) of the geoms on the plot
   
 We will start with the `Orange` dataset. 
 
-``` {R eval= F}
+```{R}
 head(Orange)
-```  
+```
 
 
 == Building a ggplot
