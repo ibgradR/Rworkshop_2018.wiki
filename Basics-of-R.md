@@ -27,13 +27,19 @@ R Studio is a user interface for R that provides more graphical features.  When 
 
 The console works like a calculator. You type something in, hit enter, and receive a response.
 
-Let's try some basics. You can use simple arithmetic operators you are already familiar with.
-`+` for addition
-`-` for subtraction
-`*` for multiplication
-`/` for division
-`^` for exponents
+Let's try something simple. You can use simple arithmetic operators you are already familiar with:
+`+` for addition, `-` for subtraction, `*` for multiplication, `/` for division, `^` for exponents, and parentheses `()` for order of operations.
 
+```R
+> 2 + 3
+[1] 5
+
+> 5 * 10
+[1] 50
+
+> (2 + 3 * 10) / 4
+[1] 8
+```
 
 
 ## The Script
