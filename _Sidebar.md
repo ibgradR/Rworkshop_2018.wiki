@@ -1,8 +1,10 @@
 * [Home](https://github.com/ibgradR/Rworkshop_2018/wiki)
 * [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0)
 * Day 1
-    * [Basics](https://github.com/ibgradR/Rworkshop_2018/wiki/Basics)
+    * [Basics of R](https://github.com/ibgradR/Rworkshop_2018/wiki/Basics-of-R)
     * [Variables and Objects](https://github.com/ibgradR/Rworkshop_2018/wiki/Variables-and-Objects)
+    * [Operators](https://github.com/ibgradR/Rworkshop_2018/wiki/Operators)
+    * [Functions and Packages](https://github.com/ibgradR/Rworkshop_2018/wiki/Functions-and-Packages)
     * [Matrices and Data Frames](https://github.com/ibgradR/Rworkshop_2018/wiki/Dataframes-and-Matrices)
 * Day 2
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review_1)
