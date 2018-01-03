@@ -30,7 +30,7 @@ ___
 ``` {R message= FALSE} 
 library(ggplot2)
 ```
-\
+
 ggplot works like a language, but instead of words you, string together different layers to build your plot. Just like any language ggplot has a grammar to make it interpretable. 
 
 Before we can plot the data we need to go over a few terms.
@@ -57,8 +57,8 @@ library(ggplot2)
 We will use the `Orange` data set in base R. Which shows the circumference of 5 orange trees at different ages.   
   
 Let's plot the circumference of trees against their age.
-\
-We start by using `ggplot()` to define the data and how it will be mapped \
+
+We start by using `ggplot()` to define the data and how it will be mapped 
 `aes()` stands for aesthetics
 
 ``` {R eval= FALSE}
@@ -73,7 +73,7 @@ ggplot(data = Orange, mapping= aes(x = age, y = circumference))
 
 We add additional layers using the `+` sign.  
 We need to add a geom, so that we can place some actual marks on our plot.
-\  
+
   
 * Geoms all take the form `geom_xxx`   
     * `geom_point`  
@@ -96,7 +96,7 @@ ggplot(data = Orange, mapping= aes(x = age, y = circumference)) +
 
 
 ```
-\ 
+
 
 **But** we have no idea which points correspond to which trees. 
 Let's assign each tree a different color in a new plot.
@@ -105,12 +105,10 @@ Let's assign each tree a different color in a new plot.
 ggplot(data = Orange, aes(x = age, y = circumference)) + 
   geom_point(aes(color= Tree))
 ```
-\  
+  
 
 Notice how I can have my layers be on a separates line?
 Placing each layer on a separate line can increase the readibility of your code
-\  
-\  
 
 **Variables** it is possible to use variables to save time while making a ggplot. I can save my base `ggplot()` function to a variable, so that I do not have to keep typing it as I make different plots.
 
@@ -120,11 +118,8 @@ orange.plot <- ggplot(data = Orange, aes(x = age, y = circumference))
 
 ```
 
-\  
-\  
-\  
 **EXERCISE** What happens when you run these commands?
-\  
+  
 
 ``` {R eval= FALSE}
 # 1
@@ -136,9 +131,9 @@ orange.plot +
   geom_point(color= "purple")
 
 ```
-\  
+  
 Anytime you specify an aesthetic characteristic outside the `aes()` command, ggplot will apply that quality to all marks in that particular geom. The size of points is something that we usually want to apply globally, but sometimes we might want it to relate to the variables.
-\  
+  
 
 **EXERCISE** What does the `size` command do in each of these plots?
 ``` {R eval= FALSE}
@@ -157,7 +152,7 @@ orange.plot +
   geom_point(aes(color= Tree, size= 3))
 
 ```
-\  
+
 We can continue to build our plot with more layers. Let's add lines to connect the points that belong to each tree. Let's make the size of our points so they are easier to see too.
 
 ``` {R}
@@ -178,12 +173,12 @@ orange.plot.group +
   geom_line()
 ```
 
-\  
+
 **Much better** 
-\  
+ 
 What happens if you switch the order of the `geom_point()` and `geom_line()` layers?
 How could we get the color of the lines to match the `Tree`?  
-\  
+  
 
 === EXERCISE: Building your own plot  
 
@@ -196,23 +191,17 @@ head(iris)
 
 ```
 
-\  
-\  
-\  
-\  
-
 ***
-\  
+  
 ``` {R echo= FALSE}
 ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
   geom_point(aes(color= Species, shape= Species), size= 3) 
 ```
 
-\
-\
 Now we will see how to use the same data and make a more complicated plot. 
 Here will be our end result, so lets work through how to build this figure.
-\
+
+
 ```{R echo= FALSE}
 # Define data and positionings
 iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
@@ -260,8 +249,7 @@ iris.plot +
   geom_point(aes(color= Species, shape= Species), size= 3) + 
     geom_smooth(aes(color= Species, fill= Species, group= Species), size= 0.75,  method= "lm", alpha= 0.2)
  ```
-\  
-\  
+
 
 ```{R eval= FALSE} 
  ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
@@ -277,18 +265,16 @@ iris.plot +
 ===  Customization using `scales`  
 
 This is our first introduction to ggplots use of scales. Scales exemplify the grammar of graphics. You will see a set of rules and conventions consistently applied to a variety of commands and functions.
-\
+
 Scales associate values in your data to values within a given aesthetic characteristic (e.g. `shape`, `color`, etc.).
-Your data are most likely either continuous or discrete, and aesthetics are also continuous or discrete.\
-\
+Your data are most likely either continuous or discrete, and aesthetics are also continuous or discrete.
 Scales have a constant naming convention:   
-\
+
 first `scale_`,    
-then the name of the aesthetic `scale_color`, \
-then type of data `scale_color_discrete()`\
+then the name of the aesthetic `scale_color`, 
+then type of data `scale_color_discrete()`
 This applies to all aesthetics: shape, color, fill, size, x, y, linetype
-\
-\
+
 There are a few arguments common to all scales:
 
 * **name**: the label that will appear on the axis or legend
@@ -312,7 +298,7 @@ There are a few arguments common to all scales:
     * if the same variables are used with more than one aesthetic, then ggplot will merge the legends together
 * the `breaks` argument in `scale_xx_xx()` commands determine how to draw the keys
 * All merged legends must have the same `name` in the `scale_xx_xx()` command
-\
+
 
 ``` {R}
 # Breaks= what  appears on the axis or legend
