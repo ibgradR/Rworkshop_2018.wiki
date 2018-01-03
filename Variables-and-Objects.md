@@ -195,7 +195,7 @@ Notice that by adding a different type of data (a string instead of another nume
 Matrices are 2-dimensional vectors. Like vectors, they can only have a single class. We'll explain these in more detail later.
 
 ```R
-myMatrix <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9), nrow=3)
+myMatrix <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9), nrow = 3)
 ```
 
 ### Arrays
