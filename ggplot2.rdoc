@@ -1,0 +1,45 @@
+---
+title: "Workshop_ggplot2"
+author: "Keith Bouma-Gregson"
+date: "1/5/2017"
+output:
+  pdf_document: default
+  html_document:
+    fig_height: 5
+    fig_width: 7
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Visualizations with R  
+
+We will go over visualizations with the functions available with base R, as well as the ggplot package. In general base R is good for quick visualizations, but for most public purposes, PPTs and publications, you will want to use a visualization package. A common package is ggplot, so that is what we will teach you here.
+
+
+## Plotting in base R
+
+The basic plotting function is `plot()`, which takes a formula `plot(y ~ x)` or explicit definitions of the x and y axis `plot(x= , y= )`. The inputs can be vectors or columns in a data frame. If columns in a data frame, then the data frame must also be defined, `plot(y ~ x, data= ?)`. Let's make some plots with `CO2` data frame, which shows different CO2 uptake rates for plants.
+
+```{R}
+head(CO2)
+```
+
+```{R eval= FALSE}
+
+#  Plot of uptake vs. CO2 concentration
+plot(uptake ~ conc, data= CO2)
+
+#  Add lines to the points
+plot(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
+lines(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
+
+# A boxplot of the same data
+boxplot(uptake ~ conc, data= CO2)
+
+# For customizations start with par
+?par
+boxplot(uptake ~ conc, col= "red", data= CO2)
+
+```
