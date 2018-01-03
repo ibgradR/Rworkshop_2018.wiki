@@ -54,7 +54,7 @@ A script is a document composed of a series of commands that is executed by R to
 ### Running your script
 
 There are two ways to run lines of script you've written: using the "run" button in the menu or pressing Ctrl+Enter (PC)
-or Cmd+Enter (Mac). If nothing is highlighted, doing either action will automatically run just the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted.
+or Cmd+Enter (Mac). If nothing is highlighted, doing either action will automatically run just the line of code your cursor is on. You can also highlight any amount of code and it will run only what is highlighted, which can be useful for seeing how a particular part of a line of code behaves.
 
 ### ANNOTATE, ANNOTATE, ANNOTATE
 
