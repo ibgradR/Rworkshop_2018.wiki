@@ -81,7 +81,7 @@ pairs(iris)
 More complex objects can also be plotted using `plot` and many package developers will use `plot` to work with different R objects.
 \
 
-*Statistical models*
+### Statistical models
 We can make a linear regression of our eruptions vs. waiting. Using `plot` on the statistical model automatically generates 4 plots to help evaluation of the model
 
 ```{R}
@@ -90,7 +90,7 @@ lm.faith
 
 plot(lm.faith)
 ```
-\\
+
 We can use abline to add the regression line to our scatterplot
 ```{R}
 plot(eruptions ~ waiting, data= faithful)
@@ -98,7 +98,7 @@ abline(lm.faith)
 ```
 
 
-*Phylogenetic Trees*
+### Phylogenetic Trees
 ```{R}
 # install.packages("ape")
 library(ape)
