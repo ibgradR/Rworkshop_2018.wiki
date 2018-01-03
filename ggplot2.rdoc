@@ -21,9 +21,6 @@ plot(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
 lines(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
 ```
 
-___
-
-
 == ggplot: the grammar of graphics
 
 
@@ -49,8 +46,8 @@ head(Orange)
 
 # install.packages(ggplot2)
 library(ggplot2)
-
 ```  
+
 
 == Building a ggplot
 
