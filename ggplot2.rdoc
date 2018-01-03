@@ -1,4 +1,4 @@
-# Visualizations with R  
+= # Visualizations with R  
 
 We will go over visualizations with the functions available with base R, as well as the ggplot package. In general base R is good for quick visualizations, but for most public purposes, PPTs and publications, you will want to use a visualization package. A common package is ggplot, so that is what we will teach you here.
 
