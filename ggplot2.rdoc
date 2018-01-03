@@ -1,6 +1,6 @@
-= Visualizations with R  
+= ggplot 2
 
-We will go over visualizations with the functions available with base R, as well as the ggplot package. In general base R is good for quick visualizations, but for most public purposes, PPTs and publications, you will want to use a visualization package. A common package is ggplot, so that is what we will teach you here.
+This module will introduce the plotting package ggplot2. Base R is good for quick visualizations, but for most public purposes, PPTs and publications, you will want to use a visualization package. The most common package for R is ggplot2.
 
 
 == Plotting in base R
@@ -11,7 +11,7 @@ The basic plotting function is `plot()`, which takes a formula `plot(y ~ x)` or 
 head(CO2)
 ```
 
-```{R eval= FALSE}
+```{R}
 
 #  Plot of uptake vs. CO2 concentration
 plot(uptake ~ conc, data= CO2)
@@ -19,62 +19,12 @@ plot(uptake ~ conc, data= CO2)
 #  Add lines to the points
 plot(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
 lines(uptake ~ conc, data= CO2[which(CO2$Plant == "Qn1"), ])
-
-# A boxplot of the same data
-boxplot(uptake ~ conc, data= CO2)
-
-# For customizations start with par
-?par
-boxplot(uptake ~ conc, col= "red", data= CO2)
-
 ```
-
-
-**Histograms**
-```{R eval=FALSE}
-
-# Length of eruptions and time between eruptions at Old Faithful geyser
-head(faithful)
-
-# Make a plot of eruptions vs. waiting
-
-# Histogram of eruptions
-hist(faithful$eruptions, breaks= 20)
-
-```
-  
-  
-More complex objects can also be plotted using `plot` and many package developers will use `plot` to work with different R objects.
-
-```{R}
-# We can make a linear regression of our eruptions vs. waiting
-lm.faith <- lm(eruptions ~ waiting, data= faithful)
-lm.faith
-
-# Automatically generates 4 plots for evaluation of the model
-  # plot(lm.faith)
-
-# We can then add the regression line to our scatterplot
-plot(eruptions ~ waiting, data= faithful)
-abline(lm.faith)
-```
-
-
-**Phylogenetic Trees**
-```{R}
-# install.packages("ape")
-library(ape)
-
-data(bird.orders)
-plot(bird.orders)
-
-```
-
 
 ___
 
 
-## ggplot: the grammar of graphics
+== ggplot: the grammar of graphics
 
 
 ``` {R message= FALSE} 
@@ -98,27 +48,27 @@ We will start with the `Orange` dataset.
 head(Orange)
 
 # install.packages(ggplot2)
-# library(ggplot2)
+library(ggplot2)
 
 ```  
 
-## Building a ggplot
+== Building a ggplot
 
 We will use the `Orange` data set in base R. Which shows the circumference of 5 orange trees at different ages.   
   
 Let's plot the circumference of trees against their age.
 \
-We start by using `ggplot()` to define the data and how it will be positioned \
+We start by using `ggplot()` to define the data and how it will be mapped \
 `aes()` stands for aesthetics
 
 ``` {R eval= FALSE}
-ggplot(data = Orange, aes(x = age, y = circumference))
+ggplot(data = Orange, mapping= aes(x = age, y = circumference))
 ```
 
 By defining our data and positions, we have created the foundational plot upon which we can now add our layers. You can see below there are no points, because we have not specified any geoms.
 
 ``` {R echo= FALSE}
-ggplot(data = Orange, aes(x = age, y = circumference))
+ggplot(data = Orange, mapping= aes(x = age, y = circumference))
 ```
 
 We add additional layers using the `+` sign.  
@@ -133,7 +83,18 @@ We need to add a geom, so that we can place some actual marks on our plot.
     * etc.  
     
 ``` {R}
-ggplot(data = Orange, aes(x = age, y = circumference)) + geom_point()
+## All data and mapping set globally
+ggplot(data = Orange, mapping= aes(x = age, y = circumference)) + 
+  geom_point()
+
+## Moving mapping and data to individual geom layer
+# ggplot(data= Orange) + 
+#  geom_point(mapping= aes(x = age, y = circumference))
+
+# ggplot() + 
+#  geom_point(data= Orange, mapping= aes(x = age, y = circumference))
+
+
 ```
 \ 
 
@@ -151,7 +112,7 @@ Placing each layer on a separate line can increase the readibility of your code
 \  
 \  
 
-**Variables** it is possible to use variables to save time while making a ggplot. I can save my base `ggplo()` function to a variable, so that I do not have to keep typing it as I make different plots.
+**Variables** it is possible to use variables to save time while making a ggplot. I can save my base `ggplot()` function to a variable, so that I do not have to keep typing it as I make different plots.
 
 ```{R}
 
@@ -162,7 +123,7 @@ orange.plot <- ggplot(data = Orange, aes(x = age, y = circumference))
 \  
 \  
 \  
-What happens when you run these commands?
+**EXERCISE** What happens when you run these commands?
 \  
 
 ``` {R eval= FALSE}
@@ -178,6 +139,8 @@ orange.plot +
 \  
 Anytime you specify an aesthetic characteristic outside the `aes()` command, ggplot will apply that quality to all marks in that particular geom. The size of points is something that we usually want to apply globally, but sometimes we might want it to relate to the variables.
 \  
+
+**EXERCISE** What does the `size` command do in each of these plots?
 ``` {R eval= FALSE}
 # Remember orange.plot <- ggplot(data = Orange, aes(x = age, y = circumference))
 
@@ -219,12 +182,19 @@ orange.plot.group +
 **Much better** 
 \  
 What happens if you switch the order of the `geom_point()` and `geom_line()` layers?
-How could we get the color of the lines to match it's `Tree`?  
+How could we get the color of the lines to match the `Tree`?  
 \  
 
-#### Building your own plot  
-Check out the 'iris' dataset. This is a dataset of leaf measurements for 3 different species of iris.
-Build a scatter plot (`geom_point`) of y= Sepal.Width aand x= Sepal.Length with each species being a different `color` and `shape` and change the `size` of the points to make the plot easier to read. (Hint: `shape` is another aesthetic quality and functions just like `color` and `size`).  
+=== EXERCISE: Building your own plot  
+
+Look at the the 'iris' dataset. This is a dataset of leaf measurements for 3 different species of iris.
+
+Build a scatter plot (`geom_point`) of y= Sepal.Width and x= Sepal.Length with each species being a different `color` and `shape` and change the `size` of the points to make the plot easier to read. (Hint: `shape` is another aesthetic quality and functions just like `color` and `size`).  
+
+```{R}
+head(iris)
+
+```
 
 \  
 \  
@@ -233,7 +203,7 @@ Build a scatter plot (`geom_point`) of y= Sepal.Width aand x= Sepal.Length with 
 
 ***
 \  
-``` {R}
+``` {R echo= FALSE}
 ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width)) + 
   geom_point(aes(color= Species, shape= Species), size= 3) 
 ```
@@ -269,7 +239,7 @@ iris.plot +
 ```
 
 
-#### Adding trendlines
+===  Adding trendlines
 `geom_smooth` will plot linear regression lines on your data, as well as non-linear smoothing lines. This is a helpful way to aid your eye in seeing the patterns in your data, think of these as qualitative. They should not be a substitute for a formal statistical test.
 
 
@@ -304,12 +274,12 @@ iris.plot +
 
 
 
-#### Customization using `scales`  
+===  Customization using `scales`  
 
 This is our first introduction to ggplots use of scales. Scales exemplify the grammar of graphics. You will see a set of rules and conventions consistently applied to a variety of commands and functions.
 \
-Scales associate values in your data to values within a given aesthetic characteristic (e.g. `shape`, `color`, etc.)
-Your data is most likely either continuous or discrete, and aesthetics are also continuous or discrete.\
+Scales associate values in your data to values within a given aesthetic characteristic (e.g. `shape`, `color`, etc.).
+Your data are most likely either continuous or discrete, and aesthetics are also continuous or discrete.\
 \
 Scales have a constant naming convention:   
 \
@@ -408,7 +378,7 @@ iris.plot +
 ```
 
 
-#### Variables and ggplot  
+===  Variables and ggplot  
 Making variables for your ggplots can save time and help you organize your plots.  
 
 * It is common for people to assign their `ggplot()` command to a variable, then add layers onto that variable.
@@ -433,12 +403,12 @@ iris.plot +
 \
 
 **Task 3**    
-Use recode your ggplot with variables to simplify and streamline your ggplot
+Recode your ggplot with variables to simplify and streamline your ggplot
 \
 \
 
 
-### Customizing axes
+===  Customizing axes
 
 Axis components include:
 
@@ -483,7 +453,7 @@ iris.plot +
 ```
 
 
-### Themes
+=== Themes
 
 To ggplot, themes are all the non-data elements of a plot. And consist of two components:
 
@@ -538,7 +508,9 @@ orange.plot.group +
   theme(axis.text.x = element_text(angle = 45))
 ```
 \  
-\  
+\
+\
+
 **Task 5**
 Change the theme from the default theme to match the plot below. After each step below, re-generate the plot so you can see how the theme changes.  
 
@@ -546,7 +518,19 @@ Change the theme from the default theme to match the plot below. After each step
 2. after `theme_bw()` add `theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())`
 3. inside the `theme()` function from step 2, add `legend.position = c(0.85, 0.85), legend.background = element_rect(color = "black")` after the panel.grid elements  
 
-Now the plot looks quite different. There are many different ways to change themes, now that you are familiar with the basic syntax your options are limitless!
+```{R eval= FALSE}
+## After finishing task 5, your added code should look like this:
+ theme_bw(base_size= 20) +  
+  theme(panel.grid.major = element_blank(), 
+        panel.grid.minor = element_blank(), 
+        legend.position = c(0.85, 0.85), 
+        legend.background = element_rect(color = "black"))
+
+```
+\
+\
+
+The plot looks quite different. There are many different ways to change themes, now that you are familiar with the basic syntax your options are limitless!
 \
 \
 \
@@ -564,9 +548,10 @@ iris.plot <- ggplot(data= iris, aes(x= Sepal.Length, y= Sepal.Width))
 species.colors <- c("black", "red", "blue")
 species.shapes <- c(15, 2, 8)
 legend.title <- "Iris Species"
-?ggsave
+
+
 # Generate the plot by combining layers
-plot.save <- iris.plot + 
+iris.plot + 
   geom_point(aes(color= Species, shape= Species), size= 3) + 
   geom_smooth(aes(color= Species, fill= Species, group= Species), 
               size= 0.75,  method= "lm", alpha= 0.2) + 
@@ -584,7 +569,7 @@ plot.save <- iris.plot +
 \
 
 
-#### ggplot vs. base R graphics
+== ggplot vs. base R graphics
 
 Here is that same plot generated with base R graphics. Way more code and it still doesn't look as good. (I eventually got tired of figuring out how to further customize the plot)
 
@@ -620,7 +605,7 @@ abline(fit.virginica, col= "blue", lwd= 2)
 \
 
 
-#### Saving plots 
+===  Saving plots 
 
 Arguments for `ggsave()`  
 
@@ -636,15 +621,15 @@ Arguments for `ggsave()`
 
 
 ```{R eval= FALSE}
-setwd("?")
-ggsave(our.plot, "RWorkshopPlot.pdf", width= 7, height= 5, units= "in")  
 
+ggsave(our.plot, filename= "RWorkshopPlot.pdf", width= 7, height= 5, units= "in", path= "??")  
+?ggsave
 ```
 
 You can also use the export tab in the RStudio graphics window to save plots
 
 
-### Faceting
+===  Faceting
 
 Ggplot allows you to break up your data into differen subsets and then plot these subsets together. This called faceting, and is also known as latticing. This is a powerful way to detect patterns among subsets of your data, however it is designed to be used on subsets that share a common scale.
 
@@ -677,13 +662,13 @@ iris.plot +
 To practice faceting we will use fuel efficency data (`mpg3`) from the EPA based on number of cylinders (`cyl`) in the car and the type of drive train (`drv`) front wheel drive (`"f"`) and 4wd (`"4"`).
 \  
 
-```{R echo= FALSE}
+```{R}
 mpg2 <- as.data.frame(subset(mpg, cyl != 5 & drv %in% c("4", "f")))
 mpg3 <- mpg2[ , c(4, 5, 7, 8, 9) ]
 mpg3 <- transform(mpg3,
                   cyl = as.factor(cyl),
                   drv = as.factor(drv))
-str(mpg3)
+head(mpg3)
 ```
 
 
@@ -694,6 +679,9 @@ You will make some plots using `mpg3` to practice faceting.
 
 ```{R echo= FALSE}
 ggplot(mpg3, aes(x= cty, y= hwy)) + geom_point(aes(shape= cyl, color= drv), size = 3) + theme_bw(base_size= 20)
+
+head(mpg3)
+
 ```
 
 2. Now plot each `cyl` and `drv` as different facets using `facet_grid()`. Explore different combinations of rows and columns, but eventually finish by faceting `cyl` as 3 columns.
@@ -722,7 +710,7 @@ mpg.plot +
 
 \  
 
-### Bar plots and histograms
+===  Bar plots and histograms
 
 Bar plots are used for showing counts of things, the ggplot function is   `geom_bar()`
 \  
@@ -735,13 +723,15 @@ When making a bar plot, `geom_bar()` can either plot the count of whatever varia
 
 \  
 
-```{R echo= FALSE}
+```{R message= FALSE}
 ## Create datasets to demonstrate stat bin/identity for geom_bar()
+
 coin.flip <- as.data.frame(rbinom(100, 1, 0.5))
 colnames(coin.flip)[1] <- "result"
 coin.flip$face <- ifelse(coin.flip$result == 1, "Heads", "Tails")
 
-coin.flip.summary <- data.frame(face= c("Heads", "Tails"), count= c(49, 51))
+library(dplyr)
+coin.flip.summary <- data.frame(count(coin.flip, face))
 ```
 
 
@@ -767,7 +757,7 @@ In other situations we may know the count of the data, and we want to feed it di
 head(coin.flip.summary)
 
 # Stat= identity
-bar.plot2 <- ggplot(data= coin.flip.summary, aes(x= face, y= count))
+bar.plot2 <- ggplot(data= coin.flip.summary, aes(x= face, y= n))
 
 bar.plot2 + 
   geom_bar(stat= "identity", fill= "dark blue") + 
@@ -790,10 +780,10 @@ To explore `geom_bar()`, we will use the data set wpl, which has counts of the n
 * Create a custom color scheme for each year (i.e. non-default colors)
 * Experiment making plots with different values for the `position` argument  
     * `position` takes values of `"stacked", "dodge", "fill"`
-* Rotate the x-axis labels using `theme(axis.text.x = element_text(angle= ?), vjust = ?)`
+* Rotate the x-axis labels using `theme(axis.text.x = element_text(angle= ?), hjust= ?, vjust = ?)`
    
    
-```{R echo= FALSE}
+```{R}
 # Dataset for bar plots
 # WorldPhones dataset is a base R data set.
 library(tidyr)
@@ -804,15 +794,15 @@ head(wpl)
 ```
 
 ```{R}
-library(RColorBrewer)
+fill.colors <- c("tomato", "limegreen", "skyblue2", "gold2", "bisque2", "plum4", "cadetblue2")
 
 wpl.bar.plot <- ggplot(data= wpl, aes(x= continent, y= phones))
 
 wpl.bar.plot + 
   geom_bar(aes(fill= year), stat= "identity", position= "dodge") +
-  scale_fill_brewer(palette= "Spectral") + 
+  scale_fill_manual(values= fill.colors) + 
   theme_bw(base_size = 22) + 
-  theme(axis.text.x = element_text(angle= 45, vjust= 0.8))
+  theme(axis.text.x = element_text(angle= 45, vjust= 1, hjust= 1))
 
 ```
 
@@ -833,11 +823,11 @@ ggplot(data= faithful, aes(x= waiting)) +
   theme_bw(base_size= 20)
 ``` 
 
-### Plotting Errorbars
+=== Plotting Errorbars
 
 Error bars can be plotted with `geom_errorbar`. First you need to have a data frame where the min and max of the error bar are already calculated. In this example we will be plotting the standard error of chicken weights across 4 different diets.
 
-```{R echo= FALSE}
+```{R message= FALSE}
 ## Average chicken weight at day 21
 library(plyr)
 chick.wt <- ddply(ChickWeight[which(ChickWeight$Time == 21), ], .(Diet), summarize,
@@ -865,6 +855,9 @@ errorbar.plot +
 
 \  
 
-### Conclusion
+===  Conclusion
 
 This should give you a strong foundation to make plots using ggplot. You are now equipped to read the help documentation and explore additional ggplot capabilities. 
+
+
+   
