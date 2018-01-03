@@ -1,8 +1,6 @@
-[To continue with the basics, you need to know that _functions_ perform actions. Function names can be recognized by the parentheses that follow them: `functionName()`.  We will go into much more detail over functions in a little bit.]
-
 ## What is a variable?
 
-Variables are the names you assign objects to.  They hold information and, just like variables in formulas (ex: the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
+Variables are the names you assign objects to.  They hold information and, just like variables in formulas (e.g., the `x` and `y` in `x = 2*y`), they are nicknames for some to-be-determined value. In R, variable names have no meaning until you assign a value to them and can be recognized as words with no quotation marks around them.
 
 For example, running:
 ```R
@@ -12,7 +10,7 @@ confuses R, because it has never seen that name before. It's not a thing yet, it
 ```R
 > grape <- "red"
 ```
-Here we are assigning a _value_ to `grape` using an arrow `<-`.  If you then ask R what `grape` is by printing it like before, it will tell you that `grape` is a string of characters called `"red"`.
+Here we are assigning a _value_ to `grape` using an arrow `<-`, which is the _assignment operator_. Now, if you then ask R what `grape` is by printing it like before, it will tell you that `grape` is a string of characters called `"red"`.
 ```R
 > grape
 [1] "red"
@@ -26,12 +24,15 @@ You can overwrite variables with new values.
 You can manipulate variables.
 ```R
 > grape <- 2 # grape is equivalent to the number 2
-> grape*grape
+> grape * grape
 [1] 4
-> ten.grapes <- 5*grape
-> ten.grapes
+> tenGrapes <- 5*grape # multiply grape by 5
+> tenGrapes
 [1] 10
 ```
+
+> ### PRO TIP
+> Typing out `<-` every time is slow, but there is a shortcut in R. Just type `option+dash` and R will automatically write out an arrow wit spaces on either side.
 
 **Namespace Violations** Because certain variables in base R already have meaning assigned to them, you need to be careful what you choose as variable names.  If you are unsure, try printing the object first.  Examples include: `c`, `T`, `F`, and `NA`.
 
