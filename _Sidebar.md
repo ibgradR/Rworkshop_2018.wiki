@@ -6,7 +6,7 @@
     * [Operators](https://github.com/ibgradR/Rworkshop_2018/wiki/Operators)
     * [Functions and Packages](https://github.com/ibgradR/Rworkshop_2018/wiki/Functions-and-Packages)
     * [Matrices and Data Frames](https://github.com/ibgradR/Rworkshop_2018/wiki/Dataframes-and-Matrices)
-    * [Base R plotting] (https://github.com/ibgradR/Rworkshop_2018/wiki/Base-R-plotting)
+    * [Base R plotting](https://github.com/ibgradR/Rworkshop_2018/wiki/Base-R-plotting)
 * Day 2
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review_1)
 * Day 3
