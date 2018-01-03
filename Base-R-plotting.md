@@ -1,4 +1,4 @@
-== Plotting in base R
+# Plotting in base R
 
 The basic plotting function is `plot()`, which takes a formula `plot(y ~ x)` or explicit definitions of the x and y axis `plot(x= , y= )`. The inputs can be vectors or columns in a data frame. If columns in a data frame, then the data frame must also be defined, `plot(y ~ x, data= ?)` or `plot(dataframe$y ~ dataframe$x)`. Let's make some plots with `CO2` data frame, which shows different CO2 uptake rates for plants.
 
