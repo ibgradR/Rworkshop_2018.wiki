@@ -41,10 +41,11 @@ Let's try something simple. You can use simple arithmetic operators you are alre
 [1] 8
 ```
 
+However, in practice users very rarely rely on the console. Instead, we write scripts that send the commands directly thorugh the console.
 
 ## The Script
 
-A script is a document composed of a series of commands that is executed by R to achieve author's goals. Scripts are the workhorses of R and where you will spend most of your time working. In contrast to working directly in the console, scripts allow you to iteratively edit and work with the code until you get the desired result.
+A script is a document composed of a series of commands that is executed by R to achieve author's goals. Scripts are the workhorses of R and where you will spend most of your time coding. In contrast to working directly in the console, scripts allow you to iteratively edit and refine the code until you get the desired result.
 * In R, scripts are saved as .R files
 * You can open and save them like any other file on your computer
 * You can access other scripts within a script by using the `source()` command
