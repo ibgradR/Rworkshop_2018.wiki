@@ -42,11 +42,20 @@ Typing `option+dash` in R will automatically write out `<-` complete with spaces
 
 ## What is an object?
 
-> The entities that R creates and manipulates are known as objects. These may be variables, arrays of numbers, character strings, functions, or more general structures built from such components.
+> The entities that R creates and manipulates are known as objects. These may be variables, arrays of numbers, character strings, functions, or more general structures built from such components. 
+
+There are _many_ different kinds of objects, and it's very important to have an understanding of how they work. These are the main ones you will use, and we'll go into some of them in detail below.
+* Vector
+* Matrix
+* Data Frame
+* Array
+* List
+* Factor
+* Function
 
 ## Modes and classes
 
-There are a certain number of types of data that R recognizes.  These modes capture the fundamental properties of an object.  Common modes:
+There are a certain number of types of data that R recognizes. These modes capture the fundamental properties of an object.  Common modes:
 * *numeric*: numbers, which R can perform arithmetic on among other things
 * *character*: words, always designated by quotation marks
 * *factor*: categories, which R keeps a lookup table for
