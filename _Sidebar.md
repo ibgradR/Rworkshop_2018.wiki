@@ -8,7 +8,7 @@
     * [Matrices and Data Frames](https://github.com/ibgradR/Rworkshop_2018/wiki/Dataframes-and-Matrices)
     * [Base R plotting](https://github.com/ibgradR/Rworkshop_2018/wiki/Base-R-plotting)
 * Day 2
-    * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review_1)
+    * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review-1)
 * Day 3
     * Flow operators (if, else, while, for)
     * Writing basic functions
