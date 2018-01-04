@@ -266,7 +266,7 @@ If you prefer, one may even use set operators `setdiff`, `intersect` and `union`
 > airbnbChicagoData[intersect(highSatisInd, ravenswoodInd),]
 ```
 
-##EXERCISE##
+**EXERCISE**
 * Using only single `which` function, subset the airbnb data to include only "Ravenswood" and "Wrigleyville" neighborhoods that have more than 3 reviews
 * Subset the airbnb data in such a way that it only contains Ravenswood listings with more than 3 reviews and Wrigleyville listings with overall satisfaction of 5.
 
@@ -309,81 +309,85 @@ One really powerful function is the `%in%` function. It produces a vector of log
 The last way to subset a data frame is to use the `subset` function.
 
 ```R
-> subset(data = airbnbChicagoData, overall_satisfaction == 5.0 & neighborhood %in% c("Ravenswood", "Wrigleyville"))
+> subset(airbnbChicagoData, overall_satisfaction == 5.0 & neighborhood %in% c("Ravenswood", "Wrigleyville"))
 ```
 Notice that `overall_satisfaction` is not in quotes. This is because the subset function knows that to use only names within the data frame specified and not the larger workspace.
+
+How does one invert logicals? 
+```R
+> subset(airbnbChicagoData, ! overall_satisfaction == 5.0)
+```
+**EXERCISE**
+* Create a subset of the airbnb data that only includes private room listings with more than 3 reviews. Achieve this in two separate ways: 1) using the `subset` function and 2) conditional operators
+* Achieve the above using only one `!`
 
 ## Factors and levels
 Factors are a special class of vector, where the values represent categorical values. Some examples may include  treatments in an experimental study, or species in a comparative study.
 
 In the case of the AirBnB data, `room_type`, `neighborhood` and `last_modified` were imported as factors. By default `read.table` and `read.csv` will interpret columns that contain any strings as factors. 
 
-Factors are in general a HUGE PAIN IN THE ASS, but once you understand how they work, they are easy. Factors are basically memory-saving technique. If you have a large data frame where 
-```R
+One can see the factor levels using the levels function
+```{R}
 levels(airbnbChicagoData$room_type)
 ```
 
-## Merging Data frames
-
-
-
-
-
-
-
-
-
-
-
-
-You can also merge two dataframes that share entries into a single dataframe.
+Factors are in general a HUGE PAIN IN THE ASS, but once you understand how they work, they can be useful. Factors are basically a memory-saving technique. If you have a large data frame where categorical values (i.e., strings) are often repeated, it is saves a lot of memory to encode these values as integers (rather than strings of characters) and create a reference list that helps R interpret what these integers map back to.
 
 ```R
-> flavors <- c("lemon", "cherry", "raspberry", "apple")
-> jellyflavors <- data.frame(colors, flavors)
-
-> jelly.w.flavors <- merge(jellybeans, jellyflavors)
+> library(pryr)
+> airbnbChicagoData <- read.csv("~/Desktop/airbnb_chicago_2015-10-03.csv") # strings are by default interpreted as factors
+> object_size(airbnbChicagoData)
+> airbnbChicagoData <- read.csv("~/Desktop/airbnb_chicago_2015-10-03.csv", stringsAsFactors = FALSE)
+> object_size(airbnbChicagoData)
 ```
 
+This may give you a hint as to how they work
 
+```{R}
+> head(airbnbChicagoData$room_type)
+> as.numeric(airbnbChicagoData$room_type)
+> levels(airbnbChicagoData$room_type)
+```
 
+Because these reference mapping lists are initialized when the dataframe is first created, by subsetting the dataframe, these "reference lists" will still persist until it is rebuilt. this can create some oddities.
 
+```R
+> testData <- subset(airbnbChicagoData, room_type == "Entire home/apt")
+> levels(testData$room_type)
+> testData$room_type <- as.factor(as.vector(testData$room_type))
+> levels(testData$room_type)
+```
 
+R also uses these factor levels to do plotting, and so factor levels can throw it off
+```R
+> boxplot(overall_satisfaction ~ neighborhood, airbnbChicagoData)
+> boxplot(overall_satisfaction ~ neighborhood, subset(airbnbChicagoData, neighborhood %in% c("Albany Park", "Woodlawn")))
+```
 
+In this case, it might be easier to just change the factors into vectors
+```{R}
+> testData <- subset(airbnbChicagoData, neighborhood %in% c("Albany Park", "Woodlawn"))
+> testData$neighborhood <-  as.vector(testData$neighborhood)
+> boxplot(overall_satisfaction ~ neighborhood, data = testData))
+```
 
-
-
-
-**EXERCISE**: Take a few minutes to explore our dataset `seeds`.  How many variables does it contain?  What data types are each variable?  
-
-Sort the dataframe `seeds` from the most seeds to the least seeds.  In the sorted data choose a sample of any 5 values of the variable `Length`.
-
-
-### NAs
+## Removing NAs
 
 Sometimes you may encounter missing values in dataframes.  These are abbreviated NA and they can be a real pain.  Sometimes they might represent values that simply were not collected or calculated and sometimes they might represent errors in data reading, coercing, or calculation.  An example:
 
 ```R
-> jelly6 <-c("purple", 12.3, FALSE, FALSE)
-> new.beans <- rbind(jellybeans, jelly6)
-# What happened here? 
+> is.na(airbnbChicagoData$room_type)
+> sum(is.na(airbnbChicagoData$room_type)
+> airbnbChicagoData[! is.na(airbnbChicagoData$room_type),]
 
-> new.beans
-> class(new.beans)
-> class(jellybeans$colors)
-> class(new.beans$colors)
-
-> class(jellybeans$weights)
-> class(new.beans$weights)
-
-> na.omit(new.beans)
-
-> new.beans <- na.omit(new.beans)
-
+> ?na.omit
 ```
+## Merging Data frames
+What if one would like to combine data from multiple data frames?
 
-
-
+```{R}
+merge()
+```
 
 
 
