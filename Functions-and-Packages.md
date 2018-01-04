@@ -66,8 +66,9 @@ Notice our use of quotation marks.  What's the difference between running this a
 
 We'll actually need a few packages for the rest of this workshop: `plyr` and `reshape2`.
 
-    > install.packages(c("plyr","reshape2"))
-
+```R
+> install.packages(c("plyr","reshape2"))
+```
 
 ### 2. *Load* the package
 
