@@ -69,7 +69,7 @@ boxplot(setosa.df$sepal.diff)
 ### 5
 
 You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function for example `You owe $26.11 plus a 18% tip of $4.7`
-
+<!---
 ```{R}
 dinner.function <- function(bill, people, percent){
   share <- round(bill/people, 2)
@@ -80,7 +80,7 @@ dinner.function <- function(bill, people, percent){
 dinner.function(bill= 78.32, people= 3, percent= 18)
 
 ```
-
+-->
 
 
 
