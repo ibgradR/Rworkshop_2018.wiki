@@ -2,19 +2,20 @@
 
 Using the `rep`, and `runif` functions, create a dataframewith 3 columns and 6 rows. The columns should include a numeric class, logical class, and factor class.
 
+<!---
 ```{R}
 ## Answer
 df1 <- data.frame(values= runif(6, 0, 20), 
                  category= rep(c("S", "M", "L"), 2), 
                  damaged= rep(c(TRUE, FALSE), 3))
 str(df1)
-
 ```
+-->
 
 ### 2
 
 In the following data frame, `df2`, replace all the NAs with zero and then subset it with all mass values less than 5.
-
+<!---
 ```{R}
 treatment <- rep(c("A", "B", "C"), 20)
 mass <- runif(60, 0, 20)
@@ -26,13 +27,13 @@ df2 <- data.frame(treatment= treatment, mass= mass)
 df2$mass[is.na(df2$mass)] <- 0
 df3 <-  df2[df2$mass < 5, ]
 str(df3)
-
 ```
+-->
 
 ### 3
 
 Write a function that will take each element in a vector, substract off the mean, then divide by the standard deviation (i.e. centering and scaling your values). Then use the `runif` and `rnorm` functions to generate vectors >100 numbers. Use your function on these 2 vectors and make a histogram of the scaled values. 
-
+<!---
 ```{R}
 
 ## Write function
@@ -52,20 +53,19 @@ hist(unif.vec)
 hist(norm.vec)
 
 ```
+-->
 
 ### 4
-
 Use the `iris` data set to calculate the difference between sepal length and sepal width for the setosa species. Then make a boxplot of these values. 
-
+<!---
 ```{R}
-
 ## Answer
 setosa.df <- iris[iris$Species == "setosa", ]
 setosa.df$sepal.diff <- setosa.df$Sepal.Length - setosa.df$Sepal.Width
 boxplot(setosa.df$sepal.diff)
 
 ```
-
+-->
 ### 5
 
 You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function for example `You owe $26.11 plus a 18% tip of $4.7`
@@ -80,6 +80,7 @@ dinner.function <- function(bill, people, percent){
 dinner.function(bill= 78.32, people= 3, percent= 18)
 
 ```
+
 
 
 
