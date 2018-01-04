@@ -39,55 +39,6 @@ The output of a function is its _value_.
 [1] 1.098612
 ```
 
-## Packages
-
-Packages are thematically bundled functions.  The functions in a package are often written to perform very specialized actions.  These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
-
-Examples of thematic packages:  
-+ `ape`: Analyses of Phylogenetics and Evolution  
-+ `vegan`: Community Ecology Package  
-+ `wesanderson`: A Wes Anderson Palette Generator
-
-There are two steps to being able to actually use any function that is bundled in a package.
-
-### 1. *Install* the package
-
-You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.  We'll need a package called `ggplot2` later on in this workshop.  You can install it using:
-
-```R
-> install.packages("ggplot2")
-```
-
-Notice our use of quotation marks.  What's the difference between running this and:
-
-```R
-> install.packages(ggplot2)
-```
-
-We'll actually need a few packages for the rest of this workshop: `plyr` and `reshape2`.
-
-```R
-> install.packages(c("plyr","reshape2"))
-```
-
-### 2. *Load* the package
-
-To save on memory, R doesn't keep around every function from every package you've ever downloaded ready for you to use.  Every time you want to use a function in a package, you have to tell R you need it.
-
-```R
-> library(ggplot2)
-```
-
-Since you only need to do this once, it's best to put it at the very top of your script, run it once at the start of your session, and move on.
-
-```R
-# Here's an R script that I'm writing that I need a few packages for
-# install.packages(c("ggplot2","plyr","reshape2"))
-library(ggplot2)
-library(plyr)
-library(reshape2)
-```
-
 ## Help files or `?`*function* or `help(`*function*`)`
 
 Documentation in R is really quite good once you know how to read it.  If you need to find out more about a function (what arguments it takes, what value it returns) you can run:
@@ -148,6 +99,56 @@ Using `seq()`, make a variable `every.other` such that when I run
 it returns:
 
     "1.1" "1.6" "2.1" "2.6" "3.1" "3.6" "4.1" "4.6" "apple"
+
+
+## Packages
+
+Packages are thematically bundled functions.  The functions in a package are often written to perform very specialized actions.  These packages are a result of R's open-source, and usually if you need to do something, someone has written a package for it.
+
+Examples of thematic packages:  
++ `ape`: Analyses of Phylogenetics and Evolution  
++ `vegan`: Community Ecology Package  
++ `wesanderson`: A Wes Anderson Palette Generator
+
+There are two steps to being able to actually use any function that is bundled in a package.
+
+### 1. *Install* the package
+
+You need to download and install the package.  Once this is done, it's on your computer and you don't have to do this step again.  We'll need a package called `ggplot2` later on in this workshop.  You can install it using:
+
+```R
+> install.packages("ggplot2")
+```
+
+Notice our use of quotation marks.  What's the difference between running this and:
+
+```R
+> install.packages(ggplot2)
+```
+
+We'll actually need a few packages for the rest of this workshop: `plyr` and `reshape2`.
+
+```R
+> install.packages(c("plyr","reshape2"))
+```
+
+### 2. *Load* the package
+
+To save on memory, R doesn't keep around every function from every package you've ever downloaded ready for you to use.  Every time you want to use a function in a package, you have to tell R you need it.
+
+```R
+> library(ggplot2)
+```
+
+Since you only need to do this once, it's best to put it at the very top of your script, run it once at the start of your session, and move on.
+
+```R
+# Here's an R script that I'm writing that I need a few packages for
+# install.packages(c("ggplot2","plyr","reshape2"))
+library(ggplot2)
+library(plyr)
+library(reshape2)
+```
 
 
 ## Working directory and workspace
