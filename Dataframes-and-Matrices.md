@@ -382,18 +382,24 @@ Sometimes you may encounter missing values in dataframes.  These are abbreviated
 
 > ?na.omit
 ```
+
 ## Merging Data frames
-What if one would like to combine data from multiple data frames?
+What if one would like to combine data from multiple data frames? Here is some code courtesy of the following link which I will use for demonstration purposes (https://stackoverflow.com/questions/1299871/how-to-join-merge-data-frames-inner-outer-left-right).
 
 ```{R}
-merge()
-```
+df1 = data.frame(CustomerId = c(1:6), Product = c(rep("Toaster", 3), rep("Radio", 3)))
+df2 = data.frame(CustomerId = c(2, 4, 6), State = c(rep("Alabama", 2), rep("Ohio", 1)))
 
+merge(x = df1, y = df2, by = "CustomerId")
+merge(x = df1, y = df2, by = "CustomerId", all.x = TRUE)
+?merge
+```
 
 
 ## Data pipelines
 ![](https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg)
 * Never edit your raw data frame directly; export intermediates or analysis-ready cleaned up data (e.g., `write.csv`, `saveRDS`)
+* For complex data, instead of using an unwieldly spreadsheet that contains everything, it can be useful to save compartmentalized bits of information in separate spreadsheets and bring them together programmatically in R
 * Try to create separate variables (with meaningful variable names) for intermediate data frames
 * You can also export these intermediates with `write.csv` or `saveRDS`
 * Given above, it might be useful to organize your files into subfolders, and write code that connects between them
