@@ -45,3 +45,6 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
         * Advanced plotting
         * GIS
         * Phylogenetics
+
+# Extra Resources
+https://www.r-bloggers.com/strategies-to-speedup-r-code/
