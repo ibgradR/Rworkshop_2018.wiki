@@ -153,7 +153,9 @@ it returns:
 ## Working directory and workspace
 
 ### Working directory
-When importing or exporting data into R, it needs to know where to find files on your computer, this is called the working directory. Any thing that you want to import/export outside your working directory needs the entire pathway specified, or you need to change the working directory first.
+When importing or exporting data into R, it needs to know where to find files on your computer, this is called the working directory. Any thing that you want to import/export outside your working directory needs the entire pathway specified, or you need to change the working directory first. 
+
+A common misconception for beginners is that you have to set the working directory every time you import/export a file. Instead, it is really a "live" folder and anything you manipulate in the folder will be immediately accessible by R. Think of the working directory as a road between R and a folder, and a command to import/export a file in that folder is a minion that runs down the road into the folder. However, R only has one minion, and every single time you tell R to access that folder that one minion has to run down there and back to carry out the command.
 
 ```R
 # To print your current working directory
