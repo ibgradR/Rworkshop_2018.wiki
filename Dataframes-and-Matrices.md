@@ -50,9 +50,25 @@ These are convenient functions, but they are essentially of the `apply` family, 
 
 One may also add rows and columns to an existing matrix
 ```R
-numMatrix <- rbind(numMatrix, c(3,3,3,3))
-numMatrix <- cbind(numMatrix, c(1,1,1,1))
+> numMatrix <- rbind(numMatrix, c(3,3,3,3))
+> numMatrix <- cbind(numMatrix, c(1,1,1,1))
 ```
+
+Or even transpose matrices
+```{R}
+> t(numMatrix)
+```
+
+## Rownames and colnames
+Matrices are typically used to contain `numeric` objects. But what happens if we still want some information to be associated with the rows and columns of the matrix.
+
+```{R}
+> rownames(numMatrix) <- paste("site", LETTERS[1:4])
+> colnames(numMatrix) <- paste("species", LETTERS[1:4])
+```
+
+## Coercion
+One can convert data frame and `dist` objects into a matrix using the `as.matrix` function. We will explore this in more detail in the review exercises tomorrow.
 
 # Dataframes
 Because data frames are two-dimensional objects like matrices, many of the same functions are interoperable (e.g., `rbind`, `cbind`, `dim`, `colnames`, `rownames`). However, as each column in a dataframe can hold different kinds of data, one has to be a little bit more cautious when manipulating a dataframe.
@@ -302,11 +318,12 @@ Factors are a special class of vector, where the values represent categorical va
 
 In the case of the AirBnB data, `room_type`, `neighborhood` and `last_modified` were imported as factors. By default `read.table` and `read.csv` will interpret columns that contain any strings as factors. 
 
+Factors are in general a HUGE PAIN IN THE ASS, but once you understand how they work, they are easy. Factors are basically memory-saving technique. If you have a large data frame where 
 ```R
-levels(airbnbChicagoData)
+levels(airbnbChicagoData$room_type)
 ```
 
-
+## Merging Data frames
 
 
 
