@@ -184,8 +184,15 @@ One can also extract particular columns using the square brackets and the name o
 ```R
 > airbnbChicagoData["reviews"]
 ```
+This also works by parsing a vector of multiple column names
+
+```R
+> airbnbChicagoData[c("reviews", "neighborhood")]
+```
+Notice how the resulting data frame also has the columns in the order that you specify in the vector?
+
 ## Useful functions with data frames
-Some useful functions when looking at particular columns include `unique`, which gives all unique values within a column, and table which gives a count of each unique values within a column
+Some useful functions when looking at particular columns include `unique`, which gives all unique values within a column, and table which gives a count of each unique values within a column. These are EXTREMELY USEFUL. The `unique` function will also come in handy when you wish to iterate over subsets of your data. We will come back to that!
 
 ```R
 unique(airbnbChicagoData$neighborhood)
@@ -195,8 +202,8 @@ table(airbnbChicagoData$neighborhood)
 Since these columns are extracted as vectors, the usual operators work on them
 
 ```R
-mean(airbnbChicagoData$reviews)
-sum(airbnbChicagoData$reviews)
+> mean(airbnbChicagoData$reviews)
+> sum(airbnbChicagoData$reviews)
 ```
 
 One can also order the rows by values in a column (or even multiple columns)
@@ -215,39 +222,80 @@ One can also order the rows by values in a column (or even multiple columns)
 * Sort dataset by the number of bedrooms, followed by price to the least seeds.
 
 ## Subsetting dataframes
-Frequently you will find yourself wanting to perform operations on parts of dataframes rather than the whole thing. Thankfully, there There are several functions for subsetting, including `subset`, `which`, `match`, and `%in%`.
+Frequently you will find yourself wanting to perform operations on parts of dataframes rather than the whole thing. Thankfully, there are many different ways by which one may subset a data frame! They come in two main flavors: 1) produce a vector of indices, or 2) produce a `logical` vector. These vectors can then be used to target particular rows (or columns) of a dataframe.
 
+I shall demonstrate the first strategy using the function `which`. Say I am only interested in AirBNB listings that have more than 4.5 stars, the `which` function gives a vector of indices that meet the condition specified.
 
-
-
-
-
-For example, returning to our example dataframe jellybeans, we may want to create a new dataframe that contains only those rows of jellybean which are yummy.  We could do this in a few different ways:
-
-```R
-> yummybeans <- jellybeans[jellybeans$yummy==T,]
-> yummybeans <- jellybeans[-which(jellybeans$yummy==F),]
-> yummybeans <- subset(jellybeans, jellybeans$yummy==T)
+```{R}
+> which(airbnbChicagoData$overall_satisfaction >= 4.5)
 ```
 
-But what if we want to do something a little more complicated? Like pull out all the entries in `chickwts` that match a list of feed types.
+To only get the rows, one can then simply use the vector output from the `which` function in a square bracket.
 
-```R
-> good.feed <- c("soybean","sunflower")
-> chickwts[which(chickwts$feed %in% good.feed),]
+```{R}
+> awesomeListings <- airbnbChicagoData[which(airbnbChicagoData$overall_satisfaction >= 4.5),]
 ```
 
+One can even have multiple conditions using the `&` (AND) and `|` (OR) operators.
 
+```{R}
+> airbnbChicagoData[which(airbnbChicagoData$overall_satisfaction >= 4.5 & airbnbChicagoData$neighborhood ==  "Ravenswood"),]
+```
 
+If you prefer, one may even use set operators `setdiff`, `intersect` and `union` to create compound indices rather than use conditionals. This may be a useful strategy if you may want to explore different combinations of conditions or have so many conditions that the code is becoming unreadable
 
+```{R}
+> highSatisInd <- which(airbnbChicagoData$overall_satisfaction >= 4.5)
+> ravenswoodInd <- which(airbnbChicagoData$neighborhood == "Ravenswood") 
+> airbnbChicagoData[intersect(highSatisInd, ravenswoodInd),]
+```
 
+##EXERCISE##
+* Using only single `which` function, subset the airbnb data to include only "Ravenswood" and "Wrigleyville" neighborhoods that have more than 3 reviews
+* Subset the airbnb data in such a way that it only contains Ravenswood listings with more than 3 reviews and Wrigleyville listings with overall satisfaction of 5.
 
+Coupled with negative indexing, one can choose instead to remove certain rows (rather than selecting the ones you want)
 
+```{R}
+> airbnbChicagoData[- which(airbnbChicagoData$overall_satisfaction < 4.5), ]
+```
 
+One can also combine both the column indexing with row indexing. Note how I no longer include a comma in my square bracket this is now operating on a vector (one-dimensional)
+```{R}
+> airbnbChicagoData$neighborhood[which(airbnbChicagoData$overall_satisfaction < 4.5)]
+```
 
+Alternatively, one may subset by row first, before extracting a column. In this case, the comma will be necessary!
+```{R}
+> airbnbChicagoData[which(airbnbChicagoData$overall_satisfaction < 4.5),]$neighborhood
+```
 
+However, one should be a little careful with conditionals in general, as NAs often don't work well with them. The safest strategy is to often to check every single stage first to ensure you are getting what you want! I took me years before I could code in R confidently enough, and with experience, you will hopefully start to preempt these errors and spend less time debugging. In this case, you may want to remove the NAs (see below).
 
+```{R}
+> airbnbChicagoData[- which(airbnbChicagoData$overall_satisfaction < 4.5), ]$overall_satisfaction
+```
 
+The second way to subset is to use logical vectors. These have the added advantage of being a little bit more readable, but with a small computational disadvantage (it turns out `which` works just a little faster, but will probably be negligible with small data sets).
+
+```{R}
+> airbnbChicagoData[airbnbChicagoData$overall_satisfaction < 4.5, ]
+> airbnbChicagoData[airbnbChicagoData$overall_satisfaction < 4.5 |  airbnbChicagoData$neighborhood == "Ravenswood", ]
+```
+
+One really powerful function is the `%in%` function. It produces a vector of logicals; TRUE if something is inside the provided vector or FALSE if it is not. This is especially useful if you have multiple categorical values that you would like to subset with. No need to create an individual conditional test for each one!!!
+
+```{R}
+> testData <- airbnbChicagoData[airbnbChicagoData$neighborhood %in% c("Ravenswood", "Wrigleyville"), ]
+> unique(testData$neighborhood)
+```
+
+The last way to subset a data frame is to use the `subset` function.
+
+```R
+> subset(data = airbnbChicagoData, overall_satisfaction == 5.0 & neighborhood %in% c("Ravenswood", "Wrigleyville"))
+```
+Notice that `overall_satisfaction` is not in quotes. This is because the subset function knows that to use only names within the data frame specified and not the larger workspace.
 
 ## Factors and levels
 Factors are a special class of vector, where the values represent categorical values. Some examples may include  treatments in an experimental study, or species in a comparative study.
