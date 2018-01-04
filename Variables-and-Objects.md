@@ -183,9 +183,9 @@ You can add new things to vectors.
 > myVector2 <- c(myVector,"thing")
 > myVector2
 [1] "1" "2" "3" "thing"
-> class(myVector)
+> class(myVector2)
 [1] "character"
-> myVector*3
+> myVector2*3
 Error in a * 3 : non-numeric argument to binary operator
 ```
 Notice that by adding a different type of data (a string instead of another numeric), you've changed the class of your vector. In other words, R no longer thinks of 3, 6, 15, and 20 as numbers but as text.
