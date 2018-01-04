@@ -125,85 +125,123 @@ It is ideal that your variable names contain no spaces, but let's see how R deal
 * To the .txt file, add a space to one of the column names and try importing it
 * To the .txt file, add a tab to one of the column names and try importing it
 
-## Checking out your dataframe
+## Built-in datasets
+R, and its many associated packages, also has many in-built datasets(https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/00Index.html). Typically, these datasets are extremely well curated, and used to demonstrate the usage of various functions in R. As such, they are often referred to within the help documentation of functions. To load a data set, we use the `data` function. 
+
+```{R}
+> data() # This shows what is available in base R, and the packages that you have loaded
+> data(iris)
+> print(iris)
+> data(mtcars)
+> print(mtcars)
+```
+
+## Checking out your data frame
 So far, we've learnt two basic functions (`head` and `tail`). Because data.frames are two-dimensional objects, they will have some of the same methods as that of matrices (e.g., `dim`, `nrow`, `ncol`).
 
 In addition, there are a bunch of other useful functions such as `str`, which gives the structure of the data frame
 
-```R
-class(airbnbChicagoData)
-dim(airbnbChicagoData)
-str(airbnbChicagoData)
+```{R}
+> class(airbnbChicagoData)
+> dim(airbnbChicagoData)
+> str(airbnbChicagoData)
 ```
 
-These are probably the most useful diagnostic functions in your R toolbox! Whenever you are getting any errors of any sort, it is quite often because your input is not in the right format (or typos)
+These are probably the most useful diagnostic functions in your R toolbox! Whenever you are getting any errors of any sort, it is quite often because your input is not in the right format (or typos).
 
 You can also return a vector of column names in your data frame using the `names`. This will become incredibly useful if you want to use particular columns to subset you data
 
-```R
+```{R}
 > names(airbnbChicagoData)
 ```
 
-There are also functions
-> unique(airbnbChicagoData)
-
-> unique(chickwts$feed)
-> range(chickwts$weight)
-
-> chickwts[order(chickwts$weight),]
-> chickwts[rev(order(chickwts$weight)),]
-> chickwts[order(chickwts$feed,chickwts$weight),]
-```
-
-**EXERCISE**: Take a few minutes to explore the AirBnB dataset `airbnbChicagoData`.  How many variables does it contain?  What data types are each variable?  
-
-Sort the dataframe `seeds` from the most seeds to the least seeds.  In the sorted data choose a sample of any 5 values of the variable `Length`.
-
-
-
-# Indexing and naming vectors within dataframes
-
+## Indexing with dataframes
 Dataframes are objects and should be assigned names according to the naming conventions we previously discussed - avoid underscores and hyphens.
 
 Similar to matrices, each location in a dataframe is called a cell or element and can be referred to by its numbered coordinates, which are called subscripts or indices and are surrounded by square brackets in the format [row, column].
 
-However, because each column has an associated name, we have an added way by which we can index particular columns in a dataframe. To do this, we use the `$` operator to refer to variables within dataframes.  For example `airbnbChicagoData$neighborhood` will refer to the variable `neighborhood` in the dataframe `airbnbChicagoData`.
-
 ```R
-airbnbChicagoData$neighborhood
-airbnbChicagoData$reviews
+> airbnbChicagoData[,1]
+> airbnbChicagoData[1:2,]
 ```
 
-The function `attach` allows variables in a dataframe to be called directly by name.  Unfortunately, use of this function can cause serious problems if variable names are duplicated in multiple dataframes.  It is good to know what `attach` does, you'll likely run across it, but avoid using it in your own work.  If you really want to use `attach` you MUST scrupulously `detach` the dataframe when you are finished with it.
-
-
-Many functions also have an argument 'data=' which allows you to specify the dataframe to be used with the function.  We'll see some excellent examples of this in the statistics section on day 3.  You can also use embed your function inside the function `with`.
+One cool feature of indices in R is that negative indices can be used to remove elements from vectors and rows or columns from matrices and dataframes. However, this is not recommended as it is an example of HARD CODING. If, for some reason, there has been changes to the original data frame regarding the order or number of columns, your code will break!! We will go through some strategies to deal with this in the Subsetting section below.
 
 ```R
-> mean(jellybeans$weights)
-> mean(jellybeans[,2])
-> with(jellybeans, mean(weights))
-### all return the same answer
+> airbnbChicagoData[-1,]
+> airbnbChicagoData[,-3]
 ```
 
-**EXERCISE**:  
-
-1. Find the median of all values of the variable `Length` in the dataframe `seeds`.  HINT:  We haven't learned how to find a maximum yet!  You may need to search for a help file!
-
-2. Find the mean of all entries in the variable `Length` (dataframe `seeds`) are greater than 20.  HINT
-
-
-## Negative Indexing
-One cool feature of indices in R is that negative indices can be used to remove elements from vectors and rows or columns from matrices and dataframes.
+Because each column has an associated name, we have ANOTHER way by which we can index particular columns in a dataframe. To do this, we use the `$` operator to refer to variables within dataframes.  For example `airbnbChicagoData$neighborhood` will refer to the variable `neighborhood` in the dataframe `airbnbChicagoData`.
 
 ```R
-> z <- c(3,4,5,6,7)
-> z[3]
-> z[-3]
-> y <- z[-3]
-
-> datmin <- dat[-1,] # Remove the first row.
+> airbnbChicagoData$neighborhood
+> airbnbChicagoData$reviews
 ```
+
+One can also extract particular columns using the square brackets and the name of the column.
+
+```R
+> airbnbChicagoData["reviews"]
+```
+## Useful functions with data frames
+Some useful functions when looking at particular columns include `unique`, which gives all unique values within a column, and table which gives a count of each unique values within a column
+
+```R
+unique(airbnbChicagoData$neighborhood)
+table(airbnbChicagoData$neighborhood)
+```
+
+Since these columns are extracted as vectors, the usual operators work on them
+
+```R
+mean(airbnbChicagoData$reviews)
+sum(airbnbChicagoData$reviews)
+```
+
+One can also order the rows by values in a column (or even multiple columns)
+```R
+> airbnbChicagoData[order(airbnbChicagoData$neighborhood),]
+> airbnbChicagoData[rev(order(airbnbChicagoData$reviews)),]
+> airbnbChicagoData[order(airbnbChicagoData$neighborhood, airbnbChicagoData$reviews),]
+```
+
+**EXERCISE**:
+
+* Take a few minutes to explore the AirBnB dataset `airbnbChicagoData`.  How many variables does it contain?  What data types are each variable?  
+
+* How many different neighborhoods are there?
+
+* Sort dataset by the number of bedrooms, followed by price to the least seeds.
+
+## Subsetting dataframes
+Frequently you will find yourself wanting to perform operations on parts of dataframes rather than the whole thing. Thankfully, there There are several functions for subsetting, including `subset`, `which`, `match`, and `%in%`.
+
+
+
+
+
+
+For example, returning to our example dataframe jellybeans, we may want to create a new dataframe that contains only those rows of jellybean which are yummy.  We could do this in a few different ways:
+
+```R
+> yummybeans <- jellybeans[jellybeans$yummy==T,]
+> yummybeans <- jellybeans[-which(jellybeans$yummy==F),]
+> yummybeans <- subset(jellybeans, jellybeans$yummy==T)
+```
+
+But what if we want to do something a little more complicated? Like pull out all the entries in `chickwts` that match a list of feed types.
+
+```R
+> good.feed <- c("soybean","sunflower")
+> chickwts[which(chickwts$feed %in% good.feed),]
+```
+
+
+
+
+
+
 
 
 
@@ -250,32 +288,6 @@ You can also merge two dataframes that share entries into a single dataframe.
 
 
 
-# Checking out your dataframe
-Once you've loaded or created a dataframe, you'll want to take a look at it.  You can print it and look at the whole thing, of course, but often you might be working with datasets that are too large to make this convenient.  Let's take a look at 'chickwts'.
-
-```R
-> dim(chickwts)  # How big is this dataset?  
-> class(chickwts)  # What type of object is it?
-
-> str(chickwts)  # What is its structure?
-> attributes(chickwts)
-# Based on what we've learned about the $ operator,
-# what do you think 'weight' and 'feed' are?
-
-> names(chickwts)
-
-> head(chickwts)
-> tail(chickwts)
-> chickwts[sample(72,10),]
-
-> levels(chickwts$feed)
-> unique(chickwts$feed)
-> range(chickwts$weight)
-
-> chickwts[order(chickwts$weight),]
-> chickwts[rev(order(chickwts$weight)),]
-> chickwts[order(chickwts$feed,chickwts$weight),]
-```
 
 **EXERCISE**: Take a few minutes to explore our dataset `seeds`.  How many variables does it contain?  What data types are each variable?  
 
@@ -306,50 +318,7 @@ Sometimes you may encounter missing values in dataframes.  These are abbreviated
 ```
 
 
-# Subsetting
-Frequently you will find yourself wanting to perform operations on parts of dataframes rather than the whole thing.  There are several functions for subsetting, including `subset`, `which`, `match`, and `%in%`.
 
-For example, returning to our example dataframe jellybeans, we may want to create a new dataframe that contains only those rows of jellybean which are yummy.  We could do this in a few different ways:
-
-```R
-> yummybeans <- jellybeans[jellybeans$yummy==T,]
-> yummybeans <- jellybeans[-which(jellybeans$yummy==F),]
-> yummybeans <- subset(jellybeans, jellybeans$yummy==T)
-```
-
-But what if we want to do something a little more complicated? Like pull out all the entries in `chickwts` that match a list of feed types.
-
-```R
-> good.feed <- c("soybean","sunflower")
-> chickwts[which(chickwts$feed %in% good.feed),]
-```
-
-**EXERCISE**: 
-
-1. Assign to the variable `length20seeds100` the subset of rows in the dataframe `seeds` for which `Chaparral` is greater than 15 and `Seeds` is less than 100.
-
-2. Assign to the variable `infl2010` a vector of all `InflNo` values from 2010.  Assign to the variable `infl2011` a vector of all `InflNo` values from 2011.  Use `%in%` to find the subset of `infl2010` values that were also recorded in 2011.
-
-
-
-Most of tomorrow will be spent on graphics and visualization, but to cap off what we've learned about dataframes, let's try out the function `plot()`.
-
-```R
-> plot(women$height,women$weight)
-
-# What happens when you reverse the order of the arguments?
-
-> plot(chickwts$feed,chickwts$weight)
-
-# What happens when you reverse the order of these arguments?  Why?
-```
-
-
-**EXERCISE**
-
-1. Using the dataframe `seeds` make a scatterplot with `InflNo` on the x-axis and `Seeds` on the y-axis for the subset of data collected in 2011.
-
-2. Using the dataframe `chickwts` make a boxplot with `feed` on the x-axis and `weight` on the y-axis with only the feeds linseed, soybean, and sunflower.
 
 
 
