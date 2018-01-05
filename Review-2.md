@@ -1,7 +1,33 @@
-### 6
+### 1
+Write a function that will take each element in a vector, substract off the mean, then divide by the standard deviation (i.e. centering and scaling your values). Then use the `runif` and `rnorm` functions to generate vectors >100 numbers. Use your function on these 2 vectors and make a histogram of the scaled values. 
+<!---
+```{R}
+
+## Write function
+ex3 <- function(x){
+  avg <- mean(x)
+  std.dev <- sd(x)
+  
+  new.value <- (x - avg)/std.dev
+  }
+
+## Create vectors using runif and rnorm
+unif.vec <- ex3(runif(200, min= 1, max= 50))
+norm.vec <- ex3(rnorm(200, mean= 0, sd= 10))
+
+## Make histograms
+hist(unif.vec)
+hist(norm.vec)
+
+```
+-->
+
+
+
+### 2
 
 Write a for loop that will populate a data.frame with all the unique combinations of red, green, blue and small, medium, and large
-
+<!---
 ```{R}
 
 ## Answer
@@ -14,12 +40,12 @@ for(i in 1:length(color)){
     df[i, j] <- paste(color[i], size[j], sep="/")
   }
 }
-
 ```
+-->
 
 
 ### 7 
-
+<!---
 Using for loops and if/else commands, write a function that will create a dataframe that indicates which letters of the alphabet are vowels. Your answer should be a dataframe with 2 columns and 26 rows. One columns lists all the letters of the alphabet, the other column should be a logical vector indicating if it is a vowel or not. (Hint: the command `letters` and `any` may be useful.)
 
 ```{R}
@@ -37,6 +63,8 @@ for(i in 1:length(letters)){
 df.letters
 
 ```
+-->
+
 
 ### 8
 Using the `Titanic` dataset write a loop to create a data frame that contains the survival frequency of adult males, adult females, child males and child females. (Hint: the `Titanic` data needs to be converted to a data frame first using `as.data.frame`)
