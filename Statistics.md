@@ -1,3 +1,24 @@
+-   [Introduction](#introduction)
+-   [Exploratory data analysis](#exploratory-data-analysis)
+    -   [Exercise 1: explore a classic dataset](#exercise-1-explore-a-classic-dataset)
+-   [Basic questions in statistics](#basic-questions-in-statistics)
+-   [Translating questions into "computer speak": modeling notation](#translating-questions-into-computer-speak-modeling-notation)
+    -   [Exercise 2: build models from questions](#exercise-2-build-models-from-questions)
+-   [Basic models 1: t-tests](#basic-models-1-t---tests)
+-   [Basic models 2: linear regression](#basic-models-2-linear-regression)
+-   [Basic models 3: ANOVA](#basic-models-3-ANOVA)
+-   [Additional information](#additional-information)
+
+Introduction
+------------
+
+R is language written for statistical computing and graphics. A large
+number of statistical methods are *built in* to R, and the vast
+remainder have been written as functions in downloadable packages,
+making R the perfect tool with which to visualize and analyze data. The
+purpose of this section is to introduce you to basic statistical methods
+that can be used to ask questions about data.
+
 Exploratory data analysis
 -------------------------
 
@@ -138,7 +159,7 @@ Using the `iris` dataset:
 3.  Make a boxplot of both Sepal.Length and Sepal.Width to visualize the
     summary statistics calculated above.
 
-Basic questions in statisics
+Basic questions in statistics
 ----------------------------
 
 1.  What kinds of variables am I dealing with?
@@ -308,12 +329,14 @@ Basic models 3: ANOVA
 ---------------------
 forthcoming
 
-Visually assessing normality
-----------------------------
+Additional information
+----------------------
+
+#### Visually assessing normality
 
 Knowing this, **how can we assess normality?** We can use data
 visualization to determine whether our data are normally distributed.
 
-**1. Residuals vs. fits**
+**1. Residuals vs. fits** plot()
 
 **2. Histogram of residuals**
