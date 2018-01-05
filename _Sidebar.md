@@ -12,7 +12,7 @@
     * Flow operators (if, else, while, for)
     * [Writing Basic Functions](https://github.com/ibgradR/Rworkshop_2018/wiki/writing-basic-functions)
     * [Apply](https://github.com/ibgradR/Rworkshop_2018/wiki/Apply)
-    * Statistics
+    * [Statistics](https://github.com/ibgradR/Rworkshop_2018/wiki/Statistics)
     * Exercises
 * Day 4
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review-2)
