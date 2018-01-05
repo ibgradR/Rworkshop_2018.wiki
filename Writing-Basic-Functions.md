@@ -10,22 +10,14 @@ Understanding the basis of how they work is great for interpreting help files, e
 
 Functions can take many forms, but the following is generic to basic data manipulation:
 ```R
-MyFunction <- function(Input1, Input2, ...){
- 
- if(... check inputs are of data type expected... == F){
-  
+MyFunction <- function(Input1, Input2, ...) {
+ if(... check inputs are of data type expected... == F) {
   stop('Your error message here')
-
  }
-
  TempValue1 <- operation(Input1)
-
  TempValue2 <- operation(Input2)
- 
  TempValue3 <- operation(TempValue1, TempValue2)
-
  return(TempValue3)
-
 }
 ```
 
