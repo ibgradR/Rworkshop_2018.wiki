@@ -155,7 +155,7 @@ be *discrete* (i.e., have a finite number of possible values) or
 types of variables that you are working with determine the kinds of
 questions you can ask about your data.
 
-1.  Is my data normal?
+2.  Is my data normal?
 
 The normal (or Gaussian) distribution is the basic model distribution in
 statistics. It's so basic, in fact, that R has a specific function that
