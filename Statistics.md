@@ -139,3 +139,33 @@ do what we should have done *in the first place* and plot the datasets.
 When we visually assess the data, we see that the summary statistics
 have led us astray--while each dataset has the same mean, variance, and
 regression line, the *structure* of each dataset is wildly different.
+
+Basic questions in statisics
+----------------------------
+
+1.  What kinds of variables am I dealing with?
+
+For our purposes, we can consider two "classes" of variables:
+*categorical* variables, which represent qualitative characteristics
+(e.g., hometown, field of study, or political affiliation), and
+*numerical* variables, which are qualitative and have meaning as a
+measurement. In addition, categorical and numerical variables can also
+be *discrete* (i.e., have a finite number of possible values) or
+*continuous* (i.e., have an infinite number of possible values). The
+types of variables that you are working with determine the kinds of
+questions you can ask about your data.
+
+1.  Is my data normal?
+
+The normal (or Gaussian) distribution is the basic model distribution in
+statistics. It's so basic, in fact, that R has a specific function that
+we can use to generate random data that follow a normal distribution:
+
+    hist(rnorm(1000))
+
+![](https://github.com/ibgradR/Rworkshop_2018/blob/wiki_files/Rnorm_example.png)
+
+A normal distribution is simply a continuous probability disbribution
+with a mean of 0 and a standard deviation of 1. The majority of basic
+statistical tests **assume that the data you are using follows a normal
+distribution**.
