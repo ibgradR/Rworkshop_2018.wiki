@@ -83,7 +83,7 @@ Modify the original function in the following ways to see how the outcomes diffe
 
 ## Main Exercise
 
-As revision from yesterday on different types of variables, objects, and using basic functions - look through this list of challenges and have a go at one or two, and see how far you get. This is freeform time for you to practise what you have learned. Some of the functions below are similar to the code you worked with yesterday.
+As revision from yesterday on different types of variables, objects, and using basic functions - look through this list of challenges and have a go at one or two, and see how far you get. This is freeform time for you to practice what you have learned. Some of the functions below are similar to the code you worked with yesterday.
 
 **Try and think in very small steps. Don't be afraid to use google**
 
