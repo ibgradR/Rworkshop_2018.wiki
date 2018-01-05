@@ -45,9 +45,9 @@ for(i in 1:length(color)){
 
 
 ### 7 
-<!---
-Using for loops and if/else commands, write a function that will create a dataframe that indicates which letters of the alphabet are vowels. Your answer should be a dataframe with 2 columns and 26 rows. One columns lists all the letters of the alphabet, the other column should be a logical vector indicating if it is a vowel or not. (Hint: the command `letters` and `any` may be useful.)
 
+Using for loops and if/else commands, write a function that will create a dataframe that indicates which letters of the alphabet are vowels. Your answer should be a dataframe with 2 columns and 26 rows. One columns lists all the letters of the alphabet, the other column should be a logical vector indicating if it is a vowel or not. (Hint: the command `letters` and `any` may be useful.)
+<!---
 ```{R}
 
 df.letters <- data.frame(letter= letters, vowel= rep(NA, 26), stringsAsFactors = FALSE)
