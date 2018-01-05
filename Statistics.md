@@ -3,22 +3,22 @@ Exploratory data analysis
 
 **What is exploratory data analysis?**
 
-Exploratory data analysis is an iterative cycle that involves: \*
-generating questions about data; \* searching for answers to these
-questions by visualizing, transforming, and modeling data; and \* using
-what you have learned to generate refine old questions and generate new
-ones.
+Exploratory data analysis is an iterative cycle that involves: 
+* generating questions about data; 
+* searching for answers to these questions by visualizing, transforming, and modeling data; and 
+* using what you have learned to generate refine old questions and generate new ones.
 
 This is not a formal process--there are no strict rules! Rather,
 exploratory data analysis (EDA) is a state of mind. When doing EDA, you
 utilize different techniques in order to investigate the *quality* of
 the data being used, as well as whether the data meets expectations. In
 a typical data-assessment cycle, I tend to ask the following questions:
-1. Can I visualize data in different ways to gain more insight? 2. How
-can I assess the normality of my data? 3. Does the data demonstrate
-heteroskedasticity (i.e., is the variation unequal across the range of
-values of a given variable)? 4. Should I make any transformations? 5.
-What kinds of broader questions can I ask with this data?
+1. Can I visualize data in different ways to gain more insight? 
+2. How can I assess the normality of my data? 
+3. Does the data demonstrate heteroskedasticity (i.e., is the variation unequal across the range of
+values of a given variable)? 
+4. Should I make any transformations? 
+5. What kinds of broader questions can I ask with this data?
 
 Of course, this is not an exhaustive list--you may take an entirely
 different approach to exploring your data! However, it is important to
