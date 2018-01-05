@@ -8,7 +8,9 @@ file and assign it to 'dat'. What is the class of 'dat'? Find the mean of the fi
 (Hint: look up the help menu for the read.table() function, scroll down and check out the 
 'sep' argument). 
 
+### 0.1 
 
+Assign the path of the working directory to its own variable _dir_. Assign the string "CanYouImportMe.csv" from the previous question to another variable _fileName_. Using the paste() function, combine these strings with a "/" between and use this output to load the table in with the read.csv() function. Congrats! You just learned how to load a file that could be outside the working directory!
 
 ### 1
 
