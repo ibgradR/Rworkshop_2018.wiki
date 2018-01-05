@@ -1,15 +1,20 @@
 Apply
 ================
 
--   [apply - iterating a function over dimensions of a matrix](#apply---iterating-a-function-over-dimensions-of-a-matrix)
-    -   [apply - Summary](#apply---summary)
+-   [Introduction](#introduction)
+-   [apply: Iterating a function over dimensions of a matrix](#apply-iterating-a-function-over-dimensions-of-a-matrix)
+    -   [apply: Summary](#apply-summary)
     -   [Exercise 1: apply](#exercise-1-apply)
--   [lapply (Apply a Function over a List or Vector)](#lapply-apply-a-function-over-a-list-or-vector)
-    -   [Exercise 2:](#exercise-2)
--   [sapply (The simplifier lapply)](#sapply-the-simplifier-lapply)
--   [tapply](#tapply)
-    -   [Exercise 3](#exercise-3)
+-   [lapply: Apply a function over a **l**ist or vector](#lapply-apply-a-function-over-a-list-or-vector)
+    -   [Exercise 2: lapply](#exercise-2-lapply)
+-   [sapply: The **s**implifier lapply](#sapply-the-simplifier-lapply)
+-   [tapply: Apply a function over categories in your data](#tapply-apply-a-function-over-categories-in-your-data)
+    -   [Exercise 3: tapply](#exercise-3-tapply)
+-   [mapply: Apply a function over each element of **m**ultiple objects](#mapply-apply-a-function-over-each-element-of-multiple-objects)
 -   [Extra information](#extra-information)
+
+Introduction
+------------
 
 The `*apply` family of functions is a useful and sometimes more elegant and computationally efficient way of performing iterative tasks without having to write for loops. A lot of problems can be solved by either writing loops or using `*apply` functions, but `*apply` functions are usually the fastest way of repeating tasks over datasets structured in matrices, arrays, data frames and lists.
 
@@ -17,8 +22,8 @@ When we use an `*apply` function, the order of iteration is not taken into accou
 
 There are many different flavours of `*apply` (hence the asterisk) such as `apply`, `tapply`, `mapply`, `lapply` just to name a few. One of the biggest differences among them is that they have different inputs and outputs (e.g., list, matrix or arrays). Because of this, I will only be covering the general working of these functions. We will then give you a vignette of even more powerful functions that build upon the idea of `apply`
 
-apply - iterating a function over dimensions of a matrix
---------------------------------------------------------
+apply: Iterating a function over dimensions of a matrix
+-------------------------------------------------------
 
 `apply` is a function that takes matrices as input. To illustrate how it works, let's first create a matrix called `neo`. One example of this sort of data might be a site-by-species matrix, where the values of matrix may represent the abundance of a species at a site.
 
@@ -62,17 +67,17 @@ However, one can write this in an `apply` function. Here, all you need to provid
 
 ``` r
 neoRowMeans2 <- apply(neo, MARGIN = 1, FUN = mean)
+neoRowMeans2
+```
+
+    ## [1]  2  5  8 11 14
+
+``` r
 neoColMeans2 <- apply(neo, MARGIN = 2, FUN = mean)
 neoColMeans2
 ```
 
     ## [1] 7 8 9
-
-``` r
-neoRowMeans2
-```
-
-    ## [1]  2  5  8 11 14
 
 You can also think of the argument `MARGIN` as the dimension that will remain in the result, i.e., if you use apply over the rows of a matrix with four rows, the result will have length four. If you use apply over the columns of a matrix with 10 columns, your result will have length 10.
 
@@ -110,7 +115,7 @@ dfColMax
     ## letters numbers 
     ##     "E"     "5"
 
-### apply - Summary
+### apply: Summary
 
 -   **Input:** matrix
 -   **Output:** array, matrix or vector, depending on which value is used for `MARGIN` argument
@@ -163,39 +168,105 @@ colMeans(iris[,-5])
     ## Sepal.Length  Sepal.Width Petal.Length  Petal.Width 
     ##     5.843333     3.057333     3.758000     1.199333
 
-lapply (Apply a Function over a List or Vector)
------------------------------------------------
+lapply: Apply a function over a **l**ist or vector
+--------------------------------------------------
 
-`lapply` allows you to apply a function over a vector or list you supply.
+`lapply` allows you to apply a function on each element of a vector or list you supply. Data frames are just a special type of list, so `lapply` also works on data frames.
 
 ``` r
 lapply(X = 1:4, FUN = function(x){x +3}) 
+```
 
+    ## [[1]]
+    ## [1] 4
+    ## 
+    ## [[2]]
+    ## [1] 5
+    ## 
+    ## [[3]]
+    ## [1] 6
+    ## 
+    ## [[4]]
+    ## [1] 7
+
+``` r
 lapply(X = list(1,2,3,4), FUN = function(x){x +3}) 
 ```
+
+    ## [[1]]
+    ## [1] 4
+    ## 
+    ## [[2]]
+    ## [1] 5
+    ## 
+    ## [[3]]
+    ## [1] 6
+    ## 
+    ## [[4]]
+    ## [1] 7
 
 Notice how `lapply` produces a list where each element contains the results for each iteration? This can be quite useful if you would like to keep each result that is produced separate, (for example, they might be in different formats and so cannot be combined). However, in some cases, you might want your apply function to aggregate your data into a common object.
 
 Because `lapply` operates over vectors, one can also iterate over vectors that consist of characters / strings. In this case, we can use the different species names to subset a dataframe
 
 ``` r
-> head(fakeData)
-  Species  Phenotype
-1       A  1.3805012
-2       B -0.7156619
-3       C  0.4115467
-4       A  1.8574053
-5       B  0.2817729
-6       C  1.8950119
-
-lapply(X = c("A", "B", "C"), FUN = function(x){subset(fakeData, Species == x})
+fakeData <- data.frame(Species = rep(c("A", "B", "C"), 8),
+                       Phenotype = rnorm(24)) 
+# Create 8 individuals each of Species A, B and C
+# Assume each individual's phenotype is drawn from a normal distribution
+head(fakeData)
 ```
+
+    ##   Species  Phenotype
+    ## 1       A -1.4963020
+    ## 2       B  0.4342717
+    ## 3       C -1.3088969
+    ## 4       A -0.4664624
+    ## 5       B  0.1271057
+    ## 6       C -0.2874481
+
+``` r
+lapply(X = c("A", "B", "C"), FUN = function(x){subset(fakeData, Species == x)})
+```
+
+    ## [[1]]
+    ##    Species  Phenotype
+    ## 1        A -1.4963020
+    ## 4        A -0.4664624
+    ## 7        A -1.1742872
+    ## 10       A -2.0187462
+    ## 13       A  1.1192583
+    ## 16       A  1.9191058
+    ## 19       A  1.3240285
+    ## 22       A -0.5081997
+    ## 
+    ## [[2]]
+    ##    Species    Phenotype
+    ## 2        B  0.434271664
+    ## 5        B  0.127105724
+    ## 8        B -0.005506779
+    ## 11       B -1.318330848
+    ## 14       B -2.199188996
+    ## 17       B -0.094265533
+    ## 20       B  0.143327797
+    ## 23       B -0.228849838
+    ## 
+    ## [[3]]
+    ##    Species   Phenotype
+    ## 3        C -1.30889688
+    ## 6        C -0.28744806
+    ## 9        C  1.34904317
+    ## 12       C -0.23616867
+    ## 15       C -0.26007155
+    ## 18       C  0.05800929
+    ## 21       C -0.57694835
+    ## 24       C -0.51191751
 
 \[Parallelising your code
 
 Another great feature of lapply is that is makes it really easy to parallelise your code. All computers now contain multiple CPUs, and these can all be put to work using the great multicore package.\]
 
-### Exercise 2:
+### Exercise 2: lapply
 
 Using only `lapply`:
 
@@ -203,59 +274,73 @@ Using only `lapply`:
 
 2.  Create a list of mean `weight` for different feed regimes in the dataset "chickwts"
 
-sapply (The simplifier lapply)
-------------------------------
+sapply: The **s**implifier lapply
+---------------------------------
 
 `sapply` is a wrapper function of `lapply` that will simplify the results into a vector, matrix or array.
 
 ``` r
-> sapply(X = 1:4, FUN = function(x){x +3}) 
- 4 5 6 7
-
-> sapply(X = 1:4, FUN = function(x){matrix(c(x, x+3), nrow = 1)}) 
-     [,1] [,2] [,3] [,4]
-[1,]    1    2    3    4
-[2,]    4    5    6    7
+sapply(X = 1:4, FUN = function(x){x +3}) 
 ```
+
+    ## [1] 4 5 6 7
+
+``` r
+sapply(X = 1:4, FUN = function(x){matrix(c(x, x+3), nrow = 1)}) 
+```
+
+    ##      [,1] [,2] [,3] [,4]
+    ## [1,]    1    2    3    4
+    ## [2,]    4    5    6    7
 
 Again, there are many different versions of `apply`, and you may find some useful to your work, while others perhaps less useful. The `apply` documentation provides good explanations for how each of them work, but the overall idea of iterating over a particular vector, list or factor is a good takehome message
 
-tapply
-------
+tapply: Apply a function over categories in your data
+-----------------------------------------------------
 
 We move on to another type of `apply` function. `tapply` is useful if you would like to iterate a function / task based on different levels of a factor (rather than rows or columns of a matrix). For example, one might have data for a particular phenotype for populations of three different species.
 
-Let's simulate a data set
+Let's go back to our simulated data set
 
 ``` r
-> fakeData <- data.frame(Species = rep(c("A", "B", "C"), 8),   # Create 8 individuals each of Species A, B and C
-                         Phenotype = rnorm(24)) # Assume each individual's phenotype is drawn from a normal distribution
+head(fakeData)
 ```
 
-Suppose I would like to find the mean or max value for phenotype for each of the species. I can use the `INDEX=` argument to specify the groupings by which I would like to apply function to operate.
+    ##   Species  Phenotype
+    ## 1       A -1.4963020
+    ## 2       B  0.4342717
+    ## 3       C -1.3088969
+    ## 4       A -0.4664624
+    ## 5       B  0.1271057
+    ## 6       C -0.2874481
+
+Suppose I would like to find the mean or max value for phenotype for each of the species. I can use the `INDEX =` argument to specify the groupings by which I would like to apply function to operate.
 
 ``` r
-> meanPheno <- tapply(X = fakeData$Phenotype, FUN = mean, INDEX = fakeData$Species)
-> meanPheno
-          A           B           C 
--0.04189405  0.34059682  0.61025646 
+meanPheno <- tapply(X = fakeData$Phenotype, FUN = mean, INDEX = fakeData$Species)
+meanPheno
 ```
+
+    ##          A          B          C 
+    ## -0.1627006 -0.3926796 -0.2217998
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
 ``` r
-> myRedundantFunction <- function(x){
-          sum(x) / length(x)
-  }
-> meanPheno <- tapply(X = fakeData$Phenotype, FUN = myRedundantFunction, INDEX = fakeData$Species)
-> meanPheno
-          A           B           C 
--0.04189405  0.34059682  0.61025646 
+myRedundantFunction <- function(x){sum(x) / length(x)}
+meanPheno <- tapply(X = fakeData$Phenotype, FUN = myRedundantFunction, INDEX = fakeData$Species)
+meanPheno
 ```
 
-### Exercise 3
+    ##          A          B          C 
+    ## -0.1627006 -0.3926796 -0.2217998
+
+### Exercise 3: tapply
 
 1.  Using the `iris` dataset and writing your own function, calculate the difference in mean Petal.Length for each species with the mean Petal.Length across all species
+
+mapply: Apply a function over each element of **m**ultiple objects
+------------------------------------------------------------------
 
 Extra information
 -----------------
