@@ -4,7 +4,8 @@ Using excel, make a spreadsheet with 5 rows and 3 columns filled with any number
 want. Save this file with Comma Separated Values (CSV) as "CanYouImportMe.csv" in a folder 
 anywhere you'd like on your computer. Using the read.table() function in R to import the 
 file and assign it to 'dat'. What is the class of 'dat'? Find the mean of the first column.
-(HINT: look up the help menu for the read.table() function, scroll down and check out the 
+
+(Hint: look up the help menu for the read.table() function, scroll down and check out the 
 'sep' argument). 
 
 
