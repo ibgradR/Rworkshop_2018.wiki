@@ -10,7 +10,7 @@
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review-1)
 * Day 3
     * Flow operators (if, else, while, for)
-    * Writing basic functions
+    * [Writing Basic Functions](https://github.com/ibgradR/Rworkshop_2018/wiki/writing-basic-functions)
     * Apply, ddply
     * Statistics
     * Exercises
