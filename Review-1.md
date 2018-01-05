@@ -46,30 +46,6 @@ str(df3)
 
 ### 3
 
-Write a function that will take each element in a vector, substract off the mean, then divide by the standard deviation (i.e. centering and scaling your values). Then use the `runif` and `rnorm` functions to generate vectors >100 numbers. Use your function on these 2 vectors and make a histogram of the scaled values. 
-<!---
-```{R}
-
-## Write function
-ex3 <- function(x){
-  avg <- mean(x)
-  std.dev <- sd(x)
-  
-  new.value <- (x - avg)/std.dev
-  }
-
-## Create vectors using runif and rnorm
-unif.vec <- ex3(runif(200, min= 1, max= 50))
-norm.vec <- ex3(rnorm(200, mean= 0, sd= 10))
-
-## Make histograms
-hist(unif.vec)
-hist(norm.vec)
-
-```
--->
-
-### 4
 Use the `iris` data set to calculate the difference between sepal length and sepal width for the setosa species. Then make a boxplot of these values. 
 <!---
 ```{R}
@@ -80,7 +56,7 @@ boxplot(setosa.df$sepal.diff)
 
 ```
 -->
-### 5
+### 4
 
 You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function for example `You owe $26.11 plus a 18% tip of $4.7`
 <!---
