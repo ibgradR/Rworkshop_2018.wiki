@@ -40,26 +40,18 @@ We'll start with working through the example function, and then remove parts of 
 Take a look at the following chunk of code, try and figure out the parts, and then run it in R. (Nothing will happen just yet! Just check for no error messages).
 ```R
 
-NewMean <- function(data){
-  
-  if(is.vector(data)==F){
+NewMean <- function(data) {
+  if(is.vector(data) == F) {
     stop('Data is not in vector format')
   }
-  
-  if(is.numeric(data)==F){
+  if(is.numeric(data) == F) {
     stop('Data is not numeric')
   }
-  
   samplesize <- NROW(data)
-  
   total <- sum(data)
-  
   meanvalue <- total/samplesize
-  
   return(meanvalue)
-  
 }
-
 ```
 
 We've created a new function which expects a vector of numbers. The function finds out how many rows there are (sample size), adds up the value in each row (total), and then calculates the arithmetic mean from these pieces of information (meanvalue).
@@ -70,9 +62,7 @@ We can test out the function we have created using some toy objects. We'll creat
 
 ```R
 testv1 <- c(2,3,4,5,7,7,8,9)
-
 testv2 <- c('two','three','four','five','seven','seven','eight','nine')
-
 testv3 <- matrix(c(2,3,4,5,7,7,8,9),ncol=2,nrow=4)
 ```
 
@@ -93,7 +83,7 @@ Modify the original function in the following ways to see how the outcomes diffe
 
 ## Main Exercise
 
-As revision from yesterday on different types of variables, objects, and using basic functions - look through this list of challenges and have a go at one or two, and see how far you get. This is freeform time for you to practise what you have learned. Some of the functions below are similar to the code you worked with yesterday.
+As revision from yesterday on different types of variables, objects, and using basic functions - look through this list of challenges and have a go at one or two, and see how far you get. This is freeform time for you to practice what you have learned. Some of the functions below are similar to the code you worked with yesterday.
 
 **Try and think in very small steps. Don't be afraid to use google**
 
