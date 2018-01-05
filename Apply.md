@@ -1,5 +1,3 @@
-Apply
-================
 
 -   [Introduction](#introduction)
 -   [apply: Iterating a function over dimensions of a matrix](#apply-iterating-a-function-over-dimensions-of-a-matrix)
@@ -218,12 +216,12 @@ head(fakeData)
 ```
 
     ##   Species  Phenotype
-    ## 1       A -1.4963020
-    ## 2       B  0.4342717
-    ## 3       C -1.3088969
-    ## 4       A -0.4664624
-    ## 5       B  0.1271057
-    ## 6       C -0.2874481
+    ## 1       A  0.6192648
+    ## 2       B -0.2848376
+    ## 3       C -0.6508692
+    ## 4       A -1.9461717
+    ## 5       B  0.3900684
+    ## 6       C -1.0334695
 
 ``` r
 lapply(X = c("A", "B", "C"), FUN = function(x){subset(fakeData, Species == x)})
@@ -231,36 +229,36 @@ lapply(X = c("A", "B", "C"), FUN = function(x){subset(fakeData, Species == x)})
 
     ## [[1]]
     ##    Species  Phenotype
-    ## 1        A -1.4963020
-    ## 4        A -0.4664624
-    ## 7        A -1.1742872
-    ## 10       A -2.0187462
-    ## 13       A  1.1192583
-    ## 16       A  1.9191058
-    ## 19       A  1.3240285
-    ## 22       A -0.5081997
+    ## 1        A  0.6192648
+    ## 4        A -1.9461717
+    ## 7        A -1.4898909
+    ## 10       A  0.1815627
+    ## 13       A -1.5676422
+    ## 16       A  0.1707825
+    ## 19       A  0.7177242
+    ## 22       A -1.3693881
     ## 
     ## [[2]]
-    ##    Species    Phenotype
-    ## 2        B  0.434271664
-    ## 5        B  0.127105724
-    ## 8        B -0.005506779
-    ## 11       B -1.318330848
-    ## 14       B -2.199188996
-    ## 17       B -0.094265533
-    ## 20       B  0.143327797
-    ## 23       B -0.228849838
+    ##    Species  Phenotype
+    ## 2        B -0.2848376
+    ## 5        B  0.3900684
+    ## 8        B -0.4636242
+    ## 11       B  0.8904106
+    ## 14       B  2.5890088
+    ## 17       B  0.5405415
+    ## 20       B -0.3152466
+    ## 23       B -0.7637050
     ## 
     ## [[3]]
     ##    Species   Phenotype
-    ## 3        C -1.30889688
-    ## 6        C -0.28744806
-    ## 9        C  1.34904317
-    ## 12       C -0.23616867
-    ## 15       C -0.26007155
-    ## 18       C  0.05800929
-    ## 21       C -0.57694835
-    ## 24       C -0.51191751
+    ## 3        C -0.65086915
+    ## 6        C -1.03346951
+    ## 9        C  0.47344376
+    ## 12       C  0.02967658
+    ## 15       C -1.04623362
+    ## 18       C -0.05446891
+    ## 21       C  0.28124247
+    ## 24       C  0.22907094
 
 \[Parallelising your code
 
@@ -307,12 +305,12 @@ head(fakeData)
 ```
 
     ##   Species  Phenotype
-    ## 1       A -1.4963020
-    ## 2       B  0.4342717
-    ## 3       C -1.3088969
-    ## 4       A -0.4664624
-    ## 5       B  0.1271057
-    ## 6       C -0.2874481
+    ## 1       A  0.6192648
+    ## 2       B -0.2848376
+    ## 3       C -0.6508692
+    ## 4       A -1.9461717
+    ## 5       B  0.3900684
+    ## 6       C -1.0334695
 
 Suppose I would like to find the mean or max value for phenotype for each of the species. I can use the `INDEX =` argument to specify the groupings by which I would like to apply function to operate.
 
@@ -322,7 +320,7 @@ meanPheno
 ```
 
     ##          A          B          C 
-    ## -0.1627006 -0.3926796 -0.2217998
+    ## -0.5854698  0.3228270 -0.2214509
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
@@ -333,7 +331,7 @@ meanPheno
 ```
 
     ##          A          B          C 
-    ## -0.1627006 -0.3926796 -0.2217998
+    ## -0.5854698  0.3228270 -0.2214509
 
 ### Exercise 3: tapply
 
