@@ -7,6 +7,7 @@
 -   [Basic models 1: t-tests](#basic-models-1-t---tests)
 -   [Basic models 2: linear regression](#basic-models-2-linear-regression)
 -   [Basic models 3: ANOVA](#basic-models-3-ANOVA)
+    -   [Exercise 3: statistical analyses](#exercise-3-statistical-analyses)
 -   [Additional information](#additional-information)
 
 Introduction
@@ -328,6 +329,11 @@ abundance of prey, or do prey control abundance of predators?
 Basic models 3: ANOVA
 ---------------------
 forthcoming
+
+### Exercise 3: statistical analyses
+1.
+2.
+3.
 
 Additional information
 ----------------------
