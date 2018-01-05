@@ -1,0 +1,177 @@
+Control flow
+================
+
+Introduction
+------------
+
+Computer programs and scripts are meant to help you to process a lot of information faster than you would without a computer. Basically, you want to say "Computer, do research for me", and get the results. However, you have to be a lot more specific with the set of instructions you give the computer. When giving complicated instructions to the computer there are three "commands" that become specially powerful: **if**, **while** and **for**.
+
+For comparison, you could have a very simple request for a librarian:
+
+'I would like to check out The Origin of Species.'
+
+Or a more complicated request:
+
+'I would like a list of papers and books authored by Darwin while he wasn't a Fellow of the Royal Society. For each book, if more than one edition exists, please include the date of the last edition available.'
+
+We will learn the **R** equivalent to the 'instructions' normally given in spoken language as **if**, **while** and **for** (and a few others).
+
+Basically we are interested in what is called *control flow*. This is the sequence in which statements, expressions and function calls are evaluated in a code. Code is written in a linear fashion that can be read from top to bottom. However, it isn't what happens when there are loops and conditions affecting the order in which each line of code is interpreted by the computer. For example, loops allow one to write few lines of code and give many instructions that are fairly similar.this is an effective way of automating repetive tasks. In the example above, we asked the librarian to do a repetive task for each book (check the last edition available).
+
+`if`/`else` statements
+----------------------
+
+Syntax:
+
+``` r
+code.before
+if( condition ){
+  expression1
+  etc
+}
+code.after
+```
+
+Explanation: `expression1` and `etc` will be interpreted *only* when `condition` is `TRUE`, but will be ignored when it is `FALSE`. Thus, when the condition is `FALSE` the computer will evaluate `code.before` and then `code.after`.
+
+**Note:**
+
+> 1.  Curly braces `{ }` are used to define code chunks
+> 2.  Indentation/tabulation really helps to keep your code organized and readable when within `if else` and loops `condition` is normally a logical operation, recall logicals from Day 1
+
+**Example:**
+
+``` r
+grade <- runif(n = 1, min = 0, max = 10)
+grade
+```
+
+    ## [1] 4.895947
+
+``` r
+if( grade >=6 ){
+  letter.grade <- "Pass"
+}
+```
+
+**`else`**
+Syntax:
+
+``` r
+code.before
+if( condition ){
+  expressions1
+} else{
+  expressions2
+}
+code.after
+```
+
+Explanation: same as before, `expressions1` will only run when condition is `TRUE`. However, `expressions2` will only be interpreted by the computer when condition is `FALSE`.
+
+**Example:**
+
+``` r
+grade <- runif(n = 1, min = 0, max = 10)
+grade
+```
+
+    ## [1] 5.971211
+
+``` r
+if( grade >=6 ){
+  letter.grade <- "Pass"
+} else{ 
+  letter.grade <- "Not Pass"
+}
+letter.grade
+```
+
+    ## [1] "Not Pass"
+
+**else if**
+Syntax:
+
+``` r
+if( condition ){
+  expressions1
+} else if(condition2){
+  expressions2
+} else{
+  expressions3
+}
+```
+
+**Example:**
+
+``` r
+grade <- runif(n = 1, min = 0, max = 10)
+grade
+```
+
+    ## [1] 2.751386
+
+``` r
+if( grade >=9 ){
+  letter.grade <- "A"
+} else if( grade >=8){ 
+  letter.grade <- "B"
+} else if(grade >=7){
+  letter.grade <- "C"
+} else if(grade >=6){
+  letter.grade <- "D"
+} else{
+  letter.grade <- "F"
+}
+letter.grade
+```
+
+    ## [1] "F"
+
+`while` loops
+-------------
+
+Syntax:
+
+``` r
+while( condition ){
+  expression1
+  expression2
+  etc
+}
+```
+
+In a `while` loop the expressions run (from top to botton) if the condition is `TRUE`. After running the last expression within the loop, `condition` is verified again and the loop restarts if it continues to be `TRUE`. Thus the loop will continue to run until the condition presented becomes false.
+
+**Example**
+
+``` r
+i <- 1
+max <- ncol(iris)
+while( i <  max){
+  class( iris[,i] )
+  i <- i + 1
+}
+```
+
+`for` loops
+-----------
+
+Syntax:
+
+``` r
+for (variable in sequence){
+  expressions
+}
+```
+
+At each interation, `variable` will assume one value from `sequence` (following its order).
+
+**Example**
+
+``` r
+max <- ncol(iris)
+for(i in 1:max){
+  class( iris[,i] )
+}
+```
