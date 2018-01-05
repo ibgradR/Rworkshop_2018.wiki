@@ -9,7 +9,7 @@
 * Day 2
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review-1)
 * Day 3
-    * Flow operators (if, else, while, for)
+    * [Flow operators (if, else, while, for)](https://github.com/ibgradR/Rworkshop_2018/wiki/Control-Flow)
     * [Writing Basic Functions](https://github.com/ibgradR/Rworkshop_2018/wiki/writing-basic-functions)
     * [Apply](https://github.com/ibgradR/Rworkshop_2018/wiki/Apply)
     * [Statistics](https://github.com/ibgradR/Rworkshop_2018/wiki/Statistics)
