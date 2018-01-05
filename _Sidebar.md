@@ -11,7 +11,7 @@
 * Day 3
     * Flow operators (if, else, while, for)
     * [Writing Basic Functions](https://github.com/ibgradR/Rworkshop_2018/wiki/writing-basic-functions)
-    * Apply, ddply
+    * [Apply](https://github.com/ibgradR/Rworkshop_2018/wiki/Apply)
     * Statistics
     * Exercises
 * Day 4
