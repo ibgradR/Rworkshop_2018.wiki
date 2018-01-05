@@ -41,25 +41,17 @@ Take a look at the following chunk of code, try and figure out the parts, and th
 ```R
 
 NewMean <- function(data){
-  
   if(is.vector(data)==F){
     stop('Data is not in vector format')
   }
-  
   if(is.numeric(data)==F){
     stop('Data is not numeric')
   }
-  
   samplesize <- NROW(data)
-  
   total <- sum(data)
-  
   meanvalue <- total/samplesize
-  
   return(meanvalue)
-  
 }
-
 ```
 
 We've created a new function which expects a vector of numbers. The function finds out how many rows there are (sample size), adds up the value in each row (total), and then calculates the arithmetic mean from these pieces of information (meanvalue).
@@ -70,9 +62,7 @@ We can test out the function we have created using some toy objects. We'll creat
 
 ```R
 testv1 <- c(2,3,4,5,7,7,8,9)
-
 testv2 <- c('two','three','four','five','seven','seven','eight','nine')
-
 testv3 <- matrix(c(2,3,4,5,7,7,8,9),ncol=2,nrow=4)
 ```
 
