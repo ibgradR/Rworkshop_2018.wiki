@@ -40,11 +40,11 @@ We'll start with working through the example function, and then remove parts of 
 Take a look at the following chunk of code, try and figure out the parts, and then run it in R. (Nothing will happen just yet! Just check for no error messages).
 ```R
 
-NewMean <- function(data){
-  if(is.vector(data)==F){
+NewMean <- function(data) {
+  if(is.vector(data) == F) {
     stop('Data is not in vector format')
   }
-  if(is.numeric(data)==F){
+  if(is.numeric(data) == F) {
     stop('Data is not numeric')
   }
   samplesize <- NROW(data)
