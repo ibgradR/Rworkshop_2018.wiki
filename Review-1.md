@@ -1,4 +1,4 @@
-### 0
+### 0.1
 
 Using excel, make a spreadsheet with 5 rows and 3 columns filled with any numbers you 
 want. Save this file with Comma Separated Values (CSV) as "CanYouImportMe.csv" in a folder 
@@ -8,7 +8,7 @@ file and assign it to 'dat'. What is the class of 'dat'? Find the mean of the fi
 (Hint: look up the help menu for the read.table() function, scroll down and check out the 
 'sep' argument). 
 
-### 0.1 
+### 0.2
 
 Assign the path of the working directory to its own variable _dir_. Assign the string "CanYouImportMe.csv" from the previous question to another variable _fileName_. Using the paste() function, combine these strings with a "/" between and use this output to load the table in with the read.csv() function. Congrats! You figured out how to load the file in no matter what the working directory is!
 
