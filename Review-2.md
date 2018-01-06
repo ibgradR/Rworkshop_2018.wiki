@@ -74,6 +74,17 @@ p
 t
 -->
 
+### 5
+
+Populate a 5x5 matrix `mat` with random generated numbers. Use loops to extract the upper off diagonal of `mat`.
+
+
+### 6
+
+Write a function that calculates the sales tax of a product given its price and category. Use the following rates: 
+Groceries 0%, Clothes 5%, Alcohol 12 %, Other 7.5%
+Test your function!
+
 ### 7 
 
 Using for loops and if/else commands, write a function that will create a dataframe that indicates which letters of the alphabet are vowels. Your answer should be a dataframe with 2 columns and 26 rows. One columns lists all the letters of the alphabet, the other column should be a logical vector indicating if it is a vowel or not. (Hint: the command `letters` and `any` may be useful.)
