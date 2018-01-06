@@ -4,10 +4,12 @@
 -   [Basic questions in statistics](#basic-questions-in-statistics)
 -   [Translating questions into "computer speak": modeling notation](#translating-questions-into-computer-speak-modeling-notation)
     -   [Exercise 2: build models from questions](#exercise-2-build-models-from-questions)
--   [Basic models 1: t-tests](#basic-models-1-t---tests)
+-   [Basic models 1: t-tests](#basic-models-1-t-tests)
+    -   [Exercise 3: t-tests](#exercise-3-t-tests)
 -   [Basic models 2: linear regression](#basic-models-2-linear-regression)
+    -   [Exercise 4: linear regression](#exercise-4-linear-regression)
 -   [Basic models 3: ANOVA](#basic-models-3-ANOVA)
-    -   [Exercise 3: statistical analyses](#exercise-3-statistical-analyses)
+    -   [Exercise 5: ANOVA](#exercise-5-ANOVA)
 -   [Additional information](#additional-information)
 
 Introduction
@@ -149,8 +151,7 @@ When we visually assess the data, we see that the summary statistics
 have led us astray--while each dataset has the same mean, variance, and
 regression line, the *structure* of each dataset is wildly different.
 
-Exercise 1: explore a classic dataset
--------------------------------------
+### Exercise 1: explore a classic dataset
 
 Using the `iris` dataset:
 
@@ -161,7 +162,7 @@ Using the `iris` dataset:
     summary statistics calculated above.
 
 Basic questions in statistics
-----------------------------
+-----------------------------
 
 1.  What kinds of variables am I dealing with?
 
@@ -188,8 +189,7 @@ we can use to generate random data that follow a normal distribution:
 A normal distribution is simply a continuous probability disbribution
 with a mean of 0 and a standard deviation of 1. The majority of the
 following statistical tests **assume that the data you are using follows
-a normal distribution**. For a brief overview of ways to assess
-normality in R, see the section "visually assessing normality" below.
+a normal distribution**.
 
 Translating questions into "computer speak": modeling notation
 --------------------------------------------------------------
@@ -202,7 +202,7 @@ precise, we use precise notation to define our questions about data.
 Let us explore modeling notation by asking questions about the `mtcars`
 dataset.
 
-    data(mtcars) # load built-in dataset
+    data('mtcars') # load built-in dataset
     head(mtcars) # peek at first few rows of data
 
     ##                    mpg cyl disp  hp drat    wt  qsec vs am gear carb
@@ -253,6 +253,7 @@ variables themselves should be included.
 
 There are a wide variety of symbols that we can use to ask questions of
 our data in R; these are summarized in the table below.
+
 ![](https://github.com/ibgradR/Rworkshop_2018/blob/wiki_files/notation_table.png)
 
 It is critical to remember that you determine how to build a model
@@ -260,15 +261,185 @@ It is critical to remember that you determine how to build a model
 modeling should be question-driven; always remain in the driver's seat
 of your analyses!
 
-Exercise 2: build models from questions
----------------------------------------
+### Exercise 2: build models from questions
 
-1. Translate the following into model notation: "`iris` sepal length is determined by all petal measurements, as well as the interaction between sepal length and petal length."
-2. Look at the other variables included in `mtcars`. Which of these do you think most influences the miles per gallon of a given model? Write out a statement in your comments, then model this statement using proper notation. 
+1.  Translate the following into a model: "`iris` sepal length is
+    determined by all petal measurements, as well as the interaction
+    between sepal length and petal length."
+2.  Look at the other variables included in `mtcars`. Which of these do
+    you think most influences the miles per gallon of a given model?
+    Write out a statement in your comments, then model this statement
+    using proper notation.
 
 Basic models 1: t-tests
 -----------------------
-forthcoming 
+
+One of the most common statisitcal tests used in preliminary data
+analysis is the t-test, which is used to determine whether samples could
+have been drawn from the same distribution. In other words, t-tests aim
+to determine whether sample means are significantly different.
+Significance is determined based on a t-critical value; if the
+t-statistic (a measurement of the size difference between samples
+relative to their variation) is greater than a t-critical value
+determined by the sample size of your data, the difference between
+samples is *statistically significant.*
+
+### 1-sample t-tests; paired t-tests
+
+1-sample t-tests *compare a sample mean to a value determined by the
+null hypothesis* (e.g., average eggs produced by happy chickens at Point
+Reyes weigh 30 ounces). Paired t-tests act similarly; they calculate
+differences between paired observations (e.g., extent of leaf damage by
+herbivores before and after treatment with pesticide), then perform a
+1-sample t-test on the differences.
+
+**1-sample t-tests:** 
+* determine whether the true mean of a given
+sample (*μ*) indicates that the sample was drawn from a population with
+a known mean (*m*<sub>0</sub>) 
+* have a null hypothesis
+*H*<sub>0</sub> : *μ* = *m*<sub>0</sub> (i.e., the true mean does not
+differ from the comparison value) 
+* test whether *μ* is *either*
+greater than, less than, or not equal to *m*<sub>0</sub>
+
+Let's see a 1-sample t-test in action. Perhaps we think that Coca-Cola
+is cheating its customers out of a good drink by underfilling 500 mL
+bottles of soda:
+
+    vols <- runif(15, min = 490, max = 500) # randomly generate 15 numbers between 490 and 500
+    t.test(vols, mu = 500, alternative = 'less', conf.level = 0.99) # run a 1-sample t-test with the alternative hypothesis that the true mean is less than 500 mL; set the confidence level to 0.99 (alpha = 0.01)
+
+    ## 
+    ##  One Sample t-test
+    ## 
+    ## data:  vols
+    ## t = -8.0867, df = 14, p-value = 6.038e-07
+    ## alternative hypothesis: true mean is less than 500
+    ## 99 percent confidence interval:
+    ##      -Inf 495.9286
+    ## sample estimates:
+    ## mean of x 
+    ##  493.9724
+
+Here we see that we can reject the null hypothesis--looks like our
+lawsuit against the greedy soda giants will stand up in court!
+
+**Paired t-tests:** 
+* determine whether the mean of the differences
+between two paired samples differs significantly from 0 
+* have a null
+hypothesis *H*<sub>0</sub> : *μ*<sub>*d*</sub> = *μ*<sub>0</sub> (i.e.,
+the population mean of the differences *μ*<sub>*d*</sub> equals the
+hypothesized mean of the differences *μ*<sub>0</sub>) 
+* test whether
+*μ*<sub>*d*</sub> is *either* greater than, less than, or not equal to
+*μ*<sub>0</sub>
+
+Let's create a paired dataset to see how these tests work. Say we are
+investigating the weight of mice before and after some treatment:
+
+    before <- c(200.1, 190.9, 192.7, 213, 241.4, 196.9, 172.2, 185.5, 205.2, 193.7)
+    after <- c(392.9, 393.2, 345.1, 393, 434, 427.9, 422, 383.9, 392.3, 352.2)
+    weights <- as.data.frame(cbind(before, after))
+
+    t.test(weights$before, weights$after, paired = TRUE)
+
+    ## 
+    ##  Paired t-test
+    ## 
+    ## data:  weights$before and weights$after
+    ## t = -20.883, df = 9, p-value = 6.2e-09
+    ## alternative hypothesis: true difference in means is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -215.5581 -173.4219
+    ## sample estimates:
+    ## mean of the differences 
+    ##                 -194.49
+
+As with 1-sample t-tests, the R call is the same: `t-test()` is an
+all-encompassing command that allows you to specify which test you wish
+to perform.
+
+As a reminder, be sure that **always make sure that the tests you wish
+to perform are appropriate for your data**. Both 1-sample and paired
+t-tests require that the dependent variable be continuous and
+approximately normally distributed and assumes that observations are
+independent.
+
+### 2-sample t-tests
+
+2-sample t-tests follow the same logic: they assume that both groups are
+drawn from normal distributions, with a null hypothesis that the two
+means are equal (*H*<sub>0</sub> : *μ*<sub>1</sub> = *μ*<sub>2</sub>),
+and an alternative hypothesis (*H*<sub>*a*</sub>) that they are not.
+
+We can use the built-in dataset `diamonds` to assess whether diamonds of
+"Premium" and "Very Good" quality are different (or whether we're paying
+extra for a label):
+
+    data('diamonds')
+    head(diamonds) # this dataset contains ~54,000 observations of diamonds of varying quality. Let's assess whether the price of 'Very Good' and 'Premium' diamonds differs significantly:
+
+    ## # A tibble: 6 x 10
+    ##   carat       cut color clarity depth table price     x     y     z
+    ##   <dbl>     <ord> <ord>   <ord> <dbl> <dbl> <int> <dbl> <dbl> <dbl>
+    ## 1  0.23     Ideal     E     SI2  61.5    55   326  3.95  3.98  2.43
+    ## 2  0.21   Premium     E     SI1  59.8    61   326  3.89  3.84  2.31
+    ## 3  0.23      Good     E     VS1  56.9    65   327  4.05  4.07  2.31
+    ## 4  0.29   Premium     I     VS2  62.4    58   334  4.20  4.23  2.63
+    ## 5  0.31      Good     J     SI2  63.3    58   335  4.34  4.35  2.75
+    ## 6  0.24 Very Good     J    VVS2  62.8    57   336  3.94  3.96  2.48
+
+    vgood <- diamonds %>% filter(cut == 'Very Good') # create a subset based on cut category
+    premium <- diamonds %>% filter(cut == 'Premium')
+
+    t.test(vgood$price, premium$price, alternative = 'less', conf.level = 0.99) # test whether price is significantly different
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  vgood$price and premium$price
+    ## t = -11.696, df = 25844, p-value < 2.2e-16
+    ## alternative hypothesis: true difference in means is less than 0
+    ## 99 percent confidence interval:
+    ##       -Inf -482.6497
+    ## sample estimates:
+    ## mean of x mean of y 
+    ##  3981.760  4584.258
+
+    t.test(vgood$carat, premium$carat, alternative = 'less', conf.level = 0.99) # test whether carat measurements are significantly different
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  vgood$carat and premium$carat
+    ## t = -14.121, df = 25863, p-value < 2.2e-16
+    ## alternative hypothesis: true difference in means is less than 0
+    ## 99 percent confidence interval:
+    ##         -Inf -0.07147527
+    ## sample estimates:
+    ## mean of x mean of y 
+    ## 0.8063814 0.8919549
+
+It appears that our theories continue to be unfounded--while very good
+diamonds cost significantly less (i.e., have a significantly different,
+and lesser, price) than premium diamonds, they also have a significantly
+different, and lower, carat rating.
+
+So, in short, t-tests are useful for determining whether samples
+actually differ! In addition, there are many ways to customize a t-test.
+**Just be sure to *think* about your data, and the questions you wish to
+ask of it, before diving into test.**
+
+### Exercise 3: t-tests
+
+1.  Run a one-sided t-test (i.e., using
+    *H*<sub>*a*</sub> : *μ*<sub>1</sub> &lt; *μ*<sub>2</sub> or
+    *H*<sub>*a*</sub> : *μ*<sub>1</sub> &gt; *μ*<sub>2</sub>) to
+    determine whether 8-cylinder cars get significantly lower mpg than
+    6-cylinder cars. Make sure to *take a look at your data* to help
+    you choose an appropriate alternative hypothesis.
 
 Basic models 2: linear regression
 ---------------------------------
@@ -326,23 +497,92 @@ straightforward, e.g. island area determines diversity, or they can be
 less sure of the direction of influence, e.g. do predators control
 abundance of prey, or do prey control abundance of predators?
 
+### Exercise 4: linear regression
+
+1.  Let's go back to a familiar question: does the weight of a car
+    affect its mpg? Run this linear model and extract the coefficients.
+
 Basic models 3: ANOVA
 ---------------------
-forthcoming
 
-### Exercise 3: statistical analyses
-1.
-2.
-3.
+Analysis of variance (ANOVA) is a statistical method used to test for
+differences between means. ANOVAs differ from t-tests in that they
+assess *general* differences between means; ANOVAs make inferences about
+differences between groups by analyzing their variance.
+
+Perhaps we wish to assess whether three types of music (heavy metal,
+electronic, and jazz) differently affect partipants' scores on a
+mathematics exam. The resulting data will have the following structure:
+
+    music <- as.data.frame(cbind(runif(10, min = 50, max = 100), runif(10, min = 70, max = 100), runif(10, min = 80, max = 100)))
+    names(music) <- c('metal', 'electronic', 'jazz')
+    music
+
+    ##       metal electronic     jazz
+    ## 1  93.25043   71.15085 92.82447
+    ## 2  53.40890   87.26717 99.82346
+    ## 3  73.95846   94.51181 83.85269
+    ## 4  67.53599   93.14720 99.43301
+    ## 5  68.82013   73.14123 80.68360
+    ## 6  80.21157   86.52828 86.76335
+    ## 7  88.69327   86.01816 91.00523
+    ## 8  86.71473   84.83712 83.93830
+    ## 9  80.58739   78.65212 93.78819
+    ## 10 75.92598   89.62554 87.79880
+
+Here we have generated a dataset with three *treatments* (i.e., types of
+music) which are applied to three samples with 10 individuals (or
+*experimental units*). Here, the treatments (independent or explanatory
+variables) are categorical, while the test scores we gathered (dependent
+or response variables) are quantitative. \*\*ANOVAs can be used to test
+for significant differences in the means of the dependent variable given
+the different levels of the categorical independent variable.
+
+Let's run an ANOVA to see whether music type genuinely affects
+performance. In order to do so, we will need to create a categorical
+variable indicating the type of music played for each group of
+test-takers. We can do this easily with dplyr:
+
+    musicdf <- bind_rows(transmute(music, score = metal, genre = 'metal'), transmute(music, score = electronic, genre='electronic'), transmute(music, score = jazz, genre='jazz'))
+
+    simple.anova <- aov(score ~ genre, data = musicdf)
+    summary(simple.anova)
+
+    ##             Df Sum Sq Mean Sq F value Pr(>F)  
+    ## genre        2  862.7   431.3   5.332 0.0112 *
+    ## Residuals   27 2184.1    80.9                 
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+It appears that the genre of music does have an effect on performance
+(that is, we can reject the null hypothesis
+*H*<sub>0</sub> : *μ*<sub>*m**e**t**a**l*</sub> = *μ*<sub>*e**l**e**c**t**r**o**n**ic*</sub> = *μ*<sub>*j**a**zz*</sub>)!
+
+**It is very important to note that ANOVA is a *collection* of
+statistical models used to analyze differences between groups**; the
+above example is a simple, one-way ANOVA (y ~ A), but ANOVAs can be used
+to assess differences resulting from a variety of different experimental
+designs. These include: 
+* a randomized block design, where B is the
+blocking factor: y ~ A + B 
+* a two-way factorial design (i.e., includes
+interaction effects): y ~ A + B + A:B, or y ~ A*B 
+* a design where
+explanatory variables are both categorical and continuous: y ~ A + x
+(i.e., ANCOVA) 
+Each of these 'types' of ANOVA utilize the R call
+`aov()`--but, as you can imagine, there are many ways to run an ANOVA in
+R! For a good overview of the many uses of ANOVA, see: . As always, **be
+sure that your data are appropriate** before using this test.
+
+### Exercise 5: ANOVA
+
+1.  Run an ANOVA using the R `diamonds` dataset to test whether the
+    color of a diamond affect its depth.
+2.  Test whether the cut of a diamond is affected by both carat and
+    clarity.
 
 Additional information
 ----------------------
 
-#### Visually assessing normality
-
-Knowing this, **how can we assess normality?** We can use data
-visualization to determine whether our data are normally distributed.
-
-**1. Residuals vs. fits** plot()
-
-**2. Histogram of residuals**
+### Useful packages
