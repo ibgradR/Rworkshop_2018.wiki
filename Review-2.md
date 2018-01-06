@@ -43,6 +43,36 @@ for(i in 1:length(color)){
 ```
 -->
 
+### 3
+
+Lets simulate you are rolling a ten sided die until you get 10, but you want to keep track of all the numbers sampled. To do that, create a vector representing the sequence of dice rolls. The length of the vector is indetermined, it contains only the integers 1 to 10 and number 10 appears only once (the last roll of the die). Repeat this process 1000 times, storing the vectors in a list and then plot a histogram of vector lengths.
+
+<!---
+dice.rolls <- list(NA)
+for(i in 1:1000){
+  d <- sample(x=1:10, size=1)
+  while(d[length(d)] != 10){
+    d <- c(d, sample(x=1:10, size=1))
+  }
+  dice.rolls[[i]] <- d
+}
+hist(sapply(dice.rolls, length))
+-->
+
+### 4
+
+You are following a population of 80 adult trees and you expect that forty percent of the population dies every year. Create a vector with the number of trees you expect to find a live every year. For how many years do you expect the population to exist (have more than one individual)?
+
+<!---
+p <- 80
+t <- 1
+while(p[t]>1){
+  p<-c(p, p[t]*0.6)
+  t<-t+1
+}
+p
+t
+-->
 
 ### 7 
 
