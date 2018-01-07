@@ -1,0 +1,570 @@
+The `tiyverse` is a set of relatively new R packages designed to streamline working with data frames. The tiyverse includes dozens of packages, but six comprise the core tidyverse: `ggplot2`, `dplyr`, `tidyr`, `readr`, `purr`, and `tibble`. This tutorial will cover `tibble`, `dplyr`, and `tidyr`; today's other tutorial is focused on `ggplot2`.
+
+First be sure to install and load the `tidyverse` library. You could install and load the constituent libraries individually, but `tidyverse` does them all at once.
+
+```{R, message=F}
+# install.packages("tidyverse")
+library(tidyverse)
+```
+
+<br>
+
+## Overview
+
+`dplyr` and `tidyr` together provide a set of functions that make changes to data frames. We'll cover the most important ones below. You may find it helpful to refer to the cheatsheets from RStudio on these topics, [here](https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf) and [here](https://github.com/rstudio/cheatsheets/raw/master/data-import.pdf).
+
+
+Modify tables:
+
+* `mutate()` adds or modifies a column.
+* `select()` subsets columns by name.
+* `filter()` subsets rows based on logical conditions.
+* `summarize()` calculates statistics across multiple rows.
+* `arrange()` sorts by column values.
+
+
+Join tables:
+
+* `left_join()` adds or modifies a column.
+* `full_join()` adds or modifies a column.
+
+
+Reorganize tables:
+
+* `gather()` converts columns into rows.
+* `spread()` .
+* `unite()` adds or modifies a column.
+* `separate()` adds or modifies a column.
+
+
+<br>
+
+## tibble
+
+All the `tibble` package does is provide an ever-so-slightly different version of data frames. For our purposes the main difference is that when you print a `tibble` to the console, it prints a tidy subset of the table that fits on the screen, rather than the entire sprawling behemoth. `tidyverse` functions accept either data frames or tibbles as inputs but return tibbles as outputs. You can ignore the distinction -- for most intents and purposes tibbles work just like data frames, both inside and outside the tidyverse.
+
+<br>
+
+## The pipe
+
+Before we get into the meat of the tidyverse functions, let's meet the pipe: `%>%`
+
+The pipe lets you link function calls together, automatically inserting the result of one expression into the first argument of the next function. These examples show standard and piped versions of some super basic functions:
+
+```{R}
+sqrt(10)
+10 %>% sqrt()
+
+c(2, 7, 4)
+2 %>% c(7, 4)
+```
+
+What if you want to pipe something into an argument that is not the first argument of your function? No problem, just insert a dot where you want the piped expression to go:
+
+```{R}
+10 %>% rnorm(n = 5, mean = ., sd = 1)
+```
+
+This may all seem inane in such a simple context, but in an analysis that involves a bunch of consecutive operations, it can help make your code way shorter and more intuitive. Let's say we wanted to simulate a vector of numbers, square them, remove NA values, rescale the values, and then take the mean. Here's a way to do that in base R:
+
+```{R}
+my_simulated_data_set <- seq(0, 100, 5)
+my_simulated_data_set <- c(my_simulated_data_set, NA)
+my_simulated_data_set <- sample(my_simulated_data_set, 30, replace=T)
+my_simulated_data_set <- sqrt(my_simulated_data_set)
+my_simulated_data_set <- na.omit(my_simulated_data_set)
+my_simulated_data_set <- scale(my_simulated_data_set, center=F, scale=T)
+mean(my_simulated_data_set)
+```
+
+But dang, having to write `my_simulated_data_set` and `<-` over and over sure wasted a lot of time and detracted from the readability of the code. We could shorten things up with nested function calls, but then it's even harder to see what's going on, because the function names aren't in order and they're separated from their arguments:
+
+```{R}
+mean(scale(na.omit(sqrt(sample(c(seq(0, 100, 5), NA), 30, replace=T))), center=F, scale=T), na.rm=T)
+```
+
+Now let's try it with the pipe. Shorter and less cluttered than the first way, and much more readable than the second way: 
+
+```{R}
+seq(0, 100, 5) %>%
+      c(NA) %>%
+      sample(30, replace=T) %>%
+      sqrt() %>%
+      na.omit() %>%
+      scale(center=F, scale=T) %>%
+      mean(na.rm=T)
+```
+
+Every one of the `tidyverse` functions we'll cover takes a data frame as it's first argument, and also returns a data frame. Because of this, we can almost always link them together with a pipe, making our code cleaner to read and write.
+
+
+
+<br>
+
+## Modifying data
+
+We'll use the built-in dataset called `storms` for this tutorial.
+
+```{R}
+str(storms)
+```
+
+
+### mutate()
+
+`mutate` adds or modifies a variable, and returns the modified data frame.
+
+The `mutate` function takes 2+ arguments: a dataset, and one or more expressions creating new variables. The syntax is simple, as if all variables were in the local environment rather than part of a data frame -- no quotes, brackets, or dollar signs, just the bare variable names and an equals sign.
+
+```{R}
+# mutate(storms, force = wind ^ 3)
+storms %>%
+      mutate(force = wind ^ 3)
+
+# A tibble: 10,010 x 14
+    name  year month   day  hour   lat  long              status category  wind pressure ts_diameter hu_diameter force
+   <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>               <chr>    <ord> <int>    <int>       <dbl>       <dbl> <dbl>
+ 1   Amy  1975     6    27     0  27.5 -79.0 tropical depression       -1    25     1013          NA          NA 15625
+ 2   Amy  1975     6    27     6  28.5 -79.0 tropical depression       -1    25     1013          NA          NA 15625
+ 3   Amy  1975     6    27    12  29.5 -79.0 tropical depression       -1    25     1013          NA          NA 15625
+ 4   Amy  1975     6    27    18  30.5 -79.0 tropical depression       -1    25     1013          NA          NA 15625
+ 5   Amy  1975     6    28     0  31.5 -78.8 tropical depression       -1    25     1012          NA          NA 15625
+ 6   Amy  1975     6    28     6  32.4 -78.7 tropical depression       -1    25     1012          NA          NA 15625
+ 7   Amy  1975     6    28    12  33.3 -78.0 tropical depression       -1    25     1011          NA          NA 15625
+ 8   Amy  1975     6    28    18  34.0 -77.0 tropical depression       -1    30     1006          NA          NA 27000
+ 9   Amy  1975     6    29     0  34.4 -75.8      tropical storm        0    35     1004          NA          NA 42875
+10   Amy  1975     6    29     6  34.0 -74.8      tropical storm        0    40     1002          NA          NA 64000
+# ... with 10,000 more rows
+```
+
+```{R}
+storms %>%
+      mutate(wind = wind / 1.15078,
+             long = ifelse(long<0, 360+long, long))
+
+# A tibble: 10,010 x 13
+    name  year month   day  hour   lat  long              status category     wind pressure ts_diameter hu_diameter
+   <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>               <chr>    <ord>    <dbl>    <int>       <dbl>       <dbl>
+ 1   Amy  1975     6    27     0  27.5 281.0 tropical depression       -1 21.72440     1013          NA          NA
+ 2   Amy  1975     6    27     6  28.5 281.0 tropical depression       -1 21.72440     1013          NA          NA
+ 3   Amy  1975     6    27    12  29.5 281.0 tropical depression       -1 21.72440     1013          NA          NA
+ 4   Amy  1975     6    27    18  30.5 281.0 tropical depression       -1 21.72440     1013          NA          NA
+ 5   Amy  1975     6    28     0  31.5 281.2 tropical depression       -1 21.72440     1012          NA          NA
+ 6   Amy  1975     6    28     6  32.4 281.3 tropical depression       -1 21.72440     1012          NA          NA
+ 7   Amy  1975     6    28    12  33.3 282.0 tropical depression       -1 21.72440     1011          NA          NA
+ 8   Amy  1975     6    28    18  34.0 283.0 tropical depression       -1 26.06927     1006          NA          NA
+ 9   Amy  1975     6    29     0  34.4 284.2      tropical storm        0 30.41415     1004          NA          NA
+10   Amy  1975     6    29     6  34.0 285.2      tropical storm        0 34.75903     1002          NA          NA
+# ... with 10,000 more rows
+```
+
+**Exercise:** use `mutate` to create a new variable in the storms dataset, representing the area covered by hurricane-force winds, from the `hu_diameter` variable.
+
+
+### select()
+
+The `select` function lets you pick (or drop) variables by name. As always, the first argument is a data frame, so we can pipe our `storms` data straight in. And again, we use bare variable names. We can list individual columns to keep, we can select sequences of columns using `:`, or we can select columns to drop using a `-` symbol:
+
+```{R}
+storms %>%
+      select(year, lat, long)
+# A tibble: 10,010 x 3
+    year   lat  long
+   <dbl> <dbl> <dbl>
+ 1  1975  27.5 -79.0
+ 2  1975  28.5 -79.0
+ 3  1975  29.5 -79.0
+ 4  1975  30.5 -79.0
+ 5  1975  31.5 -78.8
+ 6  1975  32.4 -78.7
+ 7  1975  33.3 -78.0
+ 8  1975  34.0 -77.0
+ 9  1975  34.4 -75.8
+10  1975  34.0 -74.8
+# ... with 10,000 more rows
+```
+
+```{R}
+storms %>%
+      select(year:day, wind)
+# A tibble: 10,010 x 4
+    year month   day  wind
+   <dbl> <dbl> <int> <int>
+ 1  1975     6    27    25
+ 2  1975     6    27    25
+ 3  1975     6    27    25
+ 4  1975     6    27    25
+ 5  1975     6    28    25
+ 6  1975     6    28    25
+ 7  1975     6    28    25
+ 8  1975     6    28    30
+ 9  1975     6    29    35
+10  1975     6    29    40
+# ... with 10,000 more rows
+```
+
+```{R}
+storms %>%
+      select(-name, -status)
+# A tibble: 10,010 x 11
+    year month   day  hour   lat  long category  wind pressure ts_diameter hu_diameter
+   <dbl> <dbl> <int> <dbl> <dbl> <dbl>    <ord> <int>    <int>       <dbl>       <dbl>
+ 1  1975     6    27     0  27.5 -79.0       -1    25     1013          NA          NA
+ 2  1975     6    27     6  28.5 -79.0       -1    25     1013          NA          NA
+ 3  1975     6    27    12  29.5 -79.0       -1    25     1013          NA          NA
+ 4  1975     6    27    18  30.5 -79.0       -1    25     1013          NA          NA
+ 5  1975     6    28     0  31.5 -78.8       -1    25     1012          NA          NA
+ 6  1975     6    28     6  32.4 -78.7       -1    25     1012          NA          NA
+ 7  1975     6    28    12  33.3 -78.0       -1    25     1011          NA          NA
+ 8  1975     6    28    18  34.0 -77.0       -1    30     1006          NA          NA
+ 9  1975     6    29     0  34.4 -75.8        0    35     1004          NA          NA
+10  1975     6    29     6  34.0 -74.8        0    40     1002          NA          NA
+# ... with 10,000 more rows
+```
+
+
+
+### filter()
+
+`filter` subsets rows by value. It's the tidyverse alternative to indexing data frames using brackets. It takes a set of logical expressions operating on bare variable names. To filter on multiple conditions, these expressions can be separated by commas rather than the `&` operator.
+
+```{R}
+# storms[storms$name=="Sandy",]
+storms %>%
+      filter(name=="Sandy")
+
+# A tibble: 33 x 13
+    name  year month   day  hour   lat  long              status category  wind pressure ts_diameter hu_diameter
+   <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>               <chr>    <ord> <int>    <int>       <dbl>       <dbl>
+ 1 Sandy  2012    10    22    12  13.1 -78.6 tropical depression       -1    30     1002      0.0000      0.0000
+ 2 Sandy  2012    10    22    18  12.7 -78.7      tropical storm        0    35     1000     69.0468      0.0000
+ 3 Sandy  2012    10    23     0  12.6 -78.4      tropical storm        0    40      998     69.0468      0.0000
+ 4 Sandy  2012    10    23     6  12.9 -78.1      tropical storm        0    40      998     92.0624      0.0000
+ 5 Sandy  2012    10    23    12  13.4 -77.9      tropical storm        0    40      995    115.0780      0.0000
+ 6 Sandy  2012    10    23    18  14.0 -77.6      tropical storm        0    45      993    138.0936      0.0000
+ 7 Sandy  2012    10    24     0  14.7 -77.3      tropical storm        0    55      990    218.6482      0.0000
+ 8 Sandy  2012    10    24     6  15.6 -77.1      tropical storm        0    60      987    230.1560      0.0000
+ 9 Sandy  2012    10    24    12  16.6 -76.9           hurricane        1    65      981    264.6794     23.0156
+10 Sandy  2012    10    24    18  17.7 -76.7           hurricane        1    75      972    287.6950     63.2929
+# ... with 23 more rows
+```
+
+```{R}
+# storms[storms$status=="hurricane" & storms$month<7,]
+storms %>%
+      filter(status=="hurricane", month<7)
+
+# A tibble: 18 x 13
+      name  year month   day  hour   lat  long    status category  wind pressure ts_diameter hu_diameter
+     <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>     <chr>    <ord> <int>    <int>       <dbl>       <dbl>
+ 1 Alberto  1982     6     3    18  24.0 -83.6 hurricane        1    75      985          NA          NA
+ 2 Alberto  1982     6     4     0  24.8 -83.4 hurricane        1    65      992          NA          NA
+ 3  Bonnie  1986     6    25    18  27.7 -92.2 hurricane        1    65     1001          NA          NA
+ 4  Bonnie  1986     6    26     0  28.2 -92.9 hurricane        1    70      999          NA          NA
+ 5  Bonnie  1986     6    26     6  29.0 -93.7 hurricane        1    75      995          NA          NA
+ 6  Bonnie  1986     6    26    10  29.6 -94.2 hurricane        1    75      990          NA          NA
+ 7  Bonnie  1986     6    26    12  29.9 -94.3 hurricane        1    65      992          NA          NA
+ 8 Allison  1995     6     4    12  24.7 -86.2 hurricane        1    65      987          NA          NA
+ 9 Allison  1995     6     4    18  26.2 -86.2 hurricane        1    65      988          NA          NA
+10 Allison  1995     6     5     0  27.6 -86.1 hurricane        1    65      988          NA          NA
+11    Alex  2010     6    30     0  23.0 -94.4 hurricane        1    65      973    322.2184     34.5234
+12    Alex  2010     6    30     6  23.1 -94.8 hurricane        1    70      966    322.2184     40.2773
+13    Alex  2010     6    30    12  23.5 -95.2 hurricane        1    75      958    322.2184     74.8007
+14    Alex  2010     6    30    15  24.0 -95.5 hurricane        1    75      958    322.2184     74.8007
+15    Alex  2010     6    30    18  24.3 -96.2 hurricane        1    80      962    356.7418     74.8007
+16   Chris  2012     6    21     6  39.5 -45.5 hurricane        1    70      982    138.0936     28.7695
+17   Chris  2012     6    21    12  40.5 -43.9 hurricane        1    75      974    149.6014     34.5234
+18   Chris  2012     6    21    18  41.9 -42.9 hurricane        1    70      975    149.6014     28.7695
+```
+
+
+### arrange()
+
+`arrange` sorts rows based on values in one or more columns. Pretty straightforward. To arrange in descending order, simply wrap the variable name in `desc()`.
+
+```{R}
+storms %>%
+      arrange(name, pressure)
+
+# A tibble: 10,010 x 13
+       name  year month   day  hour   lat  long              status category  wind pressure ts_diameter hu_diameter
+      <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>               <chr>    <ord> <int>    <int>       <dbl>       <dbl>
+ 1 AL011993  1993     6     1    12  25.4 -77.5 tropical depression       -1    30      999          NA          NA
+ 2 AL011993  1993     6     1    18  26.1 -75.8 tropical depression       -1    30      999          NA          NA
+ 3 AL011993  1993     6     2     0  26.7 -74.0 tropical depression       -1    30      999          NA          NA
+ 4 AL011993  1993     6     2     6  27.8 -71.8 tropical depression       -1    30      999          NA          NA
+ 5 AL011993  1993     6     1     0  23.2 -80.3 tropical depression       -1    25     1000          NA          NA
+ 6 AL011993  1993     6     1     6  24.5 -79.0 tropical depression       -1    25     1000          NA          NA
+ 7 AL011993  1993     5    31    18  22.3 -82.0 tropical depression       -1    25     1002          NA          NA
+ 8 AL011993  1993     5    31    12  21.5 -84.0 tropical depression       -1    25     1003          NA          NA
+ 9 AL012000  2000     6     7    18  21.0 -93.0 tropical depression       -1    25     1008          NA          NA
+10 AL012000  2000     6     8     0  20.9 -92.8 tropical depression       -1    25     1009          NA          NA
+# ... with 10,000 more rows
+```
+
+```{R}
+storms %>%
+      arrange(desc(wind))
+
+# A tibble: 10,010 x 13
+      name  year month   day  hour   lat  long    status category  wind pressure ts_diameter hu_diameter
+     <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>     <chr>    <ord> <int>    <int>       <dbl>       <dbl>
+ 1 Gilbert  1988     9    14     0  19.7 -83.8 hurricane        5   160      888          NA          NA
+ 2   Wilma  2005    10    19    12  17.3 -82.8 hurricane        5   160      882    304.9567     74.8007
+ 3 Gilbert  1988     9    14     6  19.9 -85.3 hurricane        5   155      889          NA          NA
+ 4   Mitch  1998    10    26    18  16.9 -83.1 hurricane        5   155      905          NA          NA
+ 5   Mitch  1998    10    27     0  17.2 -83.8 hurricane        5   155      910          NA          NA
+ 6    Rita  2005     9    22     3  24.7 -87.3 hurricane        5   155      895          NA          NA
+ 7    Rita  2005     9    22     6  24.8 -87.6 hurricane        5   155      897    345.2340    126.5858
+ 8   Anita  1977     9     2     6  24.2 -97.1 hurricane        5   150      926          NA          NA
+ 9   David  1979     8    30    18  16.6 -66.2 hurricane        5   150      924          NA          NA
+10   David  1979     8    31    18  17.9 -69.7 hurricane        5   150      926          NA          NA
+# ... with 10,000 more rows
+```
+
+
+### group_by()
+
+Many analyses require performing the same operation on many subsets of your data. `dplyr` makes this easy with the `group_by` function, which creates a "grouped" table -- essentially, the original table is partitioned into multiple smaller tables based on the value of one or more variables. When we then operate on the grouped table (e.g. using `mutate` as below) the operation is applied individually within each group rather than on the entire dataset.
+
+```{R}
+storms %>%
+      group_by(name) %>%
+      mutate(wind_norm = wind / max(wind),
+             pressure = ecdf(pressure)(pressure))
+
+# A tibble: 10,010 x 14
+# Groups:   name [198]
+    name  year month   day  hour   lat  long              status category  wind  pressure ts_diameter hu_diameter wind_norm
+   <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>               <chr>    <ord> <int>     <dbl>       <dbl>       <dbl>     <dbl>
+ 1   Amy  1975     6    27     0  27.5 -79.0 tropical depression       -1    25 1.0000000          NA          NA 0.4166667
+ 2   Amy  1975     6    27     6  28.5 -79.0 tropical depression       -1    25 1.0000000          NA          NA 0.4166667
+ 3   Amy  1975     6    27    12  29.5 -79.0 tropical depression       -1    25 1.0000000          NA          NA 0.4166667
+ 4   Amy  1975     6    27    18  30.5 -79.0 tropical depression       -1    25 1.0000000          NA          NA 0.4166667
+ 5   Amy  1975     6    28     0  31.5 -78.8 tropical depression       -1    25 0.8666667          NA          NA 0.4166667
+ 6   Amy  1975     6    28     6  32.4 -78.7 tropical depression       -1    25 0.8666667          NA          NA 0.4166667
+ 7   Amy  1975     6    28    12  33.3 -78.0 tropical depression       -1    25 0.8000000          NA          NA 0.4166667
+ 8   Amy  1975     6    28    18  34.0 -77.0 tropical depression       -1    30 0.7666667          NA          NA 0.5000000
+ 9   Amy  1975     6    29     0  34.4 -75.8      tropical storm        0    35 0.7333333          NA          NA 0.5833333
+10   Amy  1975     6    29     6  34.0 -74.8      tropical storm        0    40 0.7000000          NA          NA 0.6666667
+# ... with 10,000 more rows
+```
+
+
+### summarize()
+
+`summarize` is used to calculate summary statistics across multiple rows, generally after using `group_by`. It returns a data frame with one row for every group, and one column for every grouping variable plus each newly defined summary variable. The syntax is similar to `mutate`, except that the expressions should return a single value rather than a vector of values.
+
+```{R}
+storms %>%
+      summarize(wind = mean(wind))
+
+# A tibble: 1 x 1
+    wind
+   <dbl>
+1 53.495
+```
+
+```{R}
+storms %>%
+      group_by(status) %>%
+      summarize(wind_avg = mean(wind),
+                wind_max = max(wind))
+
+# A tibble: 3 x 3
+               status wind_avg wind_max
+                <chr>    <dbl>    <dbl>
+1           hurricane 85.96894      160
+2 tropical depression 27.26916       30
+3      tropical storm 45.80590       70
+```
+
+```{R}
+storms %>%
+      group_by(year, month) %>%
+      summarize(n_records = n(),
+                n_storms = length(unique(name)),
+                records_per_storm = n_records / n_storms)
+
+# A tibble: 198 x 5
+# Groups:   year [?]
+    year month n_records n_storms records_per_storm
+   <dbl> <dbl>     <int>    <int>             <dbl>
+ 1  1975     6        16        1                16
+ 2  1975     7        14        1                14
+ 3  1975     8        40        2                20
+ 4  1975     9        16        2                 8
+ 5  1976     8        18        1                18
+ 6  1976     9        18        1                18
+ 7  1976    10        16        1                16
+ 8  1977     8        10        1                10
+ 9  1977     9        34        2                17
+10  1977    10         9        1                 9
+# ... with 188 more rows
+```
+
+**EXERCISE:** use `group_by` and `summarize` twice each to make a table listing the name of the longest-lasting storm (the one with the most records) in each year.
+
+
+<br>
+
+## Database joins
+
+Many data analyses involve merging information from multiple data tables that have some variables in common. For instance, we might want to merge the following two tables to create a dataset linking bands with instruments:
+
+```{R}
+band_members
+
+# A tibble: 3 x 2
+   name    band
+  <chr>   <chr>
+1  Mick  Stones
+2  John Beatles
+3  Paul Beatles
+```
+
+```{R}
+band_instruments
+
+# A tibble: 3 x 2
+   name  plays
+  <chr>  <chr>
+1  John guitar
+2  Paul   bass
+3 Keith guitar
+```
+
+The `dplyr` package has a set of `join` functions that combine tables in different ways. The most important is `full_join`, which returns a merged table that contains all the original data from both input tables. Both tables have a band member variable called "name"---`full_join` will notice this, assume that these variables go together, and join the tables based on the values in that shared column:
+
+```{R}
+full_join(band_members, band_instruments)
+
+Joining, by = "name"
+# A tibble: 4 x 3
+   name    band  plays
+  <chr>   <chr>  <chr>
+1  Mick  Stones   <NA>
+2  John Beatles guitar
+3  Paul Beatles   bass
+4 Keith    <NA> guitar
+```
+
+What if the variables that go together have different names in the two tables? That's the case for example in this version of the instruments dataset:
+
+```{R}
+band_instruments2
+
+# A tibble: 3 x 2
+  artist  plays
+   <chr>  <chr>
+1   John guitar
+2   Paul   bass
+3  Keith guitar
+```
+
+In that case, we just have to manually tell the function which variables go together, using the `by` argument:
+
+```{R}
+full_join(band_members, band_instruments2, by=c("name" = "artist"))
+```
+
+Other types of join include `left_join`, `right_join`, `inner_join`, `semi_join`, and `anti_join`. Each of these keeps a different subset of the rows returned by full join. For example, if we don't care about instruments played by artists that aren't in our `band_members` dataset, we can use a `left_join` operation, which ignores rows in the second table that don't match the first table:
+
+```{R}
+left_join(band_members, band_instruments)
+
+Joining, by = "name"
+# A tibble: 3 x 3
+   name    band  plays
+  <chr>   <chr>  <chr>
+1  Mick  Stones   <NA>
+2  John Beatles guitar
+3  Paul Beatles   bass
+```
+
+
+<br>
+
+## Reshaping data
+
+The `dplyr` verbs we've learned all modify the underlying data in a given table. The `tidyr` packages includes a  functions that instead change how the data are organized. 
+
+Multivariate data tables can be organized in "long" or "wide" formats, and often in various in-between formats. These are relative terms, with "long" data having more rows and fewer columns than "wide" data.  Consider the built-in `iris` dataset. Here's it's native format (ignoring that I converted it to a tibble, and added a unique sample ID column):
+
+```{R, echo=F}
+# A tibble: 150 x 6
+   Sepal.Length Sepal.Width Petal.Length Petal.Width Species    ID
+          <dbl>       <dbl>        <dbl>       <dbl>  <fctr> <int>
+ 1          5.1         3.5          1.4         0.2  setosa     1
+ 2          4.9         3.0          1.4         0.2  setosa     2
+ 3          4.7         3.2          1.3         0.2  setosa     3
+ 4          4.6         3.1          1.5         0.2  setosa     4
+ 5          5.0         3.6          1.4         0.2  setosa     5
+ 6          5.4         3.9          1.7         0.4  setosa     6
+ 7          4.6         3.4          1.4         0.3  setosa     7
+ 8          5.0         3.4          1.5         0.2  setosa     8
+ 9          4.4         2.9          1.4         0.2  setosa     9
+10          4.9         3.1          1.5         0.1  setosa    10
+# ... with 140 more rows
+```
+
+But there are various alternative ways these same data could be arranged. Check out some other possibilities:
+
+```{R, echo=F}
+# A tibble: 600 x 4
+   Species    ID  measurement value
+    <fctr> <int>        <chr> <dbl>
+ 1  setosa     1 Sepal.Length   5.1
+ 2  setosa     2 Sepal.Length   4.9
+ 3  setosa     3 Sepal.Length   4.7
+ 4  setosa     4 Sepal.Length   4.6
+ 5  setosa     5 Sepal.Length   5.0
+ 6  setosa     6 Sepal.Length   5.4
+ 7  setosa     7 Sepal.Length   4.6
+ 8  setosa     8 Sepal.Length   5.0
+ 9  setosa     9 Sepal.Length   4.4
+10  setosa    10 Sepal.Length   4.9
+# ... with 590 more rows
+```
+
+```{R}
+# A tibble: 300 x 5
+   Species    ID organ Length Width
+ *  <fctr> <int> <chr>  <dbl> <dbl>
+ 1  setosa     1 Petal    1.4   0.2
+ 2  setosa     1 Sepal    5.1   3.5
+ 3  setosa     2 Petal    1.4   0.2
+ 4  setosa     2 Sepal    4.9   3.0
+ 5  setosa     3 Petal    1.3   0.2
+ 6  setosa     3 Sepal    4.7   3.2
+ 7  setosa     4 Petal    1.5   0.2
+ 8  setosa     4 Sepal    4.6   3.1
+ 9  setosa     5 Petal    1.4   0.2
+10  setosa     5 Sepal    5.0   3.6
+# ... with 290 more rows
+```
+
+```{R}
+# A tibble: 300 x 5
+   Species    ID dimension Petal Sepal
+ *  <fctr> <int>     <chr> <dbl> <dbl>
+ 1  setosa     1    Length   1.4   5.1
+ 2  setosa     1     Width   0.2   3.5
+ 3  setosa     2    Length   1.4   4.9
+ 4  setosa     2     Width   0.2   3.0
+ 5  setosa     3    Length   1.3   4.7
+ 6  setosa     3     Width   0.2   3.2
+ 7  setosa     4    Length   1.5   4.6
+ 8  setosa     4     Width   0.2   3.1
+ 9  setosa     5    Length   1.4   5.0
+10  setosa     5     Width   0.2   3.6
+# ... with 290 more rows
+```
+ 
+ 
+
+
+
+
+
+
