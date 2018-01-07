@@ -39,12 +39,8 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
 * 11th January (Thurs)
     * Review / practice sessions
 * 12th January (Fri)
-    * To be confirmed, but possible topics include
-        * Regular expressions
-        * Advanced string manipulation
-        * Advanced plotting
-        * GIS
-        * Phylogenetics
+    * Advanced plotting with `ggplot2`
+    * Advanced data manipulation with `dplyr` and `tidyr`
 
 # Extra Resources
 https://www.r-bloggers.com/strategies-to-speedup-r-code/
