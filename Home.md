@@ -16,7 +16,7 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
 * By 7th January:
     * Install RStudio: www.rstudio.com
     * Install the most recent R version: https://cran.cnr.berkeley.edu/
-    * Run [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0): (Coming soon!)
+    * Run [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0)
 
 * 8th January (Mon)
     * Basics
