@@ -481,6 +481,9 @@ Joining, by = "name"
 3  Paul Beatles   bass
 ```
 
+**EXERCISE:** join the `band_members` dataset to the `babynames` dataset, to create a dataset charting the popularity of these three names over time. First you'll need to `install.pacakges("babynames"); library(babynames)`.
+
+
 
 <br>
 
@@ -678,7 +681,7 @@ nasa %>%
 
 ## Synthesis
 
-By combining the above functions in different ways, you can analyze your data in a number of different ways, using compact code that is easy to read and write.
+By combining the above functions in different ways, you can succinctly and elegantly analyze your data in a very flexible and powerful fashion.
 
 As an example let's say we wanted to find the geographic location in the `nasa` dataset where it's most true over the years that "April showers bring May flowers", using mid-height cloud cover as a rain proxy, and temperature as a flower proxy. A few lines of code and we're there:
 
