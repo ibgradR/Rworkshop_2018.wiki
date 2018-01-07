@@ -1,15 +1,8 @@
-The ["tidyverse"](https://www.tidyverse.org/) is a set of relatively new R packages designed to streamline data analysis. It is (arguably) what the future of R looks like. The tidyverse does a lot of what base R does, but in different ways that are designed to be aesthetically cleaner, more expressive, and computationally more efficient. If you're not a huge fan of all the dollar signs, quotation marks, brackets, and other syntactic paraphernalia of the R language and feel like you're trapped in a system from the 1980's, don't despair. The tidyverse is here for you.
+The ["tidyverse"](https://www.tidyverse.org/) is a set of relatively new R packages designed to streamline data analysis. You can do most of what the tidyverse does in base R, but these packages do things in a way that designed to be aesthetically cleaner, more expressive, and computationally more efficient. The tidyverse is (arguably) what the future of R looks like, and many courses are starting to teach it to R newbies from day one. It looks and feels a bit different from the R we've learned so far, but if you stick with it you'll find it's both powerful and beautiful.
 
-Technically the tidyverse includes dozens of packages, but six comprise the core tidyverse: `ggplot2`, `dplyr`, `tidyr`, `readr`, `purr`, and `tibble`. This tutorial will cover `tibble`, `dplyr`, and `tidyr`; today's other tutorial is focused on `ggplot2`.
+Technically the tidyverse includes dozens of R packages, but six comprise the core tidyverse: `ggplot2`, `dplyr`, `tidyr`, `readr`, `purr`, and `tibble`. This tutorial will cover `tibble`, `dplyr`, and `tidyr`; today's other tutorial is focused on `ggplot2`.
 
-Be sure to install and load the `tidyverse` library. You could install and load the constituent libraries individually, but `tidyverse` does them all at once.
-
-```{R, message=F}
-install.packages("tidyverse")
-library(tidyverse)
-```
-
-`dplyr` and `tidyr` together provide a set of functions that make changes to data frames. You may find it helpful to check out the cheatsheets from RStudio on these topics, [here](https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf) and [here](https://github.com/rstudio/cheatsheets/raw/master/data-import.pdf), for more details, related functions, and future reference. This tutorial will cover the following key functions:
+In brief, `dplyr` and `tidyr` provide a set of functions that make changes to data frames. This tutorial will cover the following key functions:
 
 Helpers:
 
@@ -36,6 +29,15 @@ Reorganize tables (`tidyr`):
 * `unite()` merges columns.
 * `separate()` splits columns.
 
+
+Be sure to install and load the `tidyverse` library. You could install and load the constituent libraries individually, but `tidyverse` does them all at once.
+
+```{R, message=F}
+install.packages("tidyverse")
+library(tidyverse)
+```
+
+You may find it helpful to check out the cheatsheets from RStudio on these topics, [here](https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf) and [here](https://github.com/rstudio/cheatsheets/raw/master/data-import.pdf), for more details, related functions, and future reference. 
 
 <br>
 <br>
@@ -105,10 +107,6 @@ Every one of the `tidyverse` functions we'll cover takes a data frame as it's fi
 ## Modifying data
 
 We'll use the built-in dataset called `storms` for this tutorial.
-
-```{R}
-str(storms)
-```
 
 
 ### mutate()
@@ -411,7 +409,7 @@ storms %>%
 
 ## Database joins
 
-Many data analyses involve merging information from multiple data tables that have some variables in common. For instance, we might want to merge the following two tables to create a dataset linking bands with instruments:
+Many data analyses involve merging information from multiple data tables that have some variables in common. For instance, we might want to merge the following two tables, in order to create a dataset linking bands with instruments:
 
 ```{R}
 band_members
@@ -435,7 +433,7 @@ band_instruments
 3 Keith guitar
 ```
 
-The `dplyr` package has a set of `join` functions that combine tables in different ways. The most important is `full_join`, which returns a merged table that contains all the original data from both input tables. Both tables have a band member variable called "name" -- `full_join` will notice this, assume that these variables go together, and join the tables based on the values in that shared column:
+The `dplyr` package has a set of `join` functions that combine tables in different ways. The most important is `full_join`, which returns a merged table that contains all the original data from both input tables. In this case both tables have a band member variable called "name" -- `full_join` will notice this, assume that these variables go together, and join the tables based on the values in that shared column:
 
 ```{R}
 full_join(band_members, band_instruments)
@@ -674,15 +672,15 @@ nasa %>%
 # ... with 41,462 more rows
 ```
 
-**EXERCISE:** Use these `tidyr` functions to recreate one of the alternative formats for the `iris` dataset given in the example at the beginning of this section. Since spreading and gathering requires that each row be uniquely identifiable, start by first adding an "ID" column before reshaping your the data frame.
+**EXERCISE:** Use these `tidyr` functions to recreate one of the alternative formats for the `iris` dataset given in the example at the beginning of this section. Since spreading and gathering requires that each row be uniquely identifiable, start by first adding an "ID" column before reshaping the data frame.
 
 <br>
 
 ## Synthesis
 
-By combining the above functions in different ways, you can analyze your data in a huge number of different ways, using compact code that is easy to read and write.
+By combining the above functions in different ways, you can analyze your data in a number of different ways, using compact code that is easy to read and write.
 
-Let's say for example we wanted to find the geographic location in the `nasa` dataset where it's most true over the years that "April showers bring May flowers", using mid-height cloud cover as a rain proxy, and temperature as a flower proxy. 
+As an example let's say we wanted to find the geographic location in the `nasa` dataset where it's most true over the years that "April showers bring May flowers", using mid-height cloud cover as a rain proxy, and temperature as a flower proxy. A few lines of code and we're there:
 
 ```{R}
 nasa %>%
