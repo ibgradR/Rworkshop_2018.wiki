@@ -1,6 +1,6 @@
-The ["tidyverse"](https://www.tidyverse.org/) is a set of relatively new R packages designed to streamline data analysis. The tidyverse is (arguably) what the future of R looks like. It does a lot of what base R does, but in different ways that are designed to be aesthetically cleaner, more expressive, and computationally more efficient. If you're not a huge fan of all the dollar signs, quotation marks, brackets, and other syntactic paraphernalia of the R language and feel like you're trapped in a system from the 1980's, don't despair. The tidyverse is here for you.
+The ["tidyverse"](https://www.tidyverse.org/) is a set of relatively new R packages designed to streamline data analysis. It is (arguably) what the future of R looks like. The tidyverse does a lot of what base R does, but in different ways that are designed to be aesthetically cleaner, more expressive, and computationally more efficient. If you're not a huge fan of all the dollar signs, quotation marks, brackets, and other syntactic paraphernalia of the R language and feel like you're trapped in a system from the 1980's, don't despair. The tidyverse is here for you.
 
-Technically it includes dozens of packages, but six comprise the core tidyverse: `ggplot2`, `dplyr`, `tidyr`, `readr`, `purr`, and `tibble`. This tutorial will cover `tibble`, `dplyr`, and `tidyr`; today's other tutorial is focused on `ggplot2`.
+Technically the tidyverse includes dozens of packages, but six comprise the core tidyverse: `ggplot2`, `dplyr`, `tidyr`, `readr`, `purr`, and `tibble`. This tutorial will cover `tibble`, `dplyr`, and `tidyr`; today's other tutorial is focused on `ggplot2`.
 
 Be sure to install and load the `tidyverse` library. You could install and load the constituent libraries individually, but `tidyverse` does them all at once.
 
@@ -435,7 +435,7 @@ band_instruments
 3 Keith guitar
 ```
 
-The `dplyr` package has a set of `join` functions that combine tables in different ways. The most important is `full_join`, which returns a merged table that contains all the original data from both input tables. Both tables have a band member variable called "name"---`full_join` will notice this, assume that these variables go together, and join the tables based on the values in that shared column:
+The `dplyr` package has a set of `join` functions that combine tables in different ways. The most important is `full_join`, which returns a merged table that contains all the original data from both input tables. Both tables have a band member variable called "name" -- `full_join` will notice this, assume that these variables go together, and join the tables based on the values in that shared column:
 
 ```{R}
 full_join(band_members, band_instruments)
@@ -450,7 +450,7 @@ Joining, by = "name"
 4 Keith    <NA> guitar
 ```
 
-What if the variables that go together have different names in the two tables? That's the case for example in this version of the instruments dataset:
+What if the variables that go together have different names in the two tables? That would be the case for example in this version of the instruments dataset, in which the `name` variable is instead called `artist`:
 
 ```{R}
 band_instruments2
@@ -488,7 +488,7 @@ Joining, by = "name"
 
 ## Reshaping data
 
-The `dplyr` verbs we've learned all modify the underlying data in a given table. The `tidyr` packages includes a  functions that instead change how the data are organized. 
+The `dplyr` verbs we've learned all modify the underlying data in a given table. The `tidyr` packages provides  functions that instead change how the data are organized. 
 
 Multivariate data tables can be organized in "long" or "wide" formats, and often in various in-between formats. These are relative terms, with "long" data having more rows and fewer columns than "wide" data.  Consider the built-in `iris` dataset. Here's it's native format (ignoring that I converted it to a tibble, and added a unique sample ID column):
 
@@ -561,11 +561,109 @@ But there are various alternative ways these same data could be arranged. Check 
 10  setosa     5     Width   0.2   3.6
 # ... with 290 more rows
 ```
- 
- 
+
+Which of these formats is best is entirely context-dependent. The original format is most space-efficient in terms of storage on disk, but the other formats each lend themselves to different graphical displays and statistical analyses. Converting among them is what `tidyr` is all about.
+
+We'll switch gears here and use the built-in `nasa` dataset for this tutorial. It's stored in a weird format, so we'll start by converting it to a data frame:
+
+```{R}
+nasa <- as.data.frame(nasa) %>%
+      tbl_df()
+
+nasa
+
+# A tibble: 41,472 x 11
+        lat   long month  year cloudhigh cloudlow cloudmid ozone pressure surftemp temperature
+      <dbl>  <dbl> <int> <int>     <dbl>    <dbl>    <dbl> <dbl>    <dbl>    <dbl>       <dbl>
+ 1 36.20000 -113.8     1  1995      26.0      7.5     34.5   304      835    272.7       272.1
+ 2 33.70435 -113.8     1  1995      20.0     11.5     32.5   304      940    279.5       282.2
+ 3 31.20870 -113.8     1  1995      16.0     16.5     26.0   298      960    284.7       285.2
+ 4 28.71304 -113.8     1  1995      13.0     20.5     14.5   276      990    289.3       290.7
+ 5 26.21739 -113.8     1  1995       7.5     26.0     10.5   274     1000    292.2       292.7
+ 6 23.72174 -113.8     1  1995       8.0     30.0      9.5   264     1000    294.1       293.6
+ 7 21.22609 -113.8     1  1995      14.5     29.5     11.0   258     1000    295.0       294.6
+ 8 18.73043 -113.8     1  1995      19.5     26.5     17.5   252     1000    298.3       296.9
+ 9 16.23478 -113.8     1  1995      22.5     27.5     18.5   250     1000    300.1       297.8
+10 13.73913 -113.8     1  1995      21.0     26.0     16.5   250     1000    300.1       298.7
+# ... with 41,462 more rows
+```
+
+### gather()
+
+The `gather` function takes two or more columns, and converts them into a pair of key-value columns. After the input data, the arguments are the names for the new key and value variables to create, and then a specification of the columns to gather. The following example gathers all the climatological variables in the nasa dataset into a single column:
+
+```{R}
+nasa %>%
+      gather(variable, value, cloudhigh:temperature) %>%
+      sample_n(6)
+
+# A tibble: 6 x 6
+        lat       long month  year  variable  value
+      <dbl>      <dbl> <int> <int>     <chr>  <dbl>
+1 36.200000  -63.71304     5  1997  cloudmid   15.5
+2 36.200000 -101.27826    11  1998  cloudlow   11.0
+3  8.747826 -108.79130     7  2000  surftemp  296.9
+4 -6.226087  -76.23478     9  1996 cloudhigh   14.0
+5  3.756522  -83.74783    11  1995  pressure 1000.0
+6 21.226087  -91.26087     5  1999  cloudmid    7.0
+```
 
 
 
+### spread()
+
+`spread` does the inverse of `gather` -- it takes a key and value column, and expands makes each key into its own column. 
+
+```{R}
+nasa %>%
+      gather(variable, value, cloudhigh:temperature) %>%
+      spread(variable, value) %>%
+      sample_n(6)
+
+# A tibble: 6 x 11
+         lat       long month  year cloudhigh cloudlow cloudmid ozone pressure surftemp temperature
+       <dbl>      <dbl> <int> <int>     <dbl>    <dbl>    <dbl> <dbl>    <dbl>    <dbl>       <dbl>
+1  16.234783 -108.79130    12  1998       4.5     17.5      6.0   254     1000    299.6       301.0
+2  23.721739  -93.76522    11  1998       6.0     26.5     12.0   256     1000    298.7       299.6
+3  23.721739  -81.24348     3  1996       4.5     26.5      9.5   274     1000    296.9       295.5
+4  -6.226087  -61.20870     2  1997      47.0      6.0     27.5   252     1000    292.2       299.6
+5 -11.217391  -86.25217     1  1995       2.0     44.0      4.5   254     1000    297.8       296.9
+6  26.217391  -71.22609     1  1998      16.5     30.0     16.5   266     1000    296.9       295.5
+```
 
 
+
+## Synthesis
+
+By combining the above functions in different ways, you can analyze your data in a huge number of different ways, using compact code that is easy to read and write.
+
+Let's say for example we wanted to find the geographic location in the `nasa` dataset where it's most true over the years that "April showers bring May flowers", using mid-height cloud cover as a rain proxy, and temperature as a flower proxy. 
+
+```{R}
+nasa %>%
+      filter(month %in% 4:5) %>%
+      select(lat:year, cloudmid, temperature) %>%
+      gather(variable, value, cloudmid, temperature) %>%
+      unite(var_mo, variable, month) %>%
+      spread(var_mo, value) %>%
+      group_by(lat, long) %>%
+      summarize(r = cor(cloudmid_4, temperature_5)) %>%
+      arrange(desc(r))
+
+# A tibble: 576 x 3
+# Groups:   lat [24]
+          lat      long         r
+        <dbl>     <dbl>     <dbl>
+ 1  36.200000 -83.74783 0.9492370
+ 2  36.200000 -81.24348 0.9492370
+ 3  -1.234783 -71.22609 0.9365046
+ 4  -3.730435 -91.26087 0.9206156
+ 5  36.200000 -78.73913 0.8949712
+ 6 -16.208696 -63.71304 0.8909641
+ 7  -8.721739 -68.72174 0.8893342
+ 8  -1.234783 -86.25217 0.8868470
+ 9  11.243478 -78.73913 0.8702793
+10  -1.234783 -88.75652 0.8699427
+# ... with 566 more rows
+```
 
