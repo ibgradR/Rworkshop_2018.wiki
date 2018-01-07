@@ -1,20 +1,22 @@
-The `tiyverse` is a set of relatively new R packages designed to streamline working with data frames. The tiyverse includes dozens of packages, but six comprise the core tidyverse: `ggplot2`, `dplyr`, `tidyr`, `readr`, `purr`, and `tibble`. This tutorial will cover `tibble`, `dplyr`, and `tidyr`; today's other tutorial is focused on `ggplot2`.
+The ["tidyverse"](https://www.tidyverse.org/) is a set of relatively new R packages designed to streamline data analysis. The tidyverse is (arguably) what the future of R looks like. It does a lot of what base R does, but in different ways that are designed to be aesthetically cleaner, more expressive, and computationally more efficient. If you're not a huge fan of all the dollar signs, quotation marks, brackets, and other syntactic paraphernalia of the R language and feel like you're trapped in a system from the 1980's, don't despair. The tidyverse is here for you.
 
-First be sure to install and load the `tidyverse` library. You could install and load the constituent libraries individually, but `tidyverse` does them all at once.
+Technically it includes dozens of packages, but six comprise the core tidyverse: `ggplot2`, `dplyr`, `tidyr`, `readr`, `purr`, and `tibble`. This tutorial will cover `tibble`, `dplyr`, and `tidyr`; today's other tutorial is focused on `ggplot2`.
+
+Be sure to install and load the `tidyverse` library. You could install and load the constituent libraries individually, but `tidyverse` does them all at once.
 
 ```{R, message=F}
-# install.packages("tidyverse")
+install.packages("tidyverse")
 library(tidyverse)
 ```
 
-<br>
+`dplyr` and `tidyr` together provide a set of functions that make changes to data frames. You may find it helpful to check out the cheatsheets from RStudio on these topics, [here](https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf) and [here](https://github.com/rstudio/cheatsheets/raw/master/data-import.pdf), for more details, related functions, and future reference. This tutorial will cover the following key functions:
 
-## Overview
+Helpers:
 
-`dplyr` and `tidyr` together provide a set of functions that make changes to data frames. We'll cover the most important ones below. You may find it helpful to refer to the cheatsheets from RStudio on these topics, [here](https://github.com/rstudio/cheatsheets/raw/master/data-transformation.pdf) and [here](https://github.com/rstudio/cheatsheets/raw/master/data-import.pdf).
+* `tibble`, a variant of the data frame.
+* the pipe, a handy way to cleanly manage workflows.
 
-
-Modify tables:
+Modify tables (`dplyr`):
 
 * `mutate()` adds or modifies a column.
 * `select()` subsets columns by name.
@@ -22,21 +24,20 @@ Modify tables:
 * `summarize()` calculates statistics across multiple rows.
 * `arrange()` sorts by column values.
 
-
-Join tables:
+Join tables (`dplyr`):
 
 * `left_join()` adds or modifies a column.
 * `full_join()` adds or modifies a column.
 
+Reorganize tables (`tidyr`):
 
-Reorganize tables:
-
-* `gather()` converts columns into rows.
-* `spread()` .
-* `unite()` adds or modifies a column.
-* `separate()` adds or modifies a column.
+* `gather()` collapses multiple columns into a pair of key-value variables.
+* `spread()` expands a key-value variables into multiple columns.
+* `unite()` merges columns.
+* `separate()` splits columns.
 
 
+<br>
 <br>
 
 ## tibble
