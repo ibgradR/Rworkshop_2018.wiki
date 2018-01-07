@@ -588,7 +588,7 @@ nasa
 # ... with 41,462 more rows
 ```
 
-### gather()
+### gather() and spread()
 
 The `gather` function takes two or more columns, and converts them into a pair of key-value columns. After the input data, the arguments are the names for the new key and value variables to create, and then a specification of the columns to gather. The following example gathers all the climatological variables in the nasa dataset into a single column:
 
@@ -607,10 +607,6 @@ nasa %>%
 5  3.756522  -83.74783    11  1995  pressure 1000.0
 6 21.226087  -91.26087     5  1999  cloudmid    7.0
 ```
-
-
-
-### spread()
 
 `spread` does the inverse of `gather` -- it takes a key and value column, and expands makes each key into its own column. 
 
@@ -631,7 +627,56 @@ nasa %>%
 6  26.217391  -71.22609     1  1998      16.5     30.0     16.5   266     1000    296.9       295.5
 ```
 
+### unite() and separate()
 
+`unite` takes the values from two or more columns, and pastes them together in a new column. Specify the name of the new column, followed by the columns to unite:
+
+```{R}
+nasa %>%
+      unite(date, year, month)
+
+# A tibble: 41,472 x 10
+        lat   long   date cloudhigh cloudlow cloudmid ozone pressure surftemp temperature
+ *    <dbl>  <dbl>  <chr>     <dbl>    <dbl>    <dbl> <dbl>    <dbl>    <dbl>       <dbl>
+ 1 36.20000 -113.8 1995_1      26.0      7.5     34.5   304      835    272.7       272.1
+ 2 33.70435 -113.8 1995_1      20.0     11.5     32.5   304      940    279.5       282.2
+ 3 31.20870 -113.8 1995_1      16.0     16.5     26.0   298      960    284.7       285.2
+ 4 28.71304 -113.8 1995_1      13.0     20.5     14.5   276      990    289.3       290.7
+ 5 26.21739 -113.8 1995_1       7.5     26.0     10.5   274     1000    292.2       292.7
+ 6 23.72174 -113.8 1995_1       8.0     30.0      9.5   264     1000    294.1       293.6
+ 7 21.22609 -113.8 1995_1      14.5     29.5     11.0   258     1000    295.0       294.6
+ 8 18.73043 -113.8 1995_1      19.5     26.5     17.5   252     1000    298.3       296.9
+ 9 16.23478 -113.8 1995_1      22.5     27.5     18.5   250     1000    300.1       297.8
+10 13.73913 -113.8 1995_1      21.0     26.0     16.5   250     1000    300.1       298.7
+# ... with 41,462 more rows
+```
+
+`separate` does the opposite, breaking a column of multi-part values into two or more new columns of atomic values. Specifying the names of the new columns is a rare case when we need to use quotation marks when referring to `tidyverse` variables:
+
+```{R}
+nasa %>%
+      unite(date, year, month) %>%
+      separate(date, c("year", "month"))
+
+# A tibble: 41,472 x 11
+        lat   long  year month cloudhigh cloudlow cloudmid ozone pressure surftemp temperature
+ *    <dbl>  <dbl> <chr> <chr>     <dbl>    <dbl>    <dbl> <dbl>    <dbl>    <dbl>       <dbl>
+ 1 36.20000 -113.8  1995     1      26.0      7.5     34.5   304      835    272.7       272.1
+ 2 33.70435 -113.8  1995     1      20.0     11.5     32.5   304      940    279.5       282.2
+ 3 31.20870 -113.8  1995     1      16.0     16.5     26.0   298      960    284.7       285.2
+ 4 28.71304 -113.8  1995     1      13.0     20.5     14.5   276      990    289.3       290.7
+ 5 26.21739 -113.8  1995     1       7.5     26.0     10.5   274     1000    292.2       292.7
+ 6 23.72174 -113.8  1995     1       8.0     30.0      9.5   264     1000    294.1       293.6
+ 7 21.22609 -113.8  1995     1      14.5     29.5     11.0   258     1000    295.0       294.6
+ 8 18.73043 -113.8  1995     1      19.5     26.5     17.5   252     1000    298.3       296.9
+ 9 16.23478 -113.8  1995     1      22.5     27.5     18.5   250     1000    300.1       297.8
+10 13.73913 -113.8  1995     1      21.0     26.0     16.5   250     1000    300.1       298.7
+# ... with 41,462 more rows
+```
+
+**EXERCISE:** Use these `tidyr` functions to recreate one of the alternative formats for the `iris` dataset given in the example at the beginning of this section. Since spreading and gathering requires that each row be uniquely identifiable, start by first adding an "ID" column before reshaping your the data frame.
+
+<br>
 
 ## Synthesis
 
