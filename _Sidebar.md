@@ -16,6 +16,7 @@
 * Day 4
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review-2)
 * Day 5
+    * [tidyverse](https://github.com/ibgradR/Rworkshop_2018/wiki/tidyverse)
     * [ggplot2](https://github.com/ibgradR/Rworkshop_2018/wiki/ggplot2)
 * Extra Resources (e.g. 2017)
 
