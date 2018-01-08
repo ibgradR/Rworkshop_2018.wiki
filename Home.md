@@ -16,7 +16,7 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
 * By 7th January:
     * Install RStudio: www.rstudio.com
     * Install the most recent R version: https://cran.cnr.berkeley.edu/
-    * Run [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0): (Coming soon!)
+    * Run [Exercise 0](https://github.com/ibgradR/Rworkshop_2018/wiki/Exercise-0)
 
 * 8th January (Mon)
     * Basics
@@ -39,12 +39,8 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
 * 11th January (Thurs)
     * Review / practice sessions
 * 12th January (Fri)
-    * To be confirmed, but possible topics include
-        * Regular expressions
-        * Advanced string manipulation
-        * Advanced plotting
-        * GIS
-        * Phylogenetics
+    * Advanced plotting with `ggplot2`
+    * Advanced data manipulation with `dplyr` and `tidyr`
 
 # Extra Resources
 https://www.r-bloggers.com/strategies-to-speedup-r-code/

@@ -163,7 +163,7 @@ Here's an analogy for how to think about the working directory. Think of your co
 getwd()
 
 # To change your working directory
-setwd("/Users/Lucy/RWorkshop2017")
+setwd("/Users/Ben/RWorkshop2018")
 ```
 
 You can also change your working directory manually in RStudio by clicking `Session > Set Working Directory > Choose Directory`. You'll see this prints a setwd() line in the console, and you can copy this into your script to easily run it the next time you want to use your script.
