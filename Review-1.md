@@ -20,6 +20,12 @@ On one line, use two logical operator statements to find which values of vector 
 v <– c(7, 21, 9, 10, 12, 15, 20, 30, 18, 54, 1)
 ```
 
+### 0.4
+
+Write an expression to determine if the 10th element of the 3rd item in this list is less than 20.
+```R
+tryMe <- list(c(55:72), c(75:1000), c(14:45), c(71:80), c(51:500))
+```
 
 ### 1
 
