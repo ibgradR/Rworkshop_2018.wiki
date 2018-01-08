@@ -19,8 +19,8 @@ Modify tables (`dplyr`):
 
 Join tables (`dplyr`):
 
-* `left_join()` adds or modifies a column.
-* `full_join()` adds or modifies a column.
+* `full_join()` merges all records from two tables.
+* `left_join()` merges one table with relevant records from a second table.
 
 Reorganize tables (`tidyr`):
 
@@ -62,7 +62,7 @@ c(2, 7, 4)
 2 %>% c(7, 4)
 ```
 
-What if you want to pipe something into an argument that is not the first argument of your function? No problem, just insert a dot where you want the piped expression to go:
+What if you want to pipe something into an argument that is not the first argument of the function? No problem, just insert a dot where you want the piped expression to go:
 
 ```{R}
 10 %>% rnorm(n = 5, mean = ., sd = 1)
