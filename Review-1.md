@@ -17,7 +17,7 @@ Assign the path of the working directory to its own variable _dir_. Assign the s
 On one line, use two logical operator statements to find which values of vector _v_ below that are greater than or equal to 10 AND less than 21. Now, find the values that are less than 10 OR greater than 30 OR exactly equal to 15. Output should be a logical vector of same length as vector _v_.
 
 ```R
-v <– c(7, 21, 9, 10, 12, 15, 20, 30, 18, 54, 1)
+v <- c(7, 21, 9, 10, 12, 15, 20, 30, 18, 54, 1)
 ```
 
 ### 0.4
@@ -26,6 +26,10 @@ Use the length() function to find the length of the 3rd item in this list. Now w
 ```R
 tryMe <- list(c(55:72), c(75:100), c(14:45), c(71:80), c(51:500))
 ```
+
+### 0.5
+Make a vector that is composed of a sequence of the numbers one through 5, repeated 8 times by iteratively using the c() command and overwriting the previous vector. Now, do the same thing using the seq() and rep() commands.
+
 
 ### 1
 
