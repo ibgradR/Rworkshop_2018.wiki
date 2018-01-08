@@ -56,7 +56,7 @@ mymat.col.sum
 
     ## [1] 35 40 45
 
-However, one can write this in an `apply` function. Here, all you need to provide is an argument `MARGIN =` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to implement the function over columns (whereas `MARGIN=1` works for rows).
+However, one can write this with an `apply` function. Here, all you need to provide is an argument `MARGIN =` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to implement the function over columns (whereas `MARGIN = 1` works for rows).
 
 ``` r
 mymat.col.sum2 <- apply(mymat, MARGIN = 2, FUN = sum)
@@ -72,14 +72,28 @@ mymat.row.sum2
 
     ## [1]  6 15 24 33 42
 
-You can also think of the argument `MARGIN` as the dimension that will remain in the result. In the previous example, whem we uses apply with `MARGIN = 2`, the result had length 3, which is the number of **columns** in `neo`. When we used apply which `MARGIN = 1`, the result had length 5, which is the number of **rows** in `neo`.
+You can also think of the argument `MARGIN` as the dimension that will remain in the result. In the previous example, when we used apply with `MARGIN = 2`, the result had length 3, which is the number of **columns** in `neo`. When we used apply which `MARGIN = 1`, the result had length 5, which is the number of **rows** in `neo`.
 
-What happens when we use `apply` on an array with 3 (or more) dimensions?
+What do you think will happen when we use `apply` on an array with 3 (or more) dimensions?
 
 ``` r
 myarray <- array(data = 1:8, dim = c(2,2,2))
 myarray
+```
 
+    ## , , 1
+    ## 
+    ##      [,1] [,2]
+    ## [1,]    1    3
+    ## [2,]    2    4
+    ## 
+    ## , , 2
+    ## 
+    ##      [,1] [,2]
+    ## [1,]    5    7
+    ## [2,]    6    8
+
+``` r
 myarray.sum1 <- apply(myarray, MARGIN = 1, FUN = sum)
 myarray.sum2 <- apply(myarray, MARGIN = 2, FUN = sum)
 myarray.sum3 <- apply(myarray, MARGIN = 3, FUN = sum)
@@ -220,7 +234,7 @@ mylist.plus3
 
 Notice how `lapply` produces a list where each element contains the results for each iteration? This can be quite useful if you would like to keep each result that is produced separate, (for example, they might be in different formats and so cannot be combined). However, in some cases, you might want your apply function to aggregate your data into a common object (we'll see more about that soon).
 
-Because `lapply` operates over vectors, one can also iterate over vectors that consist of characters / strings. In this case, we can use the different species names to subset a dataframe
+Because `lapply` operates over vectors, one can also iterate over vectors that consist of characters / strings describing categories in your data. For example, one might have data for a particular phenotype for populations of three different species. In this case, we can use the different species names to subset a dataframe
 
 ``` r
 fake.data <- data.frame(Species = rep(c("A", "B", "C"), 8),
@@ -232,32 +246,35 @@ head(fake.data)
 ```
 
     ##   Species  Phenotype1 Phenotype2
-    ## 1       A -0.15697076   9.465877
-    ## 2       B  0.96290861  10.489690
-    ## 3       C  0.40549858   9.697076
-    ## 4       A -0.91179883  10.658292
-    ## 5       B -0.07453064   8.633003
-    ## 6       C  1.91545123   8.919266
+    ## 1       A -0.01277819   8.888203
+    ## 2       B -0.33463341   9.500471
+    ## 3       C  0.47024158  11.001898
+    ## 4       A -0.64437584  12.417843
+    ## 5       B -0.45530350  10.721581
+    ## 6       C  1.38521962  10.270408
 
 ``` r
 fake.data.subset <- lapply(X = c("A", "B", "C"), 
                            FUN = function(x){subset(fake.data, Species == x)})
+# or lapply(X = c("A", "B", "C"), 
+#           FUN = function(x){fake.data[fake.data$Species == x,]})
+
 str(fake.data.subset)
 ```
 
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] -0.157 -0.912 -0.651 0.283 0.222 ...
-    ##   ..$ Phenotype2: num [1:8] 9.47 10.66 10.23 10.72 10.4 ...
+    ##   ..$ Phenotype1: num [1:8] -0.0128 -0.6444 -0.9012 1.2149 0.2866 ...
+    ##   ..$ Phenotype2: num [1:8] 8.89 12.42 9.55 7.37 10.32 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 0.9629 -0.0745 -1.5642 -0.6503 0.3784 ...
-    ##   ..$ Phenotype2: num [1:8] 10.49 8.63 9.47 10.25 11.04 ...
+    ##   ..$ Phenotype1: num [1:8] -0.3346 -0.4553 0.0979 -0.6068 0.5227 ...
+    ##   ..$ Phenotype2: num [1:8] 9.5 10.7 10.4 10.2 10.3 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] 0.405 1.915 1.204 -1.189 0.799 ...
-    ##   ..$ Phenotype2: num [1:8] 9.7 8.92 9.25 8.1 11.62 ...
+    ##   ..$ Phenotype1: num [1:8] 0.47 1.385 0.621 1.124 -0.492 ...
+    ##   ..$ Phenotype2: num [1:8] 11 10.27 10.57 9.99 10.4 ...
 
 ### Parallelising your code
 
@@ -265,25 +282,31 @@ Another great feature of lapply is that is makes it really easy to parallelise y
 
 ``` r
 library("parallel")
+detectCores()
+```
+
+    ## [1] 4
+
+``` r
 fake.data.subset2 <- mclapply(X = c("A", "B", "C"), 
-                              FUN = function(x){subset(fake.data, Species == x)}, 
-                              mc.cores = 6)
+      FUN = function(x){subset(fake.data, Species == x)}, 
+      mc.cores = 3)
 str(fake.data.subset2)
 ```
 
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] -0.157 -0.912 -0.651 0.283 0.222 ...
-    ##   ..$ Phenotype2: num [1:8] 9.47 10.66 10.23 10.72 10.4 ...
+    ##   ..$ Phenotype1: num [1:8] -0.0128 -0.6444 -0.9012 1.2149 0.2866 ...
+    ##   ..$ Phenotype2: num [1:8] 8.89 12.42 9.55 7.37 10.32 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 0.9629 -0.0745 -1.5642 -0.6503 0.3784 ...
-    ##   ..$ Phenotype2: num [1:8] 10.49 8.63 9.47 10.25 11.04 ...
+    ##   ..$ Phenotype1: num [1:8] -0.3346 -0.4553 0.0979 -0.6068 0.5227 ...
+    ##   ..$ Phenotype2: num [1:8] 9.5 10.7 10.4 10.2 10.3 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] 0.405 1.915 1.204 -1.189 0.799 ...
-    ##   ..$ Phenotype2: num [1:8] 9.7 8.92 9.25 8.1 11.62 ...
+    ##   ..$ Phenotype1: num [1:8] 0.47 1.385 0.621 1.124 -0.492 ...
+    ##   ..$ Phenotype2: num [1:8] 11 10.27 10.57 9.99 10.4 ...
 
 ### lapply: Summary
 
@@ -347,6 +370,8 @@ sapply(X = 1:4, FUN = function(x){matrix(c(x, x+3), nrow = 1)})
     -   if the result of the function is a scalar, output of `sapply` is a vector;
     -   if it is a vector with the same length, output will be an array;
     -   if it is a vector with different lengths, output will be a list.
+
+For example:
 
 ``` r
 li <- list(a = array(1:8, dim = c(2,2,2)),
@@ -488,12 +513,12 @@ mapply(FUN = c, li1, li2, SIMPLIFY = FALSE)
 
 -   **Input:** vectors or lists
 -   **Iteration:** first elements of each input, the second elements, the third elements, and so on.
--   **Output:** vector, array or list, depending on the output of function anf the `SIMPLIFY` argument
+-   **Output:** vector, array or list, depending on the output of function and the `SIMPLIFY` argument
 
 tapply: Apply a function over categories in your data
 -----------------------------------------------------
 
-We move on to another type of `*apply` function. `tapply` is useful if you would like to iterate a function / task based on different levels of a factor (rather than rows or columns of a matrix, or elements of a list). For example, one might have data for a particular phenotype for populations of three different species.
+We move on to another type of `*apply` function. `tapply` is useful if you would like to iterate a function / task based on different levels of a factor (rather than rows or columns of a matrix, or elements of a list).
 
 Let's go back to our simulated data set
 
@@ -502,22 +527,22 @@ head(fake.data)
 ```
 
     ##   Species  Phenotype1 Phenotype2
-    ## 1       A -0.15697076   9.465877
-    ## 2       B  0.96290861  10.489690
-    ## 3       C  0.40549858   9.697076
-    ## 4       A -0.91179883  10.658292
-    ## 5       B -0.07453064   8.633003
-    ## 6       C  1.91545123   8.919266
+    ## 1       A -0.01277819   8.888203
+    ## 2       B -0.33463341   9.500471
+    ## 3       C  0.47024158  11.001898
+    ## 4       A -0.64437584  12.417843
+    ## 5       B -0.45530350  10.721581
+    ## 6       C  1.38521962  10.270408
 
-Suppose I would like to find the mean value for phenotype 1 for each of the species. I can use the `INDEX =` argument to specify a vector containing the groupings by which I would like to apply the `mean` function.
+Suppose I would like to find the mean value for phenotype 1 for each of the species. With `tapply` I can use the `INDEX =` argument to specify a vector containing the groupings by which I would like to apply the `mean` function.
 
 ``` r
 mean.pheno1 <- tapply(X = fake.data$Phenotype1, FUN = mean, INDEX = fake.data$Species)
 mean.pheno1
 ```
 
-    ##          A          B          C 
-    ##  0.1922183 -0.4176243  0.4187733
+    ##           A           B           C 
+    ##  0.22176686  0.14606394 -0.08442875
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
@@ -527,8 +552,8 @@ mean.pheno1 <- tapply(X = fake.data$Phenotype1, FUN = my.redundant.function, IND
 mean.pheno1
 ```
 
-    ##          A          B          C 
-    ##  0.1922183 -0.4176243  0.4187733
+    ##           A           B           C 
+    ##  0.22176686  0.14606394 -0.08442875
 
 ### tapply: Summary
 
