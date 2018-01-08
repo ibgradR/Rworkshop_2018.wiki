@@ -395,6 +395,11 @@ merge(x = df1, y = df2, by = "CustomerId", all.x = TRUE)
 ?merge
 ```
 
+**EXERCISE**
+As a complement to the AirBnB pricing dataset, we have additional socioeconomic data for various neighborhoods in Chicago provided by the state, and we would like to integrate that into our dataset (https://data.cityofchicago.org/Health-Human-Services/Selected-socioeconomic-indicators-by-neighborhood/i9hv-en6g/data)
+The data can be downloaded through the following link [.csv file](https://raw.githubusercontent.com/ibgradR/Rworkshop_2018/master/datasets/chicagoEconomicIndicators.csv)
+* How many of the neighborhoods in the socioeconomic dataset are in the airbnb dataset
+* Merge the two datasets using the `merge` function
 
 ## Data pipelines
 ![](https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg)
