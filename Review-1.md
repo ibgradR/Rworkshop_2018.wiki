@@ -85,7 +85,6 @@ mean(chickwts$weight[chickwts$feed == "horsebean"])
 ```
 -->
 
--->
 ### 10
 
 You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function for example `You owe $26.11 plus a 18% tip of $4.7`
