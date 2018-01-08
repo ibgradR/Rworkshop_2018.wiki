@@ -91,6 +91,27 @@ dinner.function(bill= 78.32, people= 3, percent= 18)
 ```
 -->
 
+### 10
 
+Download the PanTHERIA [dataset](https://github.com/ibgradR/Rworkshop_2018/blob/master/datasets/PanTHERIA_1-0_WR93_Aug2008.txt) of mammals body mass (which is public and available at [here](http://esapubs.org/archive/ecol/e090/184/)), then:
+
+1. Use the function `read.table` to load the file into R (you will have to set many paramenters of the function).
+1. Explore the dataset, for example using the functions `str`, `dim`, and `head`.
+1. What indicates a missing value for a entry in the table? Change all of them to `NA`.
+1. Plot a histogram of the log of body mass (which is under the header X5.1_AdultBodyMass_g) for all mammals and another histogram for Primates only. (Challenge: plot them side by side! Hint look up function `par` argument `mfrow`)
+1. Read the help file of the function `table`. Knowing that each species appears only once in the dataset, can you use this function to find the number of species in each Order?
+
+<!---
+```{r, eval=FALSE, echo=FALSE}
+pantheria<-read.table("PanTHERIA_1-0_WR93_Aug2008.txt", header = TRUE, sep="\t")
+str(pantheria)
+dim(pantheria)
+pantheria[pantheria==-999]<-NA
+par(mfrow=c(1,2))
+hist(log(pantheria$X5.1_AdultBodyMass_g), main="Body Mass of Mammals", xlab = "Log Mass (g)")
+hist(log(pantheria$X5.1_AdultBodyMass_g[pantheria$MSW93_Order=="Primates"]), main = "Body Mass of Primates", xlab = "Log Mass (g)")
+table(pantheria$MSW93_Order)
+```
+-->
 
 
