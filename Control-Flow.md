@@ -4,7 +4,7 @@ Control flow
 Introduction
 ------------
 
-Computer programs and scripts are meant to help you to process a lot of information faster than you would without a computer. Basically, you want to say "Computer, do research for me", and get the results. However, you have to be a lot more specific with the set of instructions you give the computer. When giving complicated instructions to the computer there are three "commands" that become specially powerful: **if**, **while** and **for**.
+Computer programs and scripts are meant to help you to process a lot of information faster than you would without a computer. Basically, you want to say "Computer, do research for me", and get the results. However, you have to be a lot more specific with the set of instructions you give the computer. When giving complicated instructions to the computer there are three "commands" that become especially powerful: **if**, **while** and **for**.
 
 For comparison, you could have a very simple request for a librarian:
 
@@ -16,7 +16,7 @@ Or a more complicated request:
 
 We will learn the **R** equivalent to the 'instructions' normally given in spoken language as **if**, **while** and **for** (and a few others).
 
-Basically we are interested in what is called *control flow*. This is the sequence in which statements, expressions and function calls are evaluated in a code. Code is written in a linear fashion that can be read from top to bottom. However, it isn't what happens when there are loops and conditions affecting the order in which each line of code is interpreted by the computer. For example, loops allow one to write few lines of code and give many instructions that are fairly similar.this is an effective way of automating repetive tasks. In the example above, we asked the librarian to do a repetive task for each book (check the last edition available).
+Basically, we are interested in what is called *control flow*. This is the sequence in which statements, expressions and function calls are evaluated in a code. A code is written in a linear fashion that can be read from top to bottom. However, it isn't what happens when there are loops and conditions affecting the order in which each line of code is interpreted by the computer. For example, loops allow one to write few lines of code and give many instructions that are fairly similar. They are an effective way of automating repetitive tasks. In the example above, we asked the librarian to do a repetitive task for each book (check the last edition available).
 
 `if`/`else` statements
 ----------------------
@@ -67,7 +67,7 @@ if( condition ){
 code.after
 ```
 
-Explanation: same as before, `expressions1` will only run when condition is `TRUE`. However, `expressions2` will only be interpreted by the computer when condition is `FALSE`.
+Explanation: same as before, `expressions1` will only run when the condition is `TRUE`. However, `expressions2` will only be interpreted by the computer when the condition is `FALSE`.
 
 **Example:**
 
@@ -141,7 +141,7 @@ while( condition ){
 }
 ```
 
-In a `while` loop the expressions run (from top to botton) if the condition is `TRUE`. After running the last expression within the loop, `condition` is verified again and the loop restarts if it continues to be `TRUE`. Thus the loop will continue to run until the condition presented becomes false.
+In a `while` loop the expressions run (from top to bottom) if the condition is `TRUE`. After running the last expression within the loop, `condition` is verified again and the loop restarts if it continues to be `TRUE`. Thus the loop will continue to run until the condition presented becomes false.
 
 **Example**
 
@@ -165,7 +165,7 @@ for (variable in sequence){
 }
 ```
 
-At each interation, `variable` will assume one value from `sequence` (following its order).
+At each iteration, `variable` will assume one value from `sequence` (following its order).
 
 **Example**
 
