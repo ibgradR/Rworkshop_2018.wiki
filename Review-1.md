@@ -12,6 +12,15 @@ file and assign it to 'dat'. What is the class of 'dat'? Find the mean of the fi
 
 Assign the path of the working directory to its own variable _dir_. Assign the string "CanYouImportMe.csv" from the previous question to another variable _fileName_. Using the paste() function, combine these strings with a "/" between and use this output to load the table in with the read.csv() function. Congrats! You figured out how to load the file in no matter what the working directory is!
 
+### 0.3
+
+On one line, use two logical operator statements to find which values of vector _v_ below that are greater than or equal to 10 AND less than 21. Now, find the values that are less than 10 OR greater than 30 OR exactly equal to 15. Output should be a logical vector of same length as vector _v_.
+
+```R
+v <– c(7, 21, 9, 10, 12, 15, 20, 30, 18, 54, 1)
+```
+
+
 ### 1
 
 Using the `rep`, and `runif` functions, create a dataframewith 3 columns and 6 rows. The columns should include a numeric class, logical class, and factor class.
