@@ -100,7 +100,7 @@ To ensure that R is able to "interpret" such files properly, one must thus use t
 
 Why are there different separators? It depends on the data. For example, your data might contain characters such as tabs or spaces that might make a `.txt` file not feasible and unreadable. In these cases, one may want to consider a comma-seperated data format.
 
-Let's see `read.csv` and `read.table` work using some AirBNB data (http://tomslee.net/airbnb-data-collection-get-the-data). You may download them by right clicking the following links and clicking Save As [.txt][.csv]
+Let's see `read.csv` and `read.table` work using some AirBNB data (http://tomslee.net/airbnb-data-collection-get-the-data). You may download them by right clicking the following links and clicking Save As [.txt]((https://raw.githubusercontent.com/ibgradR/Rworkshop_2018/master/datasets/airbnb_chicago_2015-10-03.txt)[.csv file](https://raw.githubusercontent.com/ibgradR/Rworkshop_2018/master/datasets/airbnb_chicago_2015-10-03.csv)
 
 ```R
 setwd("~/Desktop/") # one must tell R where to find the file!
