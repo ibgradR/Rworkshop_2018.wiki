@@ -54,6 +54,29 @@ if( grade >=6 ){
 }
 ```
 
+**Exercise 1:**
+If a number is positive take its square root. (Hint: look up `sqrt`)
+
+<!--
+if( x>0 ){
+  sqrt(x)
+}
+-->
+
+**Exercise 2:** 
+If an object is not numeric, return the message: "object is not numeric."
+
+<!--
+
+obj<-"l"
+
+if(class(obj)!="numeric"){
+  message("object not numeric")
+}
+
+if(!is.numeric(obj)) message("same")
+-->
+
 **`else`**
 Syntax:
 
@@ -79,7 +102,7 @@ grade
     ## [1] 5.971211
 
 ``` r
-if( grade >=6 ){
+if( grade >=7 ){
   letter.grade <- "Pass"
 } else{ 
   letter.grade <- "Not Pass"
@@ -88,6 +111,9 @@ letter.grade
 ```
 
     ## [1] "Not Pass"
+
+**Exercise**
+Check if a number is odd or even and return a message with the answer. Note: the operator `%%` gives the remainder of a division such that `15 %% 10` equal `5`.
 
 **else if**
 Syntax:
