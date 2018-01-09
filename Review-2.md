@@ -164,3 +164,10 @@ Load the R `storms` dataset. **Run a t-test** to determine whether
 ### 11
 **Develop a model** to determine which variables included in the R
     `storms` dataset best explain differences in storm wind speed. [You can find information on basic model testing here.](http://r-statistics.co/Model-Selection-in-R.html)
+
+
+### 12
+As a continuation of Q11 from Day 2, using the merged dataset, using a `for` loop, fit separate linear regression models for the relationship between price and percent households below poverty for the three neighbourhoods with the most airbnb listings.
+
+
+ 
