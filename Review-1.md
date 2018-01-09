@@ -11,8 +11,8 @@ file and assign it to 'dat'. What is the class of 'dat'? Find the mean of the fi
 <!---
 ```{R}
 ## Answer
-setwd(Users/benkarin/Rworkshop2018)
-dat <- read.table(newFileName, sep = ",")
+setwd("Users/benkarin/Rworkshop2018")
+dat <- read.table(file = "CanYouImportMe.csv", sep = ",")
 class(dat)
 mean(dat[,1])
 ```
