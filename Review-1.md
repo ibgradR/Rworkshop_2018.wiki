@@ -28,7 +28,7 @@ Assign the path of the working directory to its own variable _dir_. Assign the s
 ## Answer
 dir <- getwd()
 fileName <- "CanYouImportMe.csv"
-newFileName <- paste(dir, filename, sep = "/")
+newFileName <- paste(dir, fileName, sep = "/")
 read.table(newFileName, sep = ",")
 ```
 -->
