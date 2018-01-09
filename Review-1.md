@@ -131,4 +131,15 @@ table(pantheria$MSW93_Order)
 As a complement to the AirBnB pricing dataset, we have additional socioeconomic data for various neighborhoods in Chicago provided by the state, and we would like to integrate that into our dataset (https://data.cityofchicago.org/Health-Human-Services/Selected-socioeconomic-indicators-by-neighborhood/i9hv-en6g/data)
 The data can be downloaded through the following link [.csv file](https://raw.githubusercontent.com/ibgradR/Rworkshop_2018/master/datasets/chicagoEconomicIndicators.csv)
 * How many of the neighborhoods in the socioeconomic dataset are in the airbnb dataset
-* Merge the two datasets using the `merge` function
+* Merge the two datasets by neighborhood using the `merge` function
+* Using the function `plot`, plot a scatterplot of the price of AirBnB listings as a function of the percentage of households below poverty for their respective neighborhoods [Hint: You may have to log-transform the price for a clearer picture]
+
+<!---
+```{R}
+airbnbChicagoData <- read.csv("airbnb_chicago_2015-10-03.csv")
+socioecon <- read.csv("chicagoEconomicIndicators.csv")
+names(socioecon)[names(socioecon) == "COMMUNITY.AREA.NAME"] <- "neighborhood"
+airbnbChicagoData <- merge(socioecon, airbnbChicagoData, by = "neighborhood")
+plot(log(price)~ PERCENT.HOUSEHOLDS.BELOW.POVERTY, data = airbnbChicagoData)
+```
+-->
