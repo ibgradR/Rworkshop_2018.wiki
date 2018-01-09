@@ -108,6 +108,21 @@ df.letters
 
 
 ### 8
+
+You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function. Example output: `You owe $26.11 plus a 18% tip of $4.7`
+<!---
+```{R}
+dinner.function <- function(bill, people, percent){
+  share <- round(bill/people, 2)
+  tip <- round(bill*(percent/100)/people, 2)
+  message("You owe $", share, " plus an ", percent, "% tip of $", tip )
+}
+
+dinner.function(bill= 78.32, people= 3, percent= 18)
+
+```
+
+### 9
 Using the `Titanic` dataset write a loop to create a data frame that contains the survival frequency of adult males, adult females, child males and child females. (Hint: the `Titanic` data needs to be converted to a data frame first using `as.data.frame`)
 
 
@@ -137,13 +152,13 @@ for(i in 1:length(Sex)){
 survival.df
 
 ```
-### 9 
+### 10
 Load the R `storms` dataset. **Run a t-test** to determine whether
     average storm wind speed differs significantly between 1975
     and 2015. (Hint: you will need to clean the data such that each
     named storm (e.g. 'Amy') has a single *average* wind speed. Refer to
     the dplyr page or this cheat sheet for help with data wrangling!)
 
-### 10
+### 11
 **Develop a model** to determine which variables included in the R
     `storms` dataset best explain differences in storm wind speed. [You can find information on basic model testing here.](http://r-statistics.co/Model-Selection-in-R.html)
