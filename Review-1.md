@@ -47,7 +47,12 @@ str(df1)
 
 ### 7
 
-In the following data frame, `df2`, replace all the NAs with zero and then subset it with all mass values less than 5.
+Run the following code to create data frame, `df2`, then replace all the NAs with zero and then subset it with all mass values less than 5.
+`treatment <- rep(c("A", "B", "C"), 20)
+mass <- runif(60, 0, 20)
+mass[sample(60, 10)] <- NA
+
+df2 <- data.frame(treatment= treatment, mass= mass)`
 <!---
 ```{R}
 treatment <- rep(c("A", "B", "C"), 20)
@@ -123,5 +128,4 @@ hist(log(pantheria$X5.1_AdultBodyMass_g[pantheria$MSW93_Order=="Primates"]), mai
 table(pantheria$MSW93_Order)
 ```
 -->
-
 
