@@ -8,9 +8,31 @@ file and assign it to 'dat'. What is the class of 'dat'? Find the mean of the fi
 (Hint: look up the help menu for the read.table() function, scroll down and check out the 
 'sep' argument). 
 
+<!---
+```{R}
+## Answer
+setwd(Users/benkarin/Rworkshop2018)
+dat <- read.table(newFileName, sep = ",")
+class(dat)
+mean(dat[,1])
+```
+-->
+
+
 ### 2
 
 Assign the path of the working directory to its own variable _dir_. Assign the string "CanYouImportMe.csv" from the previous question to another variable _fileName_. Using the paste() function, combine these strings with a "/" between and use this output to load the table in with the read.csv() function. Congrats! You figured out how to load the file in no matter what the working directory is!
+
+<!---
+```{R}
+## Answer
+dir <- getwd()
+fileName <- "CanYouImportMe.csv"
+newFileName <- paste(dir, filename, sep = "/")
+read.table(newFileName, sep = ",")
+```
+-->
+
 
 ### 3
 
@@ -20,6 +42,15 @@ On one line, use two logical operator statements to find which values of vector 
 v <- c(7, 21, 9, 10, 12, 15, 20, 30, 18, 54, 1)
 ```
 
+<!---
+```{R}
+## Answer
+v > 10 & v < 21
+v < 10 | v > 30 | v == 15
+```
+-->
+
+
 ### 4
 
 Use the length() function to find the length of the 3rd item in this list. Now write an expression to determine if the 10th element of the 3rd item in this list is less than 20.
@@ -27,8 +58,29 @@ Use the length() function to find the length of the 3rd item in this list. Now w
 tryMe <- list(c(55:72), c(75:100), c(14:45), c(71:80), c(51:500))
 ```
 
+<!---
+```{R}
+## Answer
+length(tryMe[[3]])
+tryMe[[3]][10] < 20
+```
+-->
+
+
 ### 5
 Make a vector that is composed of a sequence of the numbers one through 5, repeated 8 times by iteratively using the c() command and overwriting the previous vector. Now, do the same thing using the seq() and rep() commands.
+
+<!---
+```{R}
+## Answer
+vector <- c(1, 2, 3, 4, 5)
+vector <- c(vector, vector)
+vector <- c(vector, vector)
+vector <- c(vector, vector)
+
+rep(x = seq(from = 1, to = 5, by = 1), times = 8)
+```
+-->
 
 
 ### 6
