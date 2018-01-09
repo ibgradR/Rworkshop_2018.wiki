@@ -121,6 +121,7 @@ dinner.function <- function(bill, people, percent){
 dinner.function(bill= 78.32, people= 3, percent= 18)
 
 ```
+-->
 
 ### 9
 Using the `Titanic` dataset write a loop to create a data frame that contains the survival frequency of adult males, adult females, child males and child females. (Hint: the `Titanic` data needs to be converted to a data frame first using `as.data.frame`)
