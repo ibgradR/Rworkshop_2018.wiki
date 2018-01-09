@@ -56,17 +56,6 @@ important step in data analysis.
     library(ggplot2)
     library(dplyr)
 
-    ## 
-    ## Attaching package: 'dplyr'
-
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     filter, lag
-
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     intersect, setdiff, setequal, union
-
     # read in pre-loaded data (included in the 'datasets' package; type ?anscombe for details)
     data('anscombe')
 
