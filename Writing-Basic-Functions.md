@@ -61,9 +61,9 @@ We have included two checks at the start of the function to make sure that the o
 We can test out the function we have created using some toy objects. We'll create a test vector of numbers, a test vector of character strings, and a test matrix of numbers to see how our function handles each.
 
 ```R
-testv1 <- c(2,3,4,5,7,7,8,9)
-testv2 <- c('two','three','four','five','seven','seven','eight','nine')
-testv3 <- matrix(c(2,3,4,5,7,7,8,9),ncol=2,nrow=4)
+testv1 <- c(2, 3, 4, 5, 7, 7, 8, 9)
+testv2 <- c('two', 'three', 'four', 'five', 'seven', 'seven', 'eight', 'nine')
+testv3 <- matrix(c(2, 3, 4, 5, 7, 7, 8, 9), ncol = 2, nrow = 4)
 ```
 
 Run the function (e.g. ```NewMean(testv1)```) on each of the three vectors.
