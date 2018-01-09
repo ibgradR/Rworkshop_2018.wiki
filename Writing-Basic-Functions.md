@@ -47,7 +47,7 @@ NewMean <- function(data) {
   if(is.numeric(data) == F) {
     stop('Data is not numeric')
   }
-  samplesize <- NROW(data)
+  samplesize <- nrow(data)
   total <- sum(data)
   meanvalue <- total/samplesize
   return(meanvalue)
