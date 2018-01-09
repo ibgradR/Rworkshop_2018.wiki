@@ -47,15 +47,18 @@ str(df1)
 
 ### 7
 
-In the following data frame, `df2`, replace all the NAs with zero and then subset it with all mass values less than 5.
-<!---
-```{R}
+Run the following code to create data frame, `df2`, then replace all the NAs with zero and then subset it with all mass values less than 5.
+
+
+```R
 treatment <- rep(c("A", "B", "C"), 20)
 mass <- runif(60, 0, 20)
 mass[sample(60, 10)] <- NA
 
 df2 <- data.frame(treatment= treatment, mass= mass)
-
+```
+<!---
+```R
 ## Answer
 df2$mass[is.na(df2$mass)] <- 0
 df3 <-  df2[df2$mass < 5, ]
@@ -72,12 +75,22 @@ Use the `iris` data set to calculate the difference between sepal length and sep
 setosa.df <- iris[iris$Species == "setosa", ]
 setosa.df$sepal.diff <- setosa.df$Sepal.Length - setosa.df$Sepal.Width
 boxplot(setosa.df$sepal.diff)
-
 ```
 -->
-### 9
 
-You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function for example `You owe $26.11 plus a 18% tip of $4.7`
+### 9
+Using the built-in `chickwts` dataset and the `boxplot` function, make a boxplot showing chicken weight as a function of feed type. Next use the `mean` function and a logical indexing expression to find the average weight of chickens that are fed horsebeans.
+<!---
+```{R}
+## Answer
+boxplot(weight ~ feed, data=chickwts)
+mean(chickwts$weight[chickwts$feed == "horsebean"])
+```
+-->
+
+### 10
+
+You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function. Example output: `You owe $26.11 plus a 18% tip of $4.7`
 <!---
 ```{R}
 dinner.function <- function(bill, people, percent){
@@ -91,7 +104,7 @@ dinner.function(bill= 78.32, people= 3, percent= 18)
 ```
 -->
 
-### 10
+### 11
 
 Download the PanTHERIA [dataset](https://github.com/ibgradR/Rworkshop_2018/blob/master/datasets/PanTHERIA_1-0_WR93_Aug2008.txt) of mammals body mass (which is public and available at [here](http://esapubs.org/archive/ecol/e090/184/)), then:
 
@@ -113,5 +126,3 @@ hist(log(pantheria$X5.1_AdultBodyMass_g[pantheria$MSW93_Order=="Primates"]), mai
 table(pantheria$MSW93_Order)
 ```
 -->
-
-
