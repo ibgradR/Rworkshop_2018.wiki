@@ -21,7 +21,7 @@ MyFunction <- function(Input1, Input2, ...) {
 }
 ```
 
-Where you would then use this function in the style ``` Value1 <- MyFunction(Input1 = MyData1, Input2 = MyData2) ``` with Value1 now equal to TempValue3 in the above.
+Where you would then use this function in the style ``` Value1 <- MyFunction(Input1 = MyData1, Input2 = MyData2) ``` with Value1 now equal to tempValue3 in the above.
 
 There are some important things to note about this generic example:
 * Whilst it is always best practice to specify ```(Input1 = MyData1, ...)``` you could also simply supply the inputs in the order the function expects them, with R assuming that you have matched the orders correctly. I would guard against this.
