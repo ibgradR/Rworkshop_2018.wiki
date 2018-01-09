@@ -88,23 +88,8 @@ mean(chickwts$weight[chickwts$feed == "horsebean"])
 ```
 -->
 
+
 ### 10
-
-You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function. Example output: `You owe $26.11 plus a 18% tip of $4.7`
-<!---
-```{R}
-dinner.function <- function(bill, people, percent){
-  share <- round(bill/people, 2)
-  tip <- round(bill*(percent/100)/people, 2)
-  message("You owe $", share, " plus an ", percent, "% tip of $", tip )
-}
-
-dinner.function(bill= 78.32, people= 3, percent= 18)
-
-```
--->
-
-### 11
 
 Download the PanTHERIA [dataset](https://github.com/ibgradR/Rworkshop_2018/blob/master/datasets/PanTHERIA_1-0_WR93_Aug2008.txt) of mammals body mass (which is public and available at [here](http://esapubs.org/archive/ecol/e090/184/)), then:
 
@@ -127,7 +112,7 @@ table(pantheria$MSW93_Order)
 ```
 -->
 
-### 12
+### 11
 As a complement to the AirBnB pricing dataset, we have additional socioeconomic data for various neighborhoods in Chicago provided by the state, and we would like to integrate that into our dataset (https://data.cityofchicago.org/Health-Human-Services/Selected-socioeconomic-indicators-by-neighborhood/i9hv-en6g/data)
 The data can be downloaded through the following link [.csv file](https://raw.githubusercontent.com/ibgradR/Rworkshop_2018/master/datasets/chicagoEconomicIndicators.csv)
 * How many of the neighborhoods in the socioeconomic dataset are in the airbnb dataset
