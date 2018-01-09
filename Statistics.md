@@ -16,7 +16,7 @@ Introduction
 ------------
 
 R is a language written for statistical computing and graphics. A large
-number of statistical methods are *built in* to R, and the vast
+number of statistical methods are *built in* to R, and a vast majority of the 
 remainder have been written as functions in downloadable packages,
 making R the perfect tool with which to visualize and analyze data. The
 purpose of this section is to introduce you to basic statistical methods
