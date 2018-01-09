@@ -137,3 +137,13 @@ for(i in 1:length(Sex)){
 survival.df
 
 ```
+### 9 
+Load the R `storms` dataset. **Run a t-test** to determine whether
+    average storm wind speed differs significantly between 1975
+    and 2015. (Hint: you will need to clean the data such that each
+    named storm (e.g. 'Amy') has a single *average* wind speed. Refer to
+    the dplyr page or this cheat sheet for help with data wrangling!)
+
+### 10
+**Develop a model** to determine which variables included in the R
+    `storms` dataset best explain differences in storm wind speed. [You can find information on basic model testing here.](http://r-statistics.co/Model-Selection-in-R.html)
