@@ -14,10 +14,10 @@ MyFunction <- function(Input1, Input2, ...) {
  if(... check inputs are of data type expected... == F) {
   stop('Your error message here')
  }
- TempValue1 <- operation(Input1)
- TempValue2 <- operation(Input2)
- TempValue3 <- operation(TempValue1, TempValue2)
- return(TempValue3)
+ tempValue1 <- operation(Input1)
+ tempValue2 <- operation(Input2)
+ tempValue3 <- operation(tempValue1, tempValue2)
+ return(tempValue3)
 }
 ```
 
