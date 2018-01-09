@@ -78,6 +78,7 @@ if(!is.numeric(obj)) message("same")
 -->
 
 **`else`**
+----
 Syntax:
 
 ``` r
@@ -113,7 +114,7 @@ letter.grade
     ## [1] "Not Pass"
 
 **Exercise**
-Check if a number is odd or even and return a message with the answer. Note: the operator `%%` gives the remainder of a division such that `15 %% 10` equal `5`.
+Check if a number is odd or even and return a message with the answer. Note: the operator `%%` gives the remainder of a division such that `15 %% 10` returns `5`.
 
 **else if**
 Syntax:
@@ -187,11 +188,14 @@ Syntax:
 
 ``` r
 for (variable in sequence){
-  expressions
+  body
 }
 ```
 
-At each iteration, `variable` will assume one value from `sequence` (following its order).
+Every `for` loop has two fundamental components:
+
+1. **sequence**: this determines what to loop over: each run of the `for` loop will assign `variable` to a different value from `sequence`.
+1. **body**: this is the code that does the work. It's run repeatedly, each time with a different value for `variable`.
 
 **Example**
 
@@ -199,5 +203,21 @@ At each iteration, `variable` will assume one value from `sequence` (following i
 max <- ncol(iris)
 for(i in 1:max){
   class( iris[,i] )
+}
+```
+
+Note: Another important component of `for` loops is the output:
+
+1. **output**: Everything object that update within your `for` loop will be changed after the for loop is done (this is different from giving a variable as an argument of a function). This can be important for the efficiency of your code. To improve your code, you should allocate sufficient space for the output before you start the loop. For example, if you grow the `for` loop at each iteration using `c()` (for example), your `for` loop will be very slow.
+
+**Example** Get the first 10 elements of the Fibonacci sequence
+
+``` r
+fib<-rep(x = NA, times = 10)
+for(i in 1:10){
+  if(i>2){
+    fib[i]<- fib[i-1] + fib[i-2]
+  } else
+    fib[i]<-1
 }
 ```
