@@ -167,7 +167,7 @@ Load the R `storms` dataset. **Run a t-test** to determine whether
 
 
 ### 12
-As a continuation of Q11 from Day 2, using the merged dataset, using a `for` loop, fit separate linear regression models for the relationship between price and percent households below poverty for the three neighbourhoods with the most airbnb listings.
+As a continuation of Q11 from Day 2, using the merged airbnb + socioeconomic datasets, using a `for` loop, fit separate linear regression models for the relationship between price and percent households below poverty for the three neighbourhoods with the most airbnb listings.
 
 
  
