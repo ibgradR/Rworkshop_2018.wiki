@@ -8,9 +8,10 @@ Understanding the basis of how they work is great for interpreting help files, e
 
 ## A Very Simple Function
 
-Here's an example of one the simplest functions. Below, we define the function _SquareIt_ as multiplying a variable _x_ by itself.
+Here's an example of one the simplest functions. Below, we define the function `SquareIt` as multiplying a variable `x` by itself. The curly brackets `{}` designate that there are many lines of code within the function.
 
 ```R
+# Define the function
 SquareIt <- function(x) {
   x*x
 }
