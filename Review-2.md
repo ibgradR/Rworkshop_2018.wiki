@@ -108,9 +108,25 @@ df.letters
 
 
 ### 8
+
+You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function. Example output: `You owe $26.11 plus a 18% tip of $4.7`
+<!---
+```{R}
+dinner.function <- function(bill, people, percent){
+  share <- round(bill/people, 2)
+  tip <- round(bill*(percent/100)/people, 2)
+  message("You owe $", share, " plus an ", percent, "% tip of $", tip )
+}
+
+dinner.function(bill= 78.32, people= 3, percent= 18)
+
+```
+-->
+
+### 9
 Using the `Titanic` dataset write a loop to create a data frame that contains the survival frequency of adult males, adult females, child males and child females. (Hint: the `Titanic` data needs to be converted to a data frame first using `as.data.frame`)
 
-
+<!---
 ```{R}
 data(Titanic)
 titanic.df <- as.data.frame(Titanic)
@@ -137,14 +153,116 @@ for(i in 1:length(Sex)){
 survival.df
 
 ```
+-->
 
-### 9 
+### 10
+Load the R `storms` dataset. **Run a t-test** to determine whether
+    average storm wind speed differs significantly between 1975
+    and 2015. (Hint: you will need to clean the data such that each
+    named storm (e.g. 'Amy') has a single *average* wind speed. Refer to
+    the dplyr page or this cheat sheet for help with data wrangling!)
 
-install.packages(babynames)
+### 11
+**Develop a model** to determine which variables included in the R
+    `storms` dataset best explain differences in storm wind speed. [You can find information on basic model testing here.](http://r-statistics.co/Model-Selection-in-R.html)
 
+
+### 12
+As a continuation of Q11 from Day 2, using the merged airbnb + socioeconomic datasets, using a `for` loop, fit separate linear regression models for the relationship between price and percent households below poverty for the three neighbourhoods with the most airbnb listings.
+
+
+
+### 13
+
+For this exercise we will use the `babynames` dataset, which contains the frequency of baby names in the US per year from 1880 to 2015 (only names with at least 5 occurences per year are included). First, take a look at the data to understand what the different columns are:
 
 ```{R}
+install.packages("babynames")
+library(babynames)
+str(babynames)
+```
+
+#### 13.1 How many people with your name were born in the US between 1880 and 2015?
+
+<!---
+```{R}
+sum(babynames[babynames$name=="Debora", "n"])
+```
+-->
+
+#### 13.2 How many people with your name were born in the US in the year you were born?
+
+<!---
+```{R}
+sum(babynames$n[babynames$name=="Debora" & babynames$year==1988])
+```
+-->
+
+#### 13.3 The proportion (`$prop`) of names per year doesn't seem to sum to one. What is going on? What does the column `prop` represent? **Hint:** The aggregate function might help you:
+
+```{R}
+aggregate(x = babynames$prop, by = list(babynames$year), FUN = sum)
 ```
 
 <!---
+```{R}
+aggregate(x = babynames$prop, by = list(babynames$year, babynames$sex), FUN = sum)
+# prop is the proportion of babies of a given sex with that name, per year. 
+# that still doesn't sum to 1 because this table excludes names that occured less than 5 times that year.
+```
 -->
+
+#### 13.4 Make a plot showing the proportion of babies with your name per year.
+
+<!---
+```{R}
+plot(x = babynames$year[babynames$name=="Debora"], 
+     y = babynames$prop[babynames$name=="Debora"])
+# You'll learn how to do nicer plots on Friday
+# There's sometimes two points for the same year, 
+```
+-->
+
+#### 13.5 
+
+- Make a vector with your name and the names of two other students. 
+- Subset the babynames data frame, keeping only data about those names. 
+- Use `tapply` to find out who has the most common name.
+
+<!---
+```{R}
+namelist <- c("Debora", "Daniel", "Benjamin")
+groupnames <- subset(babynames, name %in% namelist)
+tapply(X = groupnames$n, INDEX = groupnames$name, FUN = sum)
+```
+-->
+
+### 14
+
+Create a list of mean `Petal.Length` for each of the species in the dataset `iris`. (Hint: What should you be iterating over?)
+
+<!---
+```{r}
+head(iris)
+species <- unique(iris$Species)
+#or
+#species <- levels(iris$Species)
+mean.petal.length <- lapply(X = species, 
+                            FUN = function(sp){mean(iris$Petal.Length[iris$Species==sp])})
+#or
+#mean.petal.lenght <- lapply(X = species, 
+#                            FUN = function(sp){mean(iris[iris$Species==sp,"Petal.Length"])})
+```
+-->
+
+### 15 
+
+Using the `iris` dataset and writing your own function, calculate the difference in mean `Petal.Length` for each species with the mean `Petal.Length` across all species
+
+<!---
+```{r}
+all.mean <- mean(iris$Petal.Length)
+calculate.mean.diff <- function(x){mean(x)-all.mean}
+tapply(iris$Petal.Length, iris$Species, calculate.mean.diff)
+```
+--> 
