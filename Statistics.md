@@ -253,7 +253,7 @@ of your analyses!
 ### Exercise 2: build models from questions
 
 1.  Translate the following into a model: "`iris` sepal length is
-    determined by all petal measurements, as well as the interaction
+    determined by all other petal measurements, as well as the interaction
     between sepal length and petal length."
 2.  Look at the other variables included in `mtcars`. Which of these do
     you think most influences the miles per gallon of a given model?
@@ -568,7 +568,7 @@ sure that your data are appropriate** before using this test.
 
 1.  Run an ANOVA using the R `diamonds` dataset to test whether the
     color of a diamond affect its depth.
-2.  Test whether the cut of a diamond is affected by both carat and
+2.  Test whether the price of a diamond is affected by cut, color, and
     clarity.
 
 Useful packages
