@@ -8,7 +8,7 @@
     * [Base R plotting](https://github.com/ibgradR/Rworkshop_2018/wiki/Base-R-plotting)
 * Day 2
     * [Exercises/Review](https://github.com/ibgradR/Rworkshop_2018/wiki/Review-1)
-    * Solutions
+    * [Solutions](https://github.com/ibgradR/Rworkshop_2018/wiki/exercisesDay1Solution.R)
 * Day 3
     * [Flow operators (if, else, while, for)](https://github.com/ibgradR/Rworkshop_2018/wiki/Control-Flow)
     * [Writing Basic Functions](https://github.com/ibgradR/Rworkshop_2018/wiki/writing-basic-functions)
