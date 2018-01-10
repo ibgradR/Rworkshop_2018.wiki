@@ -137,3 +137,14 @@ for(i in 1:length(Sex)){
 survival.df
 
 ```
+
+### 9 
+
+install.packages(babynames)
+
+
+```{R}
+```
+
+<!---
+-->
