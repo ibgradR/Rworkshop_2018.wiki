@@ -6,7 +6,25 @@ In this section, we're going to break down some of the mystery behind functions,
 
 Understanding the basis of how they work is great for interpreting help files, error messages, and knowing when it might be best to hand code something, use a package, or write a new function.
 
-## Parts of a function
+## A Very Simple Function
+
+Here's an example of one the simplest functions. Below, we define the function _SquareIt_ as multiplying a variable _x_ by itself.
+
+```R
+SquareIt <- function(x) {
+  x*x
+}
+
+# Check if it works
+SquareIt(5)
+```
+But what happens if you try to run it on a character vector? 
+```R
+SqaureIt("Five")
+```
+It is much better practice to write an input check into all your functions to make sure they will run on the input
+
+## Writing Good Functions
 
 Functions can take many forms, but the following is generic to basic data manipulation:
 ```R
