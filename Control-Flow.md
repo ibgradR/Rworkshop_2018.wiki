@@ -37,7 +37,8 @@ Explanation: `expression1` and `etc` will be interpreted *only* when `condition`
 **Note:**
 
 > 1.  Curly braces `{ }` are used to define code chunks
-> 2.  Indentation/tabulation really helps to keep your code organized and readable when within `if else` and loops `condition` is normally a logical operation, recall logicals from Day 1
+> 2.  Indentation/tabulation really helps to keep your code organized and readable when within `if else` and loops 
+> 3. `condition` is normally a logical operation, recall logicals from Day 1
 
 **Example:**
 
@@ -55,16 +56,17 @@ if( grade >=6 ){
 ```
 
 **Exercise 1:**
-If a number is positive take its square root. (Hint: look up `sqrt`)
+Gerenerate a random number between -100 and 100. If the number is positive print its square root. (Hint: look up `sqrt`)
 
 <!--
+x <- runif(n=1, min = -100, max = 100) 
 if( x>0 ){
   sqrt(x)
 }
 -->
 
 **Exercise 2:** 
-If an object is not numeric, return the message: "object is not numeric."
+If an object is not numeric, return the message: "object is not numeric.". Test your if statement creating two objects one of class numeric and another that isn't.
 
 <!--
 
@@ -170,7 +172,11 @@ while( condition ){
 
 In a `while` loop the expressions run (from top to bottom) if the condition is `TRUE`. After running the last expression within the loop, `condition` is verified again and the loop restarts if it continues to be `TRUE`. Thus the loop will continue to run until the condition presented becomes false.
 
-**Example**
+**Examples**
+
+``` r
+
+```
 
 ``` r
 i <- 1
@@ -197,27 +203,51 @@ Every `for` loop has two fundamental components:
 1. **sequence**: this determines what to loop over: each run of the `for` loop will assign `variable` to a different value from `sequence`.
 1. **body**: this is the code that does the work. It's run repeatedly, each time with a different value for `variable`.
 
-**Example**
+**Examples**
+
+``` r
+for(x in 1:5){
+  print(x)
+}
+```
+
+    ## [1] 1
+    ## [1] 2
+    ## [1] 3
+    ## [1] 4
+    ## [1] 5
 
 ``` r
 max <- ncol(iris)
 for(i in 1:max){
-  class( iris[,i] )
+  aux <- class( iris[,i] )
+  print( aux )
 }
 ```
 
-Note: Another important component of `for` loops is the output:
+    ## [1] "numeric"
+    ## [1] "numeric"
+    ## [1] "numeric"
+    ## [1] "numeric"
+    ## [1] "factor"
+
+When performing more complicated tasks within a loop it is important to consider what it is going to be the output:
 
 1. **output**: Everything object that update within your `for` loop will be changed after the for loop is done (this is different from giving a variable as an argument of a function). This can be important for the efficiency of your code. To improve your code, you should allocate sufficient space for the output before you start the loop. For example, if you grow the `for` loop at each iteration using `c()` (for example), your `for` loop will be very slow.
 
 **Example** Get the first 10 elements of the Fibonacci sequence
 
 ``` r
-fib<-rep(x = NA, times = 10)
-for(i in 1:10){
+n <- 10
+fib <- rep(x = NA, times = n)
+for(i in 1:n){
   if(i>2){
     fib[i]<- fib[i-1] + fib[i-2]
   } else
     fib[i]<-1
 }
 ```
+
+    ##  [1]  1  1  2  3  5  8 13 21 34 55
+
+**Exercise**

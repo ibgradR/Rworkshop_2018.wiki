@@ -8,9 +8,31 @@ file and assign it to 'dat'. What is the class of 'dat'? Find the mean of the fi
 (Hint: look up the help menu for the read.table() function, scroll down and check out the 
 'sep' argument). 
 
+<!---
+```{R}
+## Answer
+setwd("Users/benkarin/Rworkshop2018")
+dat <- read.table(file = "CanYouImportMe.csv", sep = ",")
+class(dat)
+mean(dat[,1])
+```
+-->
+
+
 ### 2
 
 Assign the path of the working directory to its own variable _dir_. Assign the string "CanYouImportMe.csv" from the previous question to another variable _fileName_. Using the paste() function, combine these strings with a "/" between and use this output to load the table in with the read.csv() function. Congrats! You figured out how to load the file in no matter what the working directory is!
+
+<!---
+```{R}
+## Answer
+dir <- getwd()
+fileName <- "CanYouImportMe.csv"
+newFileName <- paste(dir, fileName, sep = "/")
+read.table(newFileName, sep = ",")
+```
+-->
+
 
 ### 3
 
@@ -20,6 +42,15 @@ On one line, use two logical operator statements to find which values of vector 
 v <- c(7, 21, 9, 10, 12, 15, 20, 30, 18, 54, 1)
 ```
 
+<!---
+```{R}
+## Answer
+v > 10 & v < 21
+v < 10 | v > 30 | v == 15
+```
+-->
+
+
 ### 4
 
 Use the length() function to find the length of the 3rd item in this list. Now write an expression to determine if the 10th element of the 3rd item in this list is less than 20.
@@ -27,8 +58,29 @@ Use the length() function to find the length of the 3rd item in this list. Now w
 tryMe <- list(c(55:72), c(75:100), c(14:45), c(71:80), c(51:500))
 ```
 
+<!---
+```{R}
+## Answer
+length(tryMe[[3]])
+tryMe[[3]][10] < 20
+```
+-->
+
+
 ### 5
 Make a vector that is composed of a sequence of the numbers one through 5, repeated 8 times by iteratively using the c() command and overwriting the previous vector. Now, do the same thing using the seq() and rep() commands.
+
+<!---
+```{R}
+## Answer
+vector <- c(1, 2, 3, 4, 5)
+vector <- c(vector, vector)
+vector <- c(vector, vector)
+vector <- c(vector, vector)
+
+rep(x = seq(from = 1, to = 5, by = 1), times = 8)
+```
+-->
 
 
 ### 6
@@ -88,23 +140,8 @@ mean(chickwts$weight[chickwts$feed == "horsebean"])
 ```
 -->
 
+
 ### 10
-
-You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function. Example output: `You owe $26.11 plus a 18% tip of $4.7`
-<!---
-```{R}
-dinner.function <- function(bill, people, percent){
-  share <- round(bill/people, 2)
-  tip <- round(bill*(percent/100)/people, 2)
-  message("You owe $", share, " plus an ", percent, "% tip of $", tip )
-}
-
-dinner.function(bill= 78.32, people= 3, percent= 18)
-
-```
--->
-
-### 11
 
 Download the PanTHERIA [dataset](https://github.com/ibgradR/Rworkshop_2018/blob/master/datasets/PanTHERIA_1-0_WR93_Aug2008.txt) of mammals body mass (which is public and available at [here](http://esapubs.org/archive/ecol/e090/184/)), then:
 
@@ -124,5 +161,22 @@ par(mfrow=c(1,2))
 hist(log(pantheria$X5.1_AdultBodyMass_g), main="Body Mass of Mammals", xlab = "Log Mass (g)")
 hist(log(pantheria$X5.1_AdultBodyMass_g[pantheria$MSW93_Order=="Primates"]), main = "Body Mass of Primates", xlab = "Log Mass (g)")
 table(pantheria$MSW93_Order)
+```
+-->
+
+### 11
+As a complement to the AirBnB pricing dataset, we have additional socioeconomic data for various neighborhoods in Chicago provided by the state, and we would like to integrate that into our dataset (https://data.cityofchicago.org/Health-Human-Services/Selected-socioeconomic-indicators-by-neighborhood/i9hv-en6g/data)
+The data can be downloaded through the following link [.csv file](https://raw.githubusercontent.com/ibgradR/Rworkshop_2018/master/datasets/chicagoEconomicIndicators.csv)
+* How many of the neighborhoods in the socioeconomic dataset are in the airbnb dataset
+* Merge the two datasets by neighborhood using the `merge` function
+* Using the function `plot`, plot a scatterplot of the price of AirBnB listings as a function of the percentage of households below poverty for their respective neighborhoods [Hint: You may have to log-transform the price for a clearer picture]
+
+<!---
+```{R}
+airbnbChicagoData <- read.csv("airbnb_chicago_2015-10-03.csv")
+socioecon <- read.csv("chicagoEconomicIndicators.csv")
+names(socioecon)[names(socioecon) == "COMMUNITY.AREA.NAME"] <- "neighborhood"
+airbnbChicagoData <- merge(socioecon, airbnbChicagoData, by = "neighborhood")
+plot(log(price)~ PERCENT.HOUSEHOLDS.BELOW.POVERTY, data = airbnbChicagoData)
 ```
 -->

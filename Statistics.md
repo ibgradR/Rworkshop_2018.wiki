@@ -8,15 +8,15 @@
     -   [Exercise 3: t-tests](#exercise-3-t-tests)
 -   [Basic models 2: linear regression](#basic-models-2-linear-regression)
     -   [Exercise 4: linear regression](#exercise-4-linear-regression)
--   [Basic models 3: ANOVA](#basic-models-3-ANOVA)
-    -   [Exercise 5: ANOVA](#exercise-5-ANOVA)
--   [Additional information](#additional-information)
+-   [Basic models 3: ANOVA](#basic-models-3-anova)
+    -   [Exercise 5: ANOVA](#exercise-5-anova)
+-   [Useful packages](#useful-packages)
 
 Introduction
 ------------
 
-R is language written for statistical computing and graphics. A large
-number of statistical methods are *built in* to R, and the vast
+R is a language written for statistical computing and graphics. A large
+number of statistical methods are *built in* to R, and a vast majority of the 
 remainder have been written as functions in downloadable packages,
 making R the perfect tool with which to visualize and analyze data. The
 purpose of this section is to introduce you to basic statistical methods
@@ -55,17 +55,6 @@ important step in data analysis.
 
     library(ggplot2)
     library(dplyr)
-
-    ## 
-    ## Attaching package: 'dplyr'
-
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     filter, lag
-
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     intersect, setdiff, setequal, union
 
     # read in pre-loaded data (included in the 'datasets' package; type ?anscombe for details)
     data('anscombe')
@@ -582,7 +571,15 @@ sure that your data are appropriate** before using this test.
 2.  Test whether the cut of a diamond is affected by both carat and
     clarity.
 
-Additional information
+Useful packages
 ----------------------
 
-### Useful packages
+**By field:**
+* Ecology: [vegan](https://phylodiversity.net/azanne/csfar/images/8/85/Vegan.pdf), [ade4](https://cran.r-project.org/web/packages/ade4/ade4.pdf), [mvabund](https://onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2012.00190.x/abstract)
+* Population genetics: [genetics](https://cran.r-project.org/web/packages/genetics/genetics.pdf), [hwde](https://cran.r-project.org/web/packages/hwde/vignettes/hwde.pdf), [adegenet](http://adegenet.r-forge.r-project.org/)
+* Phylogenetics: [ape](https://cran.r-project.org/web/packages/ape/ape.pdf), [phytools](https://onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00169.x/abstract) (and [intro](http://www.phytools.org/eqg/Exercise_3.2/)), [stepwise](https://cran.r-project.org/web/packages/stepwise/stepwise.pdf)
+* Evolutionary biology: [paleoTS](https://cran.r-project.org/web/packages/paleoTS/paleoTS.pdf), [RBrownie](https://onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00112.x/abstract), [motmot](https://onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00132.x/abstract)
+
+**Further down the road:**
+* For mixed-effects models: [lme4](https://cran.r-project.org/web/packages/lme4/lme4.pdf)
+* For bayesian approaches: [RStan](https://google.com/amp/s/www.r-bloggers.com/r-and-bayesian-statistics/amp/)

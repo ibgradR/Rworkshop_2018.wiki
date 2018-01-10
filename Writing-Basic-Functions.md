@@ -6,7 +6,29 @@ In this section, we're going to break down some of the mystery behind functions,
 
 Understanding the basis of how they work is great for interpreting help files, error messages, and knowing when it might be best to hand code something, use a package, or write a new function.
 
-## Parts of a function
+## A Very Simple Function
+
+Here's an example of one the simplest functions. Below, we define the function `SquareIt` as multiplying a variable `x` by itself. The curly brackets `{}` designate that there are many lines of code within the function.
+
+```R
+# Define the function
+SquareIt <- function(x) {
+  x*x
+}
+```
+Let's check if it works
+```R
+> SquareIt(5)
+[1] 25
+```
+But what happens if you try to run it on a character vector? 
+```R
+> SquareIt("Five")
+Error in x * x : non-numeric argument to binary operator
+```
+It is therefore much better practice to write an input check into all your functions to make sure they will run on the input
+
+## Writing Good Functions
 
 Functions can take many forms, but the following is generic to basic data manipulation:
 ```R
@@ -14,14 +36,14 @@ MyFunction <- function(Input1, Input2, ...) {
  if(... check inputs are of data type expected... == F) {
   stop('Your error message here')
  }
- TempValue1 <- operation(Input1)
- TempValue2 <- operation(Input2)
- TempValue3 <- operation(TempValue1, TempValue2)
- return(TempValue3)
+ tempValue1 <- operation(Input1)
+ tempValue2 <- operation(Input2)
+ tempValue3 <- operation(tempValue1, tempValue2)
+ return(tempValue3)
 }
 ```
 
-Where you would then use this function in the style ``` Value1 <- MyFunction(Input1 = MyData1, Input2 = MyData2) ``` with Value1 now equal to TempValue3 in the above.
+Where you would then use this function in the style ``` Value1 <- MyFunction(Input1 = MyData1, Input2 = MyData2) ``` with Value1 now equal to tempValue3 in the above.
 
 There are some important things to note about this generic example:
 * Whilst it is always best practice to specify ```(Input1 = MyData1, ...)``` you could also simply supply the inputs in the order the function expects them, with R assuming that you have matched the orders correctly. I would guard against this.
@@ -47,7 +69,7 @@ NewMean <- function(data) {
   if(is.numeric(data) == F) {
     stop('Data is not numeric')
   }
-  samplesize <- NROW(data)
+  samplesize <- nrow(data)
   total <- sum(data)
   meanvalue <- total/samplesize
   return(meanvalue)
@@ -61,9 +83,9 @@ We have included two checks at the start of the function to make sure that the o
 We can test out the function we have created using some toy objects. We'll create a test vector of numbers, a test vector of character strings, and a test matrix of numbers to see how our function handles each.
 
 ```R
-testv1 <- c(2,3,4,5,7,7,8,9)
-testv2 <- c('two','three','four','five','seven','seven','eight','nine')
-testv3 <- matrix(c(2,3,4,5,7,7,8,9),ncol=2,nrow=4)
+testv1 <- c(2, 3, 4, 5, 7, 7, 8, 9)
+testv2 <- c('two', 'three', 'four', 'five', 'seven', 'seven', 'eight', 'nine')
+testv3 <- matrix(c(2, 3, 4, 5, 7, 7, 8, 9), ncol = 2, nrow = 4)
 ```
 
 Run the function (e.g. ```NewMean(testv1)```) on each of the three vectors.
