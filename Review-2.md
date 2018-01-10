@@ -182,7 +182,9 @@ library(babynames)
 str(babynames)
 ```
 
-#### 13.1 How many people with your name were born in the US between 1880 and 2015?
+#### 13.1 
+
+How many people with your name were born in the US between 1880 and 2015?
 
 <!---
 ```{R}
@@ -190,7 +192,9 @@ sum(babynames[babynames$name=="Debora", "n"])
 ```
 -->
 
-#### 13.2 How many people with your name were born in the US in the year you were born?
+#### 13.2 
+
+How many people with your name were born in the US in the year you were born?
 
 <!---
 ```{R}
@@ -198,7 +202,9 @@ sum(babynames$n[babynames$name=="Debora" & babynames$year==1988])
 ```
 -->
 
-#### 13.3 The proportion (`$prop`) of names per year doesn't seem to sum to one. What is going on? What does the column `prop` represent? **Hint:** The aggregate function might help you:
+#### 13.3 
+
+The proportion (`$prop`) of names per year doesn't seem to sum to one. What is going on? What does the column `prop` represent? **Hint:** The aggregate function might help you:
 
 ```{R}
 aggregate(x = babynames$prop, by = list(babynames$year), FUN = sum)
@@ -212,7 +218,9 @@ aggregate(x = babynames$prop, by = list(babynames$year, babynames$sex), FUN = su
 ```
 -->
 
-#### 13.4 Make a plot showing the proportion of babies with your name per year.
+#### 13.4 
+
+Make a plot showing the proportion of babies with your name per year.
 
 <!---
 ```{R}
