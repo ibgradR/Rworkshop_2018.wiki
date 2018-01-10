@@ -427,7 +427,7 @@ ask of it, before diving into test.**
 
 ### Exercise 3: t-tests
 
-1.  Run a one-sided t-test (i.e., using
+1.  Run a two sample, one-sided t-test (i.e., using
     *H*<sub>*a*</sub> : *μ*<sub>1</sub> &lt; *μ*<sub>2</sub> or
     *H*<sub>*a*</sub> : *μ*<sub>1</sub> &gt; *μ*<sub>2</sub>) to
     determine whether 8-cylinder cars get significantly lower mpg than
