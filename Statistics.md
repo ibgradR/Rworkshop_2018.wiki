@@ -350,7 +350,7 @@ investigating the weight of mice before and after some treatment:
     ## mean of the differences 
     ##                 -194.49
 
-As with 1-sample t-tests, the R call is the same: `t-test()` is an
+As with 1-sample t-tests, the R call is the same: `t.test()` is an
 all-encompassing command that allows you to specify which test you wish
 to perform.
 
