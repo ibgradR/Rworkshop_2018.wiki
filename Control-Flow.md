@@ -221,7 +221,7 @@ while( i <=  max){
     ## [1] "numeric"
     ## [1] "factor"
 
-**Exercise**
+**Exercise 4**
 Use a while loop to print all multiples of 5 from 5 to 50.
 
 `for` loops
@@ -287,7 +287,21 @@ for(i in 1:n){
 
     ##  [1]  1  1  2  3  5  8 13 21 34 55
 
-**Exercise**
+**Exercise 5**
 Use a for loop to print all multiples of 5 from 5 to 50.
 
-**Nested `for` loops**
+**Example of nested `for` loops**
+
+```r
+for(i in 1:3){
+  for(j in 1:3){
+     mat[i,j]<-i*j
+  }
+}
+mat
+```
+
+    ## [,1] [,2] [,3]
+    ## [1,]    1    2    3
+    ## [2,]    2    4    6
+    ## [3,]    3    6    9
