@@ -47,17 +47,10 @@ Say that I want to find the sum for each column (e.g., the total number of indiv
 
 ``` r
 # Column sum (total number of individuals per site)
-
-# first, create a vector of NA, which will store the column sums
 mymat.col.sum <- rep(NA, 3)
-
-# loop over columns (we know there are 3 columns)
-for(colnum in 1:3){
-  # sum the values in each column
-  mymat.col.sum[colnum] <- sum(mymat[,colnum])
+for(i in 1:3){
+   mymat.col.sum[i] <- sum(mymat[,i])
 }
-
-# vector with the sums
 mymat.col.sum
 ```
 
@@ -153,7 +146,7 @@ df.col.max
 
 ### Exercise 1: apply
 
-1.  Using `apply` and the "iris" dataset, find the column means, maximum and minimum values for each of the four floral traits. **Hint:** you might want to use iris\[,-5\], to keep only numeric columns
+1.  Using `apply` and the "iris" dataset, find the column means, maximum and minimum values for each of the four floral traits.
 
 ``` r
 str(iris)
@@ -253,12 +246,12 @@ head(fake.data)
 ```
 
     ##   Species  Phenotype1 Phenotype2
-    ## 1       A  0.72593767  12.115652
-    ## 2       B  0.72468947   9.091585
-    ## 3       C -0.16154398   9.175617
-    ## 4       A  0.31202985   9.408093
-    ## 5       B -0.09749836  10.410850
-    ## 6       C  0.53000024   8.816456
+    ## 1       A -0.01277819   8.888203
+    ## 2       B -0.33463341   9.500471
+    ## 3       C  0.47024158  11.001898
+    ## 4       A -0.64437584  12.417843
+    ## 5       B -0.45530350  10.721581
+    ## 6       C  1.38521962  10.270408
 
 ``` r
 fake.data.subset <- lapply(X = c("A", "B", "C"), 
@@ -272,16 +265,16 @@ str(fake.data.subset)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.726 0.312 -0.494 0.341 0.724 ...
-    ##   ..$ Phenotype2: num [1:8] 12.12 9.41 10.77 10.15 10.83 ...
+    ##   ..$ Phenotype1: num [1:8] -0.0128 -0.6444 -0.9012 1.2149 0.2866 ...
+    ##   ..$ Phenotype2: num [1:8] 8.89 12.42 9.55 7.37 10.32 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 0.7247 -0.0975 0.4355 -1.7791 0.6507 ...
-    ##   ..$ Phenotype2: num [1:8] 9.09 10.41 10.56 8.93 10.57 ...
+    ##   ..$ Phenotype1: num [1:8] -0.3346 -0.4553 0.0979 -0.6068 0.5227 ...
+    ##   ..$ Phenotype2: num [1:8] 9.5 10.7 10.4 10.2 10.3 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] -0.162 0.53 -1.47 0.366 -0.389 ...
-    ##   ..$ Phenotype2: num [1:8] 9.18 8.82 10.12 9.12 10.23 ...
+    ##   ..$ Phenotype1: num [1:8] 0.47 1.385 0.621 1.124 -0.492 ...
+    ##   ..$ Phenotype2: num [1:8] 11 10.27 10.57 9.99 10.4 ...
 
 ### Parallelising your code
 
@@ -304,16 +297,16 @@ str(fake.data.subset2)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.726 0.312 -0.494 0.341 0.724 ...
-    ##   ..$ Phenotype2: num [1:8] 12.12 9.41 10.77 10.15 10.83 ...
+    ##   ..$ Phenotype1: num [1:8] -0.0128 -0.6444 -0.9012 1.2149 0.2866 ...
+    ##   ..$ Phenotype2: num [1:8] 8.89 12.42 9.55 7.37 10.32 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 0.7247 -0.0975 0.4355 -1.7791 0.6507 ...
-    ##   ..$ Phenotype2: num [1:8] 9.09 10.41 10.56 8.93 10.57 ...
+    ##   ..$ Phenotype1: num [1:8] -0.3346 -0.4553 0.0979 -0.6068 0.5227 ...
+    ##   ..$ Phenotype2: num [1:8] 9.5 10.7 10.4 10.2 10.3 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] -0.162 0.53 -1.47 0.366 -0.389 ...
-    ##   ..$ Phenotype2: num [1:8] 9.18 8.82 10.12 9.12 10.23 ...
+    ##   ..$ Phenotype1: num [1:8] 0.47 1.385 0.621 1.124 -0.492 ...
+    ##   ..$ Phenotype2: num [1:8] 11 10.27 10.57 9.99 10.4 ...
 
 ### lapply: Summary
 
@@ -323,7 +316,11 @@ str(fake.data.subset2)
 
 ### Exercise 2: lapply
 
-1.  Using only `lapply`, create a list with the class of each element in the list `l`
+Using only `lapply`:
+
+1.  Create a list of mean `Petal.Length` for each of the species in the dataset "iris". (Hint: What should you be iterating over?)
+
+2.  Create a list with the class of each element in the list `l`
 
 ``` r
 n = c(2, 3, 5) 
@@ -530,12 +527,12 @@ head(fake.data)
 ```
 
     ##   Species  Phenotype1 Phenotype2
-    ## 1       A  0.72593767  12.115652
-    ## 2       B  0.72468947   9.091585
-    ## 3       C -0.16154398   9.175617
-    ## 4       A  0.31202985   9.408093
-    ## 5       B -0.09749836  10.410850
-    ## 6       C  0.53000024   8.816456
+    ## 1       A -0.01277819   8.888203
+    ## 2       B -0.33463341   9.500471
+    ## 3       C  0.47024158  11.001898
+    ## 4       A -0.64437584  12.417843
+    ## 5       B -0.45530350  10.721581
+    ## 6       C  1.38521962  10.270408
 
 Suppose I would like to find the mean value for phenotype 1 for each of the species. With `tapply` I can use the `INDEX =` argument to specify a vector containing the groupings by which I would like to apply the `mean` function.
 
@@ -545,7 +542,7 @@ mean.pheno1
 ```
 
     ##           A           B           C 
-    ##  0.31500356 -0.03185106  0.24798949
+    ##  0.22176686  0.14606394 -0.08442875
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
@@ -556,7 +553,7 @@ mean.pheno1
 ```
 
     ##           A           B           C 
-    ##  0.31500356 -0.03185106  0.24798949
+    ##  0.22176686  0.14606394 -0.08442875
 
 ### tapply: Summary
 
@@ -566,12 +563,12 @@ mean.pheno1
 
 ### Exercise 3: tapply
 
-1.  Using the `iris` dataset, calculate the mean Petal.Length for each species.
+1.  Using the `iris` dataset and writing your own function, calculate the difference in mean Petal.Length for each species with the mean Petal.Length across all species
 
 by and aggregate: (other ways to) apply a function over categories of your data
 -------------------------------------------------------------------------------
 
-`by` and `aggregate` are other functions that allow you to apply functions to subsets of your data. Differently from `tapply`, they both take in (most commonly) data frames, instead of vectors.
+`by` and `aggregate` are other functions that allow you to apply functions to subsets of your data. Differently from `tapply`, they both take in (most commontly) data frames, instead of vectors.
 
 ### Exercise 4: by and aggregate
 
@@ -592,7 +589,7 @@ summary.aggregate <- aggregate(x = fake.data, by = list(species = fake.data$Spec
 
 -   **Output:** See ex. 4.
 
-Again, there are many different versions of `*apply`, and you may find some useful to your work, while others perhaps less useful. The `apply` documentation provides good explanations for how each of them work, but the overall idea of iterating over a particular vector, list or factor is a good takehome message.
+Again, there are many different versions of `apply`, and you may find some useful to your work, while others perhaps less useful. The `apply` documentation provides good explanations for how each of them work, but the overall idea of iterating over a particular vector, list or factor is a good takehome message
 
 Extra information
 -----------------
