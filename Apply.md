@@ -253,12 +253,12 @@ head(fake.data)
 ```
 
     ##   Species  Phenotype1 Phenotype2
-    ## 1       A -0.11263740  10.870204
-    ## 2       B  0.65731146  10.993757
-    ## 3       C -1.29210813  11.133619
-    ## 4       A -0.03992889   9.903841
-    ## 5       B -0.26765820   9.965060
-    ## 6       C -1.38273483  10.866608
+    ## 1       A  0.54992620   9.490034
+    ## 2       B  1.35793646   9.335780
+    ## 3       C  0.04522978  10.531152
+    ## 4       A  0.77652369  10.647216
+    ## 5       B -1.19128169   9.842104
+    ## 6       C  0.02310023  10.694974
 
 ``` r
 fake.data.subset <- lapply(X = c("A", "B", "C"), 
@@ -272,16 +272,16 @@ str(fake.data.subset)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] -0.1126 -0.0399 -0.9621 1.2941 0.0954 ...
-    ##   ..$ Phenotype2: num [1:8] 10.87 9.9 12.28 9.14 10.26 ...
+    ##   ..$ Phenotype1: num [1:8] 0.55 0.777 -0.884 0.339 1.215 ...
+    ##   ..$ Phenotype2: num [1:8] 9.49 10.65 10.52 10.95 10.14 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 0.657 -0.268 -0.493 0.17 0.199 ...
-    ##   ..$ Phenotype2: num [1:8] 10.99 9.97 8.62 10.7 9.56 ...
+    ##   ..$ Phenotype1: num [1:8] 1.358 -1.191 -1.408 1.411 0.312 ...
+    ##   ..$ Phenotype2: num [1:8] 9.34 9.84 9.35 8.29 10.61 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] -1.292 -1.383 -0.623 0.415 0.413 ...
-    ##   ..$ Phenotype2: num [1:8] 11.1 10.9 10.9 10 9.5 ...
+    ##   ..$ Phenotype1: num [1:8] 0.0452 0.0231 1.0109 -0.9964 -1.1518 ...
+    ##   ..$ Phenotype2: num [1:8] 10.53 10.69 10.96 10.19 6.91 ...
 
 ### Parallelising your code
 
@@ -304,16 +304,16 @@ str(fake.data.subset2)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] -0.1126 -0.0399 -0.9621 1.2941 0.0954 ...
-    ##   ..$ Phenotype2: num [1:8] 10.87 9.9 12.28 9.14 10.26 ...
+    ##   ..$ Phenotype1: num [1:8] 0.55 0.777 -0.884 0.339 1.215 ...
+    ##   ..$ Phenotype2: num [1:8] 9.49 10.65 10.52 10.95 10.14 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 0.657 -0.268 -0.493 0.17 0.199 ...
-    ##   ..$ Phenotype2: num [1:8] 10.99 9.97 8.62 10.7 9.56 ...
+    ##   ..$ Phenotype1: num [1:8] 1.358 -1.191 -1.408 1.411 0.312 ...
+    ##   ..$ Phenotype2: num [1:8] 9.34 9.84 9.35 8.29 10.61 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] -1.292 -1.383 -0.623 0.415 0.413 ...
-    ##   ..$ Phenotype2: num [1:8] 11.1 10.9 10.9 10 9.5 ...
+    ##   ..$ Phenotype1: num [1:8] 0.0452 0.0231 1.0109 -0.9964 -1.1518 ...
+    ##   ..$ Phenotype2: num [1:8] 10.53 10.69 10.96 10.19 6.91 ...
 
 ### lapply: Summary
 
@@ -504,12 +504,12 @@ head(fake.data)
 ```
 
     ##   Species  Phenotype1 Phenotype2
-    ## 1       A -0.11263740  10.870204
-    ## 2       B  0.65731146  10.993757
-    ## 3       C -1.29210813  11.133619
-    ## 4       A -0.03992889   9.903841
-    ## 5       B -0.26765820   9.965060
-    ## 6       C -1.38273483  10.866608
+    ## 1       A  0.54992620   9.490034
+    ## 2       B  1.35793646   9.335780
+    ## 3       C  0.04522978  10.531152
+    ## 4       A  0.77652369  10.647216
+    ## 5       B -1.19128169   9.842104
+    ## 6       C  0.02310023  10.694974
 
 Suppose I would like to find the mean value for phenotype 1 for each of the species. With `tapply` I can use the `INDEX =` argument to specify a vector containing the groupings by which I would like to apply the `mean` function.
 
@@ -518,8 +518,8 @@ mean.pheno1 <- tapply(X = fake.data$Phenotype1, FUN = mean, INDEX = fake.data$Sp
 mean.pheno1
 ```
 
-    ##           A           B           C 
-    ##  0.04837097 -0.11617086 -0.07996886
+    ##          A          B          C 
+    ##  0.3338996  0.2062577 -0.1950188
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
@@ -529,13 +529,13 @@ mean.pheno1 <- tapply(X = fake.data$Phenotype1, FUN = my.redundant.function, IND
 mean.pheno1
 ```
 
-    ##           A           B           C 
-    ##  0.04837097 -0.11617086 -0.07996886
+    ##          A          B          C 
+    ##  0.3338996  0.2062577 -0.1950188
 
 ### tapply: Summary
 
 -   **Input:** vector
--   **Iteration:** list of factors with the same length as the input vector
+-   **Iteration:** list (or vector) of factors with the same length as the input vector
 -   **Output:** array or list
 
 ### Exercise 3: tapply
@@ -561,8 +561,8 @@ summary.aggregate <- aggregate(x = fake.data, by = list(species = fake.data$Spec
 -   **Input:** data frame
 -   **Iteration:**
 
-    -   by: vector of factors of the same length as your data
-    -   aggregate: list of factors
+    -   `by`: list or vector of factors of the same length as your data
+    -   `aggregate`: list of factors
 
 -   **Output:** See ex. 4.
 
