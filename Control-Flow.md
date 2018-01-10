@@ -66,7 +66,7 @@ if( x>0 ){
 -->
 
 **Exercise 2:** 
-If an object is not numeric, return the message: "object is not numeric.". Test your if statement creating two objects one of class numeric and another that isn't.
+If an object is not numeric, return the message: "object is not numeric.". Test your `if` statement creating two objects, one of class numeric and another of class character.
 
 <!--
 
@@ -115,8 +115,8 @@ letter.grade
 
     ## [1] "Not Pass"
 
-**Exercise**
-Check if a number is odd or even and return a message with the answer. Note: the operator `%%` gives the remainder of a division such that `15 %% 10` returns `5`.
+**Exercise 3**
+Check if an integer number is odd or even and return a message with the answer. Note: the operator `%%` gives the remainder of a division such that `15 %% 10` returns `5`.
 
 **else if**
 Syntax:
@@ -175,17 +175,54 @@ In a `while` loop the expressions run (from top to bottom) if the condition is `
 **Examples**
 
 ``` r
-
+x <- 5
+while( x > 1 ){
+  x <- x-1
+}
+# What is happening with "x" here?
 ```
+
+```r
+my_df <- data.frame(a = 1:5, b = 6:10,
+                   c = 11:15, d = 16:20)
+my_df
+```
+
+    ##   a  b  c  d
+    ## 1 1  6 11 16
+    ## 2 2  7 12 17
+    ## 3 3  8 13 18
+    ## 4 4  9 14 19
+    ## 5 5 10 15 20
+
+```r
+output <- vector()    
+i <- 1
+while (i < 5) {    
+  output[i] <- mean(my_df[ , i])
+  i <- i + 1
+}
+output
+```
+
 
 ``` r
 i <- 1
 max <- ncol(iris)
-while( i <  max){
+while( i <=  max){
   class( iris[,i] )
   i <- i + 1
 }
 ```
+
+    ## [1] "numeric"
+    ## [1] "numeric"
+    ## [1] "numeric"
+    ## [1] "numeric"
+    ## [1] "factor"
+
+**Exercise**
+Use a while loop to print all multiples of 5 from 5 to 50.
 
 `for` loops
 -----------
@@ -251,3 +288,6 @@ for(i in 1:n){
     ##  [1]  1  1  2  3  5  8 13 21 34 55
 
 **Exercise**
+Use a for loop to print all multiples of 5 from 5 to 50.
+
+**Nested `for` loops**
