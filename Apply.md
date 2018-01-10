@@ -29,84 +29,114 @@ There are many different flavours of `*apply` such as `apply`, `tapply`, `mapply
 apply: Iterating a function over dimensions of a matrix
 -------------------------------------------------------
 
-`apply` is a function that takes matrices as input. To illustrate how it works, let's first create a matrix called `mymat`. One example of this sort of data might be a site-by-species matrix, where the values of matrix may represent the abundance of a species at a site.
+`apply` is a function that takes matrices as input. To illustrate how it works, let's first create a matrix called `mymat`. We'll reuse this morning's data frame example.
 
 ``` r
-mymat <- matrix(1:15, byrow = TRUE, nrow = 5)
-mymat
+my_df <- data.frame(a = 1:5, b = 6:10,
+                    c = 11:15, d = 16:20)
+mymat <- as.matrix(my_df)
 ```
 
-    ##      [,1] [,2] [,3]
-    ## [1,]    1    2    3
-    ## [2,]    4    5    6
-    ## [3,]    7    8    9
-    ## [4,]   10   11   12
-    ## [5,]   13   14   15
-
-Say that I want to find the sum for each column (e.g., the total number of individuals per site). I could write a `for` loop to iterate across columns 1 to 3 and run a function on each iteration (in this case, `sum`).
+Say that I want to find the mean for each column. This morning Daniel made you write a `while` loop to do this:
 
 ``` r
-# Column sum (total number of individuals per site)
+# Column means
 
-# first, create a vector of NA, which will store the column sums
-mymat.col.sum <- rep(NA, 3)
+# first, create an empty vector, which will store the column sums
+output <- vector()
+# or output <- rep(NA, 3)
 
-# loop over columns (we know there are 3 columns)
-for(colnum in 1:3){
+i <- 1
+while (i < 5) {    
+  output[i] <- mean(mymat[ , i])
+  i <- i + 1
+}
+# vector with the means
+output
+```
+
+    ## [1]  3  8 13 18
+
+We could also write a `for` loop to iterate across columns 1 to 4 and calculate the column means on each iteration.
+
+``` r
+# first, create an empty vector, which will store the column sums
+output <- vector()
+
+# loop over columns (we know there are 4 columns)
+for(colnum in 1:4){
   # sum the values in each column
-  mymat.col.sum[colnum] <- sum(mymat[,colnum])
+  output[colnum] <- mean(mymat[,colnum])
 }
 
-# vector with the sums
-mymat.col.sum
+# vector with the means
+output
 ```
 
-    ## [1] 35 40 45
+    ## [1]  3  8 13 18
 
-However, one can write this with an `apply` function. Here, all you need to provide is an argument `MARGIN =` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to implement the function over columns (whereas `MARGIN = 1` works for rows).
+However, one can write this with an `apply` function. Here, all you need to provide is an argument `MARGIN =` which specifies the dimension along which `apply` will work. In this case, `MARGIN = 2` tells `apply` to run the function over columns (whereas `MARGIN = 1` works for rows).
 
 ``` r
-mymat.col.sum2 <- apply(mymat, MARGIN = 2, FUN = sum)
-mymat.col.sum2
+mymat.colmeans <- apply(mymat, MARGIN = 2, FUN = mean)
+mymat.colmeans
 ```
 
-    ## [1] 35 40 45
+    ##  a  b  c  d 
+    ##  3  8 13 18
 
 ``` r
-mymat.row.sum2 <- apply(mymat, MARGIN = 1, FUN = sum)
-mymat.row.sum2
+mymat.rowmeans <- apply(mymat, MARGIN = 1, FUN = mean)
+mymat.rowmeans
 ```
 
-    ## [1]  6 15 24 33 42
+    ## [1]  8.5  9.5 10.5 11.5 12.5
 
-You can also think of the argument `MARGIN` as the dimension that will remain in the result. In the previous example, when we used apply with `MARGIN = 2`, the result had length 3, which is the number of **columns** in `neo`. When we used apply which `MARGIN = 1`, the result had length 5, which is the number of **rows** in `neo`.
+You can also think of the argument `MARGIN` as the dimension that will remain in the result. In the previous example, when we used apply with `MARGIN = 2`, the result had length 4, which is the number of **columns** in `mymat`. When we used apply which `MARGIN = 1`, the result had length 5, which is the number of **rows** in `mymat`.
+
+------------------------------------------------------------------------
+
+**CHALLENGE**
 
 What do you think will happen when we use `apply` on an array with 3 (or more) dimensions?
 
 ``` r
-myarray <- array(data = 1:8, dim = c(2,2,2))
+myarray <- array(data = 1:24, dim = c(2,3,4))
 myarray
 ```
 
     ## , , 1
     ## 
-    ##      [,1] [,2]
-    ## [1,]    1    3
-    ## [2,]    2    4
+    ##      [,1] [,2] [,3]
+    ## [1,]    1    3    5
+    ## [2,]    2    4    6
     ## 
     ## , , 2
     ## 
-    ##      [,1] [,2]
-    ## [1,]    5    7
-    ## [2,]    6    8
+    ##      [,1] [,2] [,3]
+    ## [1,]    7    9   11
+    ## [2,]    8   10   12
+    ## 
+    ## , , 3
+    ## 
+    ##      [,1] [,2] [,3]
+    ## [1,]   13   15   17
+    ## [2,]   14   16   18
+    ## 
+    ## , , 4
+    ## 
+    ##      [,1] [,2] [,3]
+    ## [1,]   19   21   23
+    ## [2,]   20   22   24
 
 ``` r
 myarray.sum1 <- apply(myarray, MARGIN = 1, FUN = sum)
-myarray.sum2 <- apply(myarray, MARGIN = 2, FUN = sum)
-myarray.sum3 <- apply(myarray, MARGIN = 3, FUN = sum)
-
 myarray.sum1
+
+myarray.sum2 <- apply(myarray, MARGIN = 2, FUN = sum)
 myarray.sum2
+
+myarray.sum3 <- apply(myarray, MARGIN = 3, FUN = sum)
 myarray.sum3
 ```
 
@@ -114,6 +144,8 @@ myarray.sum3
 myarray.sum4 <- apply(myarray, MARGIN = 1:2, FUN = sum)
 myarray.sum4
 ```
+
+------------------------------------------------------------------------
 
 Apply will often work if you give it a data frame too, but the data frame will be coerced to matrix first, and this can yield unexpected results. Can you figure out what's going on in the example below?
 
@@ -145,6 +177,10 @@ df.col.max
     ## letters numbers 
     ##     "E"     "5"
 
+**IMPORTANT**
+
+You can also use your own functions with all of the functions in the `*apply` family!
+
 ### apply: Summary
 
 -   **Input:** matrix or higher dimension array
@@ -166,7 +202,7 @@ str(iris)
     ##  $ Petal.Width : num  0.2 0.2 0.2 0.2 0.2 0.4 0.3 0.2 0.2 0.1 ...
     ##  $ Species     : Factor w/ 3 levels "setosa","versicolor",..: 1 1 1 1 1 1 1 1 1 1 ...
 
-It turns out that this type of functions are so useful that R has built in functions that work similarly to `apply`, computing mean and sums along columns and rows:
+It turns out that this type of functions are so useful that R has built in functions that work similarly to `apply`, computing mean and sums along columns and rows. (Yes, we've been making your life harder with loops and apply all this time!)
 
 ``` r
 colSums(iris[,-5])
@@ -252,13 +288,13 @@ fake.data <- data.frame(Species = rep(c("A", "B", "C"), 8),
 head(fake.data)
 ```
 
-    ##   Species  Phenotype1 Phenotype2
-    ## 1       A  0.54992620   9.490034
-    ## 2       B  1.35793646   9.335780
-    ## 3       C  0.04522978  10.531152
-    ## 4       A  0.77652369  10.647216
-    ## 5       B -1.19128169   9.842104
-    ## 6       C  0.02310023  10.694974
+    ##   Species Phenotype1 Phenotype2
+    ## 1       A  0.9394117  11.724245
+    ## 2       B -1.3226610   9.536890
+    ## 3       C -0.2753874  11.946127
+    ## 4       A  1.3256823  11.461714
+    ## 5       B  0.9839657   8.622652
+    ## 6       C  0.3467653   9.700668
 
 ``` r
 fake.data.subset <- lapply(X = c("A", "B", "C"), 
@@ -272,16 +308,16 @@ str(fake.data.subset)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.55 0.777 -0.884 0.339 1.215 ...
-    ##   ..$ Phenotype2: num [1:8] 9.49 10.65 10.52 10.95 10.14 ...
+    ##   ..$ Phenotype1: num [1:8] 0.939 1.326 -1.28 0.843 0.12 ...
+    ##   ..$ Phenotype2: num [1:8] 11.72 11.46 9.72 10.08 10.11 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 1.358 -1.191 -1.408 1.411 0.312 ...
-    ##   ..$ Phenotype2: num [1:8] 9.34 9.84 9.35 8.29 10.61 ...
+    ##   ..$ Phenotype1: num [1:8] -1.323 0.984 0.118 -0.757 0.825 ...
+    ##   ..$ Phenotype2: num [1:8] 9.54 8.62 10.18 8.9 10.62 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] 0.0452 0.0231 1.0109 -0.9964 -1.1518 ...
-    ##   ..$ Phenotype2: num [1:8] 10.53 10.69 10.96 10.19 6.91 ...
+    ##   ..$ Phenotype1: num [1:8] -0.275 0.347 -0.436 0.208 0.114 ...
+    ##   ..$ Phenotype2: num [1:8] 11.95 9.7 9.99 9.9 9.7 ...
 
 ### Parallelising your code
 
@@ -304,16 +340,16 @@ str(fake.data.subset2)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.55 0.777 -0.884 0.339 1.215 ...
-    ##   ..$ Phenotype2: num [1:8] 9.49 10.65 10.52 10.95 10.14 ...
+    ##   ..$ Phenotype1: num [1:8] 0.939 1.326 -1.28 0.843 0.12 ...
+    ##   ..$ Phenotype2: num [1:8] 11.72 11.46 9.72 10.08 10.11 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] 1.358 -1.191 -1.408 1.411 0.312 ...
-    ##   ..$ Phenotype2: num [1:8] 9.34 9.84 9.35 8.29 10.61 ...
+    ##   ..$ Phenotype1: num [1:8] -1.323 0.984 0.118 -0.757 0.825 ...
+    ##   ..$ Phenotype2: num [1:8] 9.54 8.62 10.18 8.9 10.62 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] 0.0452 0.0231 1.0109 -0.9964 -1.1518 ...
-    ##   ..$ Phenotype2: num [1:8] 10.53 10.69 10.96 10.19 6.91 ...
+    ##   ..$ Phenotype1: num [1:8] -0.275 0.347 -0.436 0.208 0.114 ...
+    ##   ..$ Phenotype2: num [1:8] 11.95 9.7 9.99 9.9 9.7 ...
 
 ### lapply: Summary
 
@@ -503,13 +539,13 @@ Let's go back to our simulated data set
 head(fake.data)
 ```
 
-    ##   Species  Phenotype1 Phenotype2
-    ## 1       A  0.54992620   9.490034
-    ## 2       B  1.35793646   9.335780
-    ## 3       C  0.04522978  10.531152
-    ## 4       A  0.77652369  10.647216
-    ## 5       B -1.19128169   9.842104
-    ## 6       C  0.02310023  10.694974
+    ##   Species Phenotype1 Phenotype2
+    ## 1       A  0.9394117  11.724245
+    ## 2       B -1.3226610   9.536890
+    ## 3       C -0.2753874  11.946127
+    ## 4       A  1.3256823  11.461714
+    ## 5       B  0.9839657   8.622652
+    ## 6       C  0.3467653   9.700668
 
 Suppose I would like to find the mean value for phenotype 1 for each of the species. With `tapply` I can use the `INDEX =` argument to specify a vector containing the groupings by which I would like to apply the `mean` function.
 
@@ -519,7 +555,7 @@ mean.pheno1
 ```
 
     ##          A          B          C 
-    ##  0.3338996  0.2062577 -0.1950188
+    ##  0.3162326 -0.4467558  0.2154551
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
@@ -530,7 +566,7 @@ mean.pheno1
 ```
 
     ##          A          B          C 
-    ##  0.3338996  0.2062577 -0.1950188
+    ##  0.3162326 -0.4467558  0.2154551
 
 ### tapply: Summary
 
