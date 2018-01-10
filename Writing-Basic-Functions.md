@@ -15,15 +15,18 @@ Here's an example of one the simplest functions. Below, we define the function `
 SquareIt <- function(x) {
   x*x
 }
-
-# Check if it works
-SquareIt(5)
+```
+Let's check if it works
+```R
+> SquareIt(5)
+[1] 25
 ```
 But what happens if you try to run it on a character vector? 
 ```R
-SqaureIt("Five")
+> SquareIt("Five")
+Error in x * x : non-numeric argument to binary operator
 ```
-It is much better practice to write an input check into all your functions to make sure they will run on the input
+It is therefore much better practice to write an input check into all your functions to make sure they will run on the input
 
 ## Writing Good Functions
 
