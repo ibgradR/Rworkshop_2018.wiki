@@ -12,6 +12,10 @@
     -   [Exercise 5: ANOVA](#exercise-5-anova)
 -   [Useful packages](#useful-packages)
 
+**To follow along, [you can download a clean version of my script here](https://github.com/ibgradR/Rworkshop_2018/blob/master/datasets/statistics_runthrough.R).**
+
+**[Please download this script](https://github.com/ibgradR/Rworkshop_2018/blob/master/exercises/statistics_exercises_blank.R), which will help make the exercises run more smoothly.**
+
 Introduction
 ------------
 
