@@ -170,7 +170,7 @@ avg.storms <- as.data.frame(avg.storms) # dplyr outputs tibbles; change class to
 
 ### 11
 **Develop a model** to determine which variables included in the R
-    `storms` dataset best explain differences in storm wind speed. [You can find information on basic model testing here](http://r-statistics.co/Model-Selection-in-R.html); see section on 'comparing models using ANOVA.'
+    `storms` dataset best explain differences in storm wind speed. [You can find information on basic model testing here](http://www.stat.wisc.edu/~ane/st572/notes/lec05.pdf) as well as [here](http://r-statistics.co/Model-Selection-in-R.html); see section on 'comparing models using ANOVA.'
 
 
 ### 12
