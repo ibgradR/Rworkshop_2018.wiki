@@ -155,10 +155,9 @@ survival.df
 ```
 -->
 ### 10
-Load the R `storms` dataset. **Run a t-test** to determine whether
-    average storm wind speed differs significantly between the years 1975-1985 and 2005-2015. 
-(Hint: you will need the code below to clean the data such that each
-    named storm (e.g. 'Amy') has a single *average* wind speed.)
+**Run a t-test** to determine whether
+    average storm wind speed (recorded in the R `storms` dataset) differs significantly between the years 1975-1985 and 2005-2015. You will need the code below to clean the data such that each
+    named storm (e.g. 'Amy') has a single *average* wind speed.
 
 ``` {r}
 library(dplyr)
