@@ -6,13 +6,16 @@
 -   [lapply: Apply a function over a **L**ist or vector](#lapply-apply-a-function-over-a-list-or-vector)
     -   [Parallelising your code](#parallelising-your-code)
     -   [lapply: Summary](#lapply-summary)
+    -   [Exercise 2: lapply](#exercise-2-lapply)
 -   [sapply: The **S**implifier lapply](#sapply-the-simplifier-lapply)
     -   [sapply: Summary](#sapply-summary)
 -   [mapply: Apply a function over each element of **M**ultiple objects](#mapply-apply-a-function-over-each-element-of-multiple-objects)
     -   [mapply: Summary](#mapply-summary)
 -   [tapply: Apply a function over categories in your data](#tapply-apply-a-function-over-categories-in-your-data)
     -   [tapply: Summary](#tapply-summary)
+    -   [Exercise 3: tapply](#exercise-3-tapply)
 -   [by and aggregate: (other ways to) apply a function over categories of your data](#by-and-aggregate-other-ways-to-apply-a-function-over-categories-of-your-data)
+    -   [Exercise 4: by and aggregate](#exercise-4-by-and-aggregate)
     -   [by and aggregate: Summary](#by-and-aggregate-summary)
 -   [Extra information](#extra-information)
 
@@ -308,12 +311,12 @@ head(fake.data)
 ```
 
     ##   Species Phenotype1 Phenotype2
-    ## 1       A  0.5528569   9.915842
-    ## 2       B -0.3000565   9.411535
-    ## 3       C  0.7850672   8.625959
-    ## 4       A  2.1975715   9.707479
-    ## 5       B  0.6361838  12.097605
-    ## 6       C  1.6161490  10.803697
+    ## 1       A  0.8376565  10.237578
+    ## 2       B  0.6035883   9.548451
+    ## 3       C  0.7435072   9.853425
+    ## 4       A -0.8033455   8.500683
+    ## 5       B  2.0659571   9.790384
+    ## 6       C -2.2240491  10.259034
 
 ``` r
 fake.data.subset <- lapply(X = c("A", "B", "C"), 
@@ -327,16 +330,16 @@ str(fake.data.subset)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.553 2.198 1.93 1.348 -1.234 ...
-    ##   ..$ Phenotype2: num [1:8] 9.92 9.71 9.29 11.47 8.06 ...
+    ##   ..$ Phenotype1: num [1:8] 0.8377 -0.8033 -0.6276 -0.4399 -0.0852 ...
+    ##   ..$ Phenotype2: num [1:8] 10.2 8.5 10.3 10.4 10.6 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] -0.3001 0.6362 -0.4424 -0.0661 -0.6524 ...
-    ##   ..$ Phenotype2: num [1:8] 9.41 12.1 11.39 9.09 9.79 ...
+    ##   ..$ Phenotype1: num [1:8] 0.604 2.066 -0.805 0.174 1.844 ...
+    ##   ..$ Phenotype2: num [1:8] 9.55 9.79 9.68 10.4 9.66 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] 0.7851 1.6161 0.0294 -0.785 0.019 ...
-    ##   ..$ Phenotype2: num [1:8] 8.63 10.8 9.93 10.73 10.73 ...
+    ##   ..$ Phenotype1: num [1:8] 0.744 -2.224 -1.553 -1.842 -1.011 ...
+    ##   ..$ Phenotype2: num [1:8] 9.85 10.26 10.4 11.09 9.57 ...
 
 ### Parallelising your code
 
@@ -363,22 +366,56 @@ str(fake.data.subset2)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.553 2.198 1.93 1.348 -1.234 ...
-    ##   ..$ Phenotype2: num [1:8] 9.92 9.71 9.29 11.47 8.06 ...
+    ##   ..$ Phenotype1: num [1:8] 0.8377 -0.8033 -0.6276 -0.4399 -0.0852 ...
+    ##   ..$ Phenotype2: num [1:8] 10.2 8.5 10.3 10.4 10.6 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] -0.3001 0.6362 -0.4424 -0.0661 -0.6524 ...
-    ##   ..$ Phenotype2: num [1:8] 9.41 12.1 11.39 9.09 9.79 ...
+    ##   ..$ Phenotype1: num [1:8] 0.604 2.066 -0.805 0.174 1.844 ...
+    ##   ..$ Phenotype2: num [1:8] 9.55 9.79 9.68 10.4 9.66 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] 0.7851 1.6161 0.0294 -0.785 0.019 ...
-    ##   ..$ Phenotype2: num [1:8] 8.63 10.8 9.93 10.73 10.73 ...
+    ##   ..$ Phenotype1: num [1:8] 0.744 -2.224 -1.553 -1.842 -1.011 ...
+    ##   ..$ Phenotype2: num [1:8] 9.85 10.26 10.4 11.09 9.57 ...
 
 ### lapply: Summary
 
 -   **Input:** list (vector, data frame or list)
 -   **Iteration:** each element of the list
 -   **Output:** list
+
+------------------------------------------------------------------------
+
+### Exercise 2: lapply
+
+1.  Using only `lapply`, create a list with the class of each element in the list `li`
+
+``` r
+n = c(2, 3, 5) 
+s = c("aa", "bb", "cc", "dd", "ee") 
+b = c(TRUE, FALSE, TRUE, FALSE, FALSE) 
+li = list(n, s, b, 3)
+li
+```
+
+    ## [[1]]
+    ## [1] 2 3 5
+    ## 
+    ## [[2]]
+    ## [1] "aa" "bb" "cc" "dd" "ee"
+    ## 
+    ## [[3]]
+    ## [1]  TRUE FALSE  TRUE FALSE FALSE
+    ## 
+    ## [[4]]
+    ## [1] 3
+
+**SOLUTION**
+
+``` r
+lapply(li,class)
+```
+
+------------------------------------------------------------------------
 
 sapply: The **S**implifier lapply
 ---------------------------------
@@ -575,12 +612,12 @@ head(fake.data)
 ```
 
     ##   Species Phenotype1 Phenotype2
-    ## 1       A  0.5528569   9.915842
-    ## 2       B -0.3000565   9.411535
-    ## 3       C  0.7850672   8.625959
-    ## 4       A  2.1975715   9.707479
-    ## 5       B  0.6361838  12.097605
-    ## 6       C  1.6161490  10.803697
+    ## 1       A  0.8376565  10.237578
+    ## 2       B  0.6035883   9.548451
+    ## 3       C  0.7435072   9.853425
+    ## 4       A -0.8033455   8.500683
+    ## 5       B  2.0659571   9.790384
+    ## 6       C -2.2240491  10.259034
 
 Suppose I would like to find the mean value for phenotype 1 for each of the species. With `tapply` I can use the `INDEX =` argument to specify a vector containing the groupings by which I would like to apply the `mean` function.
 
@@ -590,7 +627,7 @@ mean.pheno1
 ```
 
     ##          A          B          C 
-    ##  0.7129575 -0.2705417  0.2586700
+    ## -0.1463810  0.8810230 -0.8547905
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
@@ -601,7 +638,7 @@ mean.pheno1
 ```
 
     ##          A          B          C 
-    ##  0.7129575 -0.2705417  0.2586700
+    ## -0.1463810  0.8810230 -0.8547905
 
 ### tapply: Summary
 
@@ -609,10 +646,52 @@ mean.pheno1
 -   **Iteration:** list (or vector) of factors with the same length as the input vector
 -   **Output:** array or list
 
+------------------------------------------------------------------------
+
+### Exercise 3: tapply
+
+1.  Using the `iris` dataset, calculate the mean Petal.Length for each species.
+
+**SOLUTION:**
+
+``` r
+head(iris)
+tapply(X = iris$Petal.Length, INDEX = iris$Species, FUN = mean)
+```
+
+------------------------------------------------------------------------
+
 by and aggregate: (other ways to) apply a function over categories of your data
 -------------------------------------------------------------------------------
 
 `by` and `aggregate` are other functions that allow you to apply functions to subsets of your data. Differently from `tapply`, they both take in (most commonly) data frames, instead of vectors.
+
+------------------------------------------------------------------------
+
+### Exercise 4: by and aggregate
+
+What's the difference between the output of `by` and `aggregate`? Investigate them using `class()` and/or `str()`.
+
+``` r
+summary.by <- by(data = fake.data, INDICES = fake.data$Species, FUN = summary)
+summary.aggregate <- aggregate(x = fake.data, by = list(species = fake.data$Species), FUN = summary)
+```
+
+**SOLUTION:**
+
+``` r
+class(summary.by)
+str(summary.by)
+
+# by returns an object of class "by", which is a list. Each element of this list corresponds to a level in the INDICES factor, and contains an array with the results of the function you applied to the data.
+
+class(summary.aggregate)
+str(summary.aggregate)
+
+# aggregate returns a data frame. Each line in the data frame corresponds to a category from the list given in the argument by. The results of the function are output in different columns.
+```
+
+------------------------------------------------------------------------
 
 ### by and aggregate: Summary
 
