@@ -293,6 +293,7 @@ Use a for loop to print all multiples of 5 from 5 to 50.
 **Example of nested `for` loops**
 
 ```r
+mat <- matrix(nrow = 3, ncol = 3)
 for(i in 1:3){
   for(j in 1:3){
      mat[i,j]<-i*j
