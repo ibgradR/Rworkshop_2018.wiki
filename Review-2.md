@@ -78,6 +78,17 @@ t
 
 Populate a 5x5 matrix `mat` with random generated numbers. Use loops to extract the upper off diagonal of `mat`.
 
+<!---
+mat<-matrix(1:25, ncol=5)
+mat
+
+for(i in 1:nrow(mat)){
+  for(j in i:ncol(mat)){
+    cat(mat[i,j], "\t") #print(mat[i,j]) would work for what was asked
+  }
+  cat("\n")
+}
+-->
 
 ### 6
 
