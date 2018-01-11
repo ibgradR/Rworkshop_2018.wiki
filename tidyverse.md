@@ -159,18 +159,6 @@ storms %>%
 
 > **Exercise: use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.**
 
-***
-
-### rename()
-
-`rename()`, changes the names of columns in your data. 
-
-```{R}
-storms %>%
-      rename(latitude = lat,)
-
-
-```
 
 ***
 
@@ -262,6 +250,34 @@ storms %>%
 # ... with 10,000 more rows
 ```
 
+***
+
+### rename()
+
+`rename()`, changes the names of columns in your data. Just type the new name, equals, and the old name. Separate multiple renaming operations with commas. 
+
+```{R}
+storms %>%
+      select(lat, long, pressure, wind) %>%
+      rename(latitude = lat,
+      longitude = long)
+
+# A tibble: 10,010 x 4
+   latitude longitude pressure  wind
+      <dbl>     <dbl>    <int> <int>
+ 1     27.5     -79.0     1013    25
+ 2     28.5     -79.0     1013    25
+ 3     29.5     -79.0     1013    25
+ 4     30.5     -79.0     1013    25
+ 5     31.5     -78.8     1012    25
+ 6     32.4     -78.7     1012    25
+ 7     33.3     -78.0     1011    25
+ 8     34.0     -77.0     1006    30
+ 9     34.4     -75.8     1004    35
+10     34.0     -74.8     1002    40
+# ... with 10,000 more rows
+```
+***
 
 
 ### filter()
