@@ -111,7 +111,7 @@ We'll use the built-in dataset called `storms` for this tutorial.
 
 ### mutate()
 
-`mutate` adds or modifies a variable, and returns the modified data frame.
+`mutate` adds or modifies a variable, and returns the modified data frame. If the only variables you care about moving forward are the new ones you've just created with `mutate`, you can instead use the `transmute` function, which drops all the other variables, returning a table with just the newly defined ones.
 
 The `mutate` function takes 2+ arguments: a dataset, and one or more expressions creating new variables. The syntax is simple, as if all variables were in the global environment rather than part of a data frame -- no quotes, brackets, or dollar signs, just the bare variable names and an equals sign.
 
@@ -157,10 +157,22 @@ storms %>%
 # ... with 10,000 more rows
 ```
 
-**Exercise:** use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.
+> **Exercise: use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.**
 
-If the only variables you care about moving forward are the new ones you've just created with `mutate`, you can instead use the `transmute` function, which drops all the other variables, returning a table with just the newly defined ones.
+***
 
+### rename()
+
+`rename()`, changes the names of columns in your data. 
+
+```{R}
+storms %>%
+      rename(latitude = lat,)
+
+
+```
+
+***
 
 ### select()
 
@@ -169,6 +181,7 @@ The `select` function lets you pick (or drop) variables by name. As always, the 
 ```{R}
 storms %>%
       select(year, lat, long)
+
 # A tibble: 10,010 x 3
     year   lat  long
    <dbl> <dbl> <dbl>
@@ -188,6 +201,7 @@ storms %>%
 ```{R}
 storms %>%
       select(year:day, wind)
+
 # A tibble: 10,010 x 4
     year month   day  wind
    <dbl> <dbl> <int> <int>
@@ -207,6 +221,7 @@ storms %>%
 ```{R}
 storms %>%
       select(-name, -status)
+
 # A tibble: 10,010 x 11
     year month   day  hour   lat  long category  wind pressure ts_diameter hu_diameter
    <dbl> <dbl> <int> <dbl> <dbl> <dbl>    <ord> <int>    <int>       <dbl>       <dbl>
@@ -220,6 +235,30 @@ storms %>%
  8  1975     6    28    18  34.0 -77.0       -1    30     1006          NA          NA
  9  1975     6    29     0  34.4 -75.8        0    35     1004          NA          NA
 10  1975     6    29     6  34.0 -74.8        0    40     1002          NA          NA
+# ... with 10,000 more rows
+```
+
+There are several helper functions that work with `select` to make it easier to specify multiple columns:
+* `contains()` selects columns whose names contain a particular pattern of letters.
+* `starts_with()` and `ends_with()` selects columns whose names begin or end with a particular pattern.
+
+```{R}
+storms %>%
+      select(contains("diameter"))
+
+# A tibble: 10,010 x 2
+   ts_diameter hu_diameter
+         <dbl>       <dbl>
+ 1          NA          NA
+ 2          NA          NA
+ 3          NA          NA
+ 4          NA          NA
+ 5          NA          NA
+ 6          NA          NA
+ 7          NA          NA
+ 8          NA          NA
+ 9          NA          NA
+10          NA          NA
 # ... with 10,000 more rows
 ```
 
