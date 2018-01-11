@@ -26,7 +26,7 @@ hist(norm.vec)
 
 ### 2
 
-Write a for loop that will populate a data.frame with all the unique combinations of red, green, blue and small, medium, and large
+Write a for loop that will populate a data.frame of dimensions 3x3 with all the unique combinations of red, green, blue and small, medium, and large
 <!---
 ```{R}
 
