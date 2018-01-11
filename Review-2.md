@@ -279,3 +279,8 @@ calculate.mean.diff <- function(x){mean(x)-all.mean}
 tapply(iris$Petal.Length, iris$Species, calculate.mean.diff)
 ```
 --> 
+
+
+### 16
+
+Use the `ChickWeights` dataset to make a scatterplot showing the linear growth rate of chickens on each diet type. To generate the results to plot, use a `for` loop go through each unique diet type, fit a `lm` of weight as a function of time, and store the slope of the regression model. 
