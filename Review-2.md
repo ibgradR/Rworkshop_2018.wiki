@@ -283,4 +283,18 @@ tapply(iris$Petal.Length, iris$Species, calculate.mean.diff)
 
 ### 16
 
-Use the `ChickWeights` dataset to make a scatterplot showing the linear growth rate of chickens on each diet type. To generate the results to plot, use a `for` loop go through each unique diet type, fit a `lm` of weight as a function of time, and store the slope of the regression model. 
+Use the `ChickWeights` dataset to make a scatterplot comparing the linear growth rate of chickens on each diet type. To generate the results to plot, use a `for` loop go through each unique diet type, fit a `lm` of weight as a function of time for chickens on that diet, and store the slope of the regression model in a data frame. 
+
+<!---
+```{r}
+results <- data.frame()
+for(diet in unique(ChickWeight$Diet)){
+      dietData <- ChickWeight[ChickWeight$Diet == diet,]
+      fit <- lm(weight ~ Time, data=dietData)
+      results  <- rbind(results,
+                        data.frame(diet=diet,
+                                   growth_rate=coef(fit)[2]))
+}
+plot(growth_rate ~ diet, data=results)
+```
+--> 
