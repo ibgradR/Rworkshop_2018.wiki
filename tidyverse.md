@@ -104,10 +104,10 @@ Lastly, what about binary operators -- can you use the pipe with functions like 
 
 > **EXERCISE:** Rewrite the following code using pipes:
 > ```{R}
-x <- runif(10000, 0, 100)
-x <- x ^ 2
-hist(x)
-```
+> x <- runif(10000, 0, 100)
+> x <- x ^ 2
+> hist(x)
+> ```
 
 
 
