@@ -6,16 +6,13 @@
 -   [lapply: Apply a function over a **L**ist or vector](#lapply-apply-a-function-over-a-list-or-vector)
     -   [Parallelising your code](#parallelising-your-code)
     -   [lapply: Summary](#lapply-summary)
-    -   [Exercise 2: lapply](#exercise-2-lapply)
 -   [sapply: The **S**implifier lapply](#sapply-the-simplifier-lapply)
     -   [sapply: Summary](#sapply-summary)
 -   [mapply: Apply a function over each element of **M**ultiple objects](#mapply-apply-a-function-over-each-element-of-multiple-objects)
     -   [mapply: Summary](#mapply-summary)
 -   [tapply: Apply a function over categories in your data](#tapply-apply-a-function-over-categories-in-your-data)
     -   [tapply: Summary](#tapply-summary)
-    -   [Exercise 3: tapply](#exercise-3-tapply)
 -   [by and aggregate: (other ways to) apply a function over categories of your data](#by-and-aggregate-other-ways-to-apply-a-function-over-categories-of-your-data)
-    -   [Exercise 4: by and aggregate](#exercise-4-by-and-aggregate)
     -   [by and aggregate: Summary](#by-and-aggregate-summary)
 -   [Extra information](#extra-information)
 
@@ -92,7 +89,7 @@ mymat.rowmeans
 
     ## [1]  8.5  9.5 10.5 11.5 12.5
 
-You can also think of the argument `MARGIN` as the dimension that will remain in the result. In the previous example, when we used apply with `MARGIN = 2`, the result had length 4, which is the number of **columns** in `mymat`. When we used apply which `MARGIN = 1`, the result had length 5, which is the number of **rows** in `mymat`.
+You can also think of the argument `MARGIN` as the dimension that will remain in the result. In the previous example, when we used apply with `MARGIN = 2`, the result had length 4, which is the number of **columns** in `mymat`. When we used apply with `MARGIN = 1`, the result had length 5, which is the number of **rows** in `mymat`.
 
 ------------------------------------------------------------------------
 
@@ -177,9 +174,9 @@ df.col.max
     ## letters numbers 
     ##     "E"     "5"
 
-**IMPORTANT**
+**IMPORTANT:** You can also use your own functions with all of the functions in the `*apply` family!
 
-You can also use your own functions with all of the functions in the `*apply` family!
+------------------------------------------------------------------------
 
 ### apply: Summary
 
@@ -187,9 +184,11 @@ You can also use your own functions with all of the functions in the `*apply` fa
 -   **Iteration:** over rows or columns (or other dimensions of an array)
 -   **Output:** array, matrix or vector, depending on which value is used for `MARGIN` argument
 
+------------------------------------------------------------------------
+
 ### Exercise 1: apply
 
-1.  Using `apply` and the "iris" dataset, find the column means, maximum and minimum values for each of the four floral traits. **Hint:** you might want to use `iris[,-5]`, to keep only numeric columns.
+1.  Using `apply` and the "iris" dataset, find the column means, maximum and minimum values for each of the four floral traits. **Hint:** you might want to use `iris[,-5]`, to keep only numeric columns. Or use your `NumericOnly` function from this morning!
 
 ``` r
 str(iris)
@@ -201,6 +200,25 @@ str(iris)
     ##  $ Petal.Length: num  1.4 1.4 1.3 1.5 1.4 1.7 1.4 1.5 1.4 1.5 ...
     ##  $ Petal.Width : num  0.2 0.2 0.2 0.2 0.2 0.4 0.3 0.2 0.2 0.1 ...
     ##  $ Species     : Factor w/ 3 levels "setosa","versicolor",..: 1 1 1 1 1 1 1 1 1 1 ...
+
+**SOLUTION**
+
+``` r
+col.mean <- apply(iris[,-5], MARGIN = 2, FUN = mean)
+col.max <- apply(iris[,-5], MARGIN = 2, FUN = max)
+col.min <- apply(iris[,-5], MARGIN = 2, FUN = min)
+
+# or
+apply(iris[,-5], MARGIN = 2, FUN = summary)
+
+# or
+MinMeanMax <- function(x) {
+  c(Min = min(x), Mean = mean(x), Max = max(x))
+}
+apply(iris[,-5], MARGIN = 2, FUN = MinMeanMax)
+```
+
+------------------------------------------------------------------------
 
 It turns out that this type of functions are so useful that R has built in functions that work similarly to `apply`, computing mean and sums along columns and rows. (Yes, we've been making your life harder with loops and apply all this time!)
 
@@ -258,6 +276,7 @@ myvec.plus3
     ## [1] 7
 
 ``` r
+# the above is equivalent to what's below:
 mylist = list(1,2,3,4)
 mylist.plus3 <- lapply(X = mylist, FUN = function(x){x+3}) 
 mylist.plus3
@@ -289,12 +308,12 @@ head(fake.data)
 ```
 
     ##   Species Phenotype1 Phenotype2
-    ## 1       A  0.9394117  11.724245
-    ## 2       B -1.3226610   9.536890
-    ## 3       C -0.2753874  11.946127
-    ## 4       A  1.3256823  11.461714
-    ## 5       B  0.9839657   8.622652
-    ## 6       C  0.3467653   9.700668
+    ## 1       A  0.5528569   9.915842
+    ## 2       B -0.3000565   9.411535
+    ## 3       C  0.7850672   8.625959
+    ## 4       A  2.1975715   9.707479
+    ## 5       B  0.6361838  12.097605
+    ## 6       C  1.6161490  10.803697
 
 ``` r
 fake.data.subset <- lapply(X = c("A", "B", "C"), 
@@ -308,29 +327,33 @@ str(fake.data.subset)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.939 1.326 -1.28 0.843 0.12 ...
-    ##   ..$ Phenotype2: num [1:8] 11.72 11.46 9.72 10.08 10.11 ...
+    ##   ..$ Phenotype1: num [1:8] 0.553 2.198 1.93 1.348 -1.234 ...
+    ##   ..$ Phenotype2: num [1:8] 9.92 9.71 9.29 11.47 8.06 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] -1.323 0.984 0.118 -0.757 0.825 ...
-    ##   ..$ Phenotype2: num [1:8] 9.54 8.62 10.18 8.9 10.62 ...
+    ##   ..$ Phenotype1: num [1:8] -0.3001 0.6362 -0.4424 -0.0661 -0.6524 ...
+    ##   ..$ Phenotype2: num [1:8] 9.41 12.1 11.39 9.09 9.79 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] -0.275 0.347 -0.436 0.208 0.114 ...
-    ##   ..$ Phenotype2: num [1:8] 11.95 9.7 9.99 9.9 9.7 ...
+    ##   ..$ Phenotype1: num [1:8] 0.7851 1.6161 0.0294 -0.785 0.019 ...
+    ##   ..$ Phenotype2: num [1:8] 8.63 10.8 9.93 10.73 10.73 ...
 
 ### Parallelising your code
 
-Another great feature of lapply is that is makes it really easy to parallelise your code. All new computers now contain multiple CPUs, and these can all be put to work using the parallel package.
+Another great feature of lapply is that is makes it really easy to parallelise your code. All new computers now contain multiple CPUs, and these can all be put to work using the `mclapply` function from the parallel package.
 
 ``` r
+#call the parallel package
 library("parallel")
+
+#show how many cores your computer has
 detectCores()
 ```
 
     ## [1] 4
 
 ``` r
+# call mclapply instead of lapply!
 fake.data.subset2 <- mclapply(X = c("A", "B", "C"), 
       FUN = function(x){subset(fake.data, Species == x)}, 
       mc.cores = 3)
@@ -340,16 +363,16 @@ str(fake.data.subset2)
     ## List of 3
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 1 1 1 1 1 1 1 1
-    ##   ..$ Phenotype1: num [1:8] 0.939 1.326 -1.28 0.843 0.12 ...
-    ##   ..$ Phenotype2: num [1:8] 11.72 11.46 9.72 10.08 10.11 ...
+    ##   ..$ Phenotype1: num [1:8] 0.553 2.198 1.93 1.348 -1.234 ...
+    ##   ..$ Phenotype2: num [1:8] 9.92 9.71 9.29 11.47 8.06 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 2 2 2 2 2 2 2 2
-    ##   ..$ Phenotype1: num [1:8] -1.323 0.984 0.118 -0.757 0.825 ...
-    ##   ..$ Phenotype2: num [1:8] 9.54 8.62 10.18 8.9 10.62 ...
+    ##   ..$ Phenotype1: num [1:8] -0.3001 0.6362 -0.4424 -0.0661 -0.6524 ...
+    ##   ..$ Phenotype2: num [1:8] 9.41 12.1 11.39 9.09 9.79 ...
     ##  $ :'data.frame':    8 obs. of  3 variables:
     ##   ..$ Species   : Factor w/ 3 levels "A","B","C": 3 3 3 3 3 3 3 3
-    ##   ..$ Phenotype1: num [1:8] -0.275 0.347 -0.436 0.208 0.114 ...
-    ##   ..$ Phenotype2: num [1:8] 11.95 9.7 9.99 9.9 9.7 ...
+    ##   ..$ Phenotype1: num [1:8] 0.7851 1.6161 0.0294 -0.785 0.019 ...
+    ##   ..$ Phenotype2: num [1:8] 8.63 10.8 9.93 10.73 10.73 ...
 
 ### lapply: Summary
 
@@ -357,34 +380,46 @@ str(fake.data.subset2)
 -   **Iteration:** each element of the list
 -   **Output:** list
 
-### Exercise 2: lapply
-
-1.  Using only `lapply`, create a list with the class of each element in the list `l`
-
-``` r
-n = c(2, 3, 5) 
-s = c("aa", "bb", "cc", "dd", "ee") 
-b = c(TRUE, FALSE, TRUE, FALSE, FALSE) 
-l = list(n, s, b, 3)
-l
-```
-
-    ## [[1]]
-    ## [1] 2 3 5
-    ## 
-    ## [[2]]
-    ## [1] "aa" "bb" "cc" "dd" "ee"
-    ## 
-    ## [[3]]
-    ## [1]  TRUE FALSE  TRUE FALSE FALSE
-    ## 
-    ## [[4]]
-    ## [1] 3
-
 sapply: The **S**implifier lapply
 ---------------------------------
 
-`sapply` is a wrapper function of `lapply` that will try to simplify the results into a vector, matrix or array, instead of returning a list.
+`sapply` is a wrapper function of `lapply` that will try to simplify the results into a vector, matrix or array, instead of returning a list. Compare its results to `lapply`:
+
+``` r
+lapply(X = 1:4, FUN = function(x){x+3}) 
+```
+
+    ## [[1]]
+    ## [1] 4
+    ## 
+    ## [[2]]
+    ## [1] 5
+    ## 
+    ## [[3]]
+    ## [1] 6
+    ## 
+    ## [[4]]
+    ## [1] 7
+
+``` r
+lapply(X = 1:4, FUN = function(x){matrix(c(x, x+3), nrow = 1)}) 
+```
+
+    ## [[1]]
+    ##      [,1] [,2]
+    ## [1,]    1    4
+    ## 
+    ## [[2]]
+    ##      [,1] [,2]
+    ## [1,]    2    5
+    ## 
+    ## [[3]]
+    ##      [,1] [,2]
+    ## [1,]    3    6
+    ## 
+    ## [[4]]
+    ##      [,1] [,2]
+    ## [1,]    4    7
 
 ``` r
 sapply(X = 1:4, FUN = function(x){x+3}) 
@@ -540,12 +575,12 @@ head(fake.data)
 ```
 
     ##   Species Phenotype1 Phenotype2
-    ## 1       A  0.9394117  11.724245
-    ## 2       B -1.3226610   9.536890
-    ## 3       C -0.2753874  11.946127
-    ## 4       A  1.3256823  11.461714
-    ## 5       B  0.9839657   8.622652
-    ## 6       C  0.3467653   9.700668
+    ## 1       A  0.5528569   9.915842
+    ## 2       B -0.3000565   9.411535
+    ## 3       C  0.7850672   8.625959
+    ## 4       A  2.1975715   9.707479
+    ## 5       B  0.6361838  12.097605
+    ## 6       C  1.6161490  10.803697
 
 Suppose I would like to find the mean value for phenotype 1 for each of the species. With `tapply` I can use the `INDEX =` argument to specify a vector containing the groupings by which I would like to apply the `mean` function.
 
@@ -555,18 +590,18 @@ mean.pheno1
 ```
 
     ##          A          B          C 
-    ##  0.3162326 -0.4467558  0.2154551
+    ##  0.7129575 -0.2705417  0.2586700
 
 As we have also learnt, we can write our own custom functions if none of the base functions satisfies your needs.
 
 ``` r
-my.redundant.function <- function(x){sum(x) / length(x)}
-mean.pheno1 <- tapply(X = fake.data$Phenotype1, FUN = my.redundant.function, INDEX = fake.data$Species)
+MyRedundantFunction <- function(x){sum(x) / length(x)}
+mean.pheno1 <- tapply(X = fake.data$Phenotype1, FUN = MyRedundantFunction, INDEX = fake.data$Species)
 mean.pheno1
 ```
 
     ##          A          B          C 
-    ##  0.3162326 -0.4467558  0.2154551
+    ##  0.7129575 -0.2705417  0.2586700
 
 ### tapply: Summary
 
@@ -574,23 +609,10 @@ mean.pheno1
 -   **Iteration:** list (or vector) of factors with the same length as the input vector
 -   **Output:** array or list
 
-### Exercise 3: tapply
-
-1.  Using the `iris` dataset, calculate the mean Petal.Length for each species.
-
 by and aggregate: (other ways to) apply a function over categories of your data
 -------------------------------------------------------------------------------
 
 `by` and `aggregate` are other functions that allow you to apply functions to subsets of your data. Differently from `tapply`, they both take in (most commonly) data frames, instead of vectors.
-
-### Exercise 4: by and aggregate
-
-What's the difference between the output of `by` and `aggregate`? Investigate them using `class()` and/or `str()`.
-
-``` r
-summary.by <- by(data = fake.data, INDICES = fake.data$Species, FUN = summary)
-summary.aggregate <- aggregate(x = fake.data, by = list(species = fake.data$Species), FUN = summary)
-```
 
 ### by and aggregate: Summary
 
