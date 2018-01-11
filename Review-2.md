@@ -96,6 +96,25 @@ Write a function that calculates the sales tax of a product given its price and 
 Groceries 0%, Clothes 5%, Alcohol 12 %, Other 7.5%
 Test your function!
 
+SalesTaxCalc<-function(price, category){
+  if(!is.numeric(price))
+    stop("object price must be numeric")
+  if(category == "Grocery"){
+    sales.tax <- 0
+  } else if(category == "Clothes"){
+    sales.tax <- price * 0.05
+  } else if(category == "Alcohol"){
+    sales.tax <- price * 0.12
+  } else if(category == "Other"){
+    sales.tax <- price * 0.075
+  } else
+    stop("unknown category")
+  return(sales.tax)
+}
+
+SalesTaxCalc(100, "Alcohol")
+
+
 ### 7 
 
 Using for loops and if/else commands, write a function that will create a dataframe that indicates which letters of the alphabet are vowels. Your answer should be a dataframe with 2 columns and 26 rows. One columns lists all the letters of the alphabet, the other column should be a logical vector indicating if it is a vowel or not. (Hint: the command `letters` and `any` may be useful.)
