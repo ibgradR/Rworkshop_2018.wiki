@@ -80,7 +80,7 @@ my_simulated_data_set <- scale(my_simulated_data_set, center=F, scale=T)
 mean(my_simulated_data_set)
 ```
 
-But dang, having to write `my_simulated_data_set` and `<-` over and over sure wasted a lot of time and detracted from the readability of the code. We could shorten things up with nested function calls, but then it's even harder to see what's going on, because the function names aren't in order and they're separated from their arguments:
+But dang, having to write `my_simulated_data_set` and `<-` over and over sure wasted a lot of time and detracted from the readability of the code. It was also computationally inefficient to save a bunch of intermediate variables. We could shorten things up with nested function calls, but then it's even harder to see what's going on, because the function names aren't in order and they're separated from their arguments:
 
 ```{R}
 mean(scale(na.omit(sqrt(sample(c(seq(0, 100, 5), NA), 30, replace=T))), center=F, scale=T), na.rm=T)
@@ -113,7 +113,7 @@ We'll use the built-in dataset called `storms` for this tutorial.
 
 `mutate` adds or modifies a variable, and returns the modified data frame.
 
-The `mutate` function takes 2+ arguments: a dataset, and one or more expressions creating new variables. The syntax is simple, as if all variables were in the local environment rather than part of a data frame -- no quotes, brackets, or dollar signs, just the bare variable names and an equals sign.
+The `mutate` function takes 2+ arguments: a dataset, and one or more expressions creating new variables. The syntax is simple, as if all variables were in the global environment rather than part of a data frame -- no quotes, brackets, or dollar signs, just the bare variable names and an equals sign.
 
 ```{R}
 # mutate(storms, force = wind ^ 3)
@@ -157,7 +157,9 @@ storms %>%
 # ... with 10,000 more rows
 ```
 
-**Exercise:** use `mutate` to create a new variable in the storms dataset, representing the area covered by hurricane-force winds, from the `hu_diameter` variable.
+**Exercise:** use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.
+
+If the only variables you care about moving forward are the new ones you've just created with `mutate`, you can instead use the `transmute` function, which drops all the other variables, returning a table with just the newly defined ones.
 
 
 ### select()
