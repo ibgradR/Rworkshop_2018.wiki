@@ -100,6 +100,15 @@ seq(0, 100, 5) %>%
 
 Every one of the `tidyverse` functions we'll cover takes a data frame as it's first argument, and also returns a data frame. Because of this, we can almost always link them together with a pipe, making our code cleaner to read and write.
 
+Lastly, what about binary operators -- can you use the pipe with functions like `+` or `==`? Yes indeed. Any binary operator can actually be rewritten like a traditional function call using parentheses, by using the quoted name of the function. So for example we can write `2 + 3` as `"+"(2, 3)`. This format lends itself nicely to the pipe. 
+
+> **EXERCISE:** Rewrite the following code using pipes:
+> ```{R}
+> x <- runif(10000, 0, 100)
+> x <- x ^ 2
+> hist(x)
+> ```
+
 
 
 <br>
@@ -157,7 +166,7 @@ storms %>%
 # ... with 10,000 more rows
 ```
 
-> **Exercise: use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.**
+**Exercise: use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.**
 
 
 ***
@@ -249,18 +258,20 @@ storms %>%
 10          NA          NA
 # ... with 10,000 more rows
 ```
+**EXERCISE: Using the `iris` dataset, select both the `Species` column and all columns that end with `Width`. Then get the same result in a different way, instead dropping the `Sepal.Length` and `Petal.Length` columns.**
+
 
 ***
 
 ### rename()
 
-`rename()`, changes the names of columns in your data. Just type the new name, equals, and the old name. Separate multiple renaming operations with commas. 
+`rename` changes the names of columns in your data. Just type the new name, equals, and the old name. Separate multiple renaming operations with commas. 
 
 ```{R}
 storms %>%
       select(lat, long, pressure, wind) %>%
       rename(latitude = lat,
-      longitude = long)
+             longitude = long)
 
 # A tibble: 10,010 x 4
    latitude longitude pressure  wind
