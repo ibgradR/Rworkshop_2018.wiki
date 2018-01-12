@@ -168,7 +168,6 @@ storms %>%
 
 > **Exercise:** use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.
 
-
 ***
 
 ### select()
@@ -474,6 +473,58 @@ storms %>%
 
 > **EXERCISE:** With the `storms` dataset, use `group_by` and `summarize` twice each to make a table listing the name of the longest-lasting storm (the one with the most records) in each year.
 
+
+***
+
+### multi-column operations
+
+So far we've seen how to use `mutate` and `summarize` to operate on one column at a time. But often, we might want to apply the same function to many columns at once -- say, if we wanted to scale several variables, or take the mean of each of variable. To do this, `dplyr` offers us the `mutate_all()`, `mutate_if()`, and `mutate_at()` functions, as well as corresponding versions of `summarize`.
+
+E.g. to rescale several variables at once using `mutate_at`:
+
+```{R}
+storms %>%
+      select(name, wind, pressure) %>%
+      mutate_at(vars(wind, pressure), scale)
+
+# A tibble: 10,010 x 3
+    name       wind  pressure
+   <chr>      <dbl>     <dbl>
+ 1   Amy -1.0870203 1.0688773
+ 2   Amy -1.0870203 1.0688773
+ 3   Amy -1.0870203 1.0688773
+ 4   Amy -1.0870203 1.0688773
+ 5   Amy -1.0870203 1.0176393
+ 6   Amy -1.0870203 1.0176393
+ 7   Amy -1.0870203 0.9664014
+ 8   Amy -0.8962816 0.7102115
+ 9   Amy -0.7055428 0.6077356
+10   Amy -0.5148041 0.5052596
+# ... with 10,000 more rows
+```
+
+Or to take the average and max of all variables in the `iris` dataset, for each species:
+
+```{R}
+iris %>%
+      group_by(Species) %>%
+      summarize_all(funs(mean, max)) %>%
+      str()
+
+Classes ‘tbl_df’, ‘tbl’ and 'data.frame':	3 obs. of  9 variables:
+ $ Species          : Factor w/ 3 levels "setosa","versicolor",..: 1 2 3
+ $ Sepal.Length_mean: num  5.01 5.94 6.59
+ $ Sepal.Width_mean : num  3.43 2.77 2.97
+ $ Petal.Length_mean: num  1.46 4.26 5.55
+ $ Petal.Width_mean : num  0.246 1.326 2.026
+ $ Sepal.Length_max : num  5.8 7 7.9
+ $ Sepal.Width_max  : num  4.4 3.4 3.8
+ $ Petal.Length_max : num  1.9 5.1 6.9
+ $ Petal.Width_max  : num  0.6 1.8 2.5
+```
+
+> **EXERCISE:** Make a table of the [minimum, median, and maximum] of [`wind` and `pressure`] (6 new variables total) for every unique combination of `month` and `status` in the `storms` dataset.
+
 ***
 
 <br>
@@ -552,7 +603,9 @@ Joining, by = "name"
 3  Paul Beatles   bass
 ```
 
-**EXERCISE:** join the `band_members` dataset to the `babynames` dataset, to create a dataset charting the popularity of these three names over time. First you'll need to `install.pacakges("babynames"); library(babynames)`.
+> **EXERCISE:** join the `band_members` dataset to the `babynames` dataset, to create a dataset charting the popularity of these three names over time. First you'll need to `install.pacakges("babynames"); library(babynames)`.
+
+
 
 
 
@@ -784,3 +837,9 @@ nasa %>%
 # ... with 566 more rows
 ```
 
+
+
+
+Challenge Exercise:
+
+> Use a combination of the `storms` dataset and the `babynames` dataset (which you can get using `install.pacakges("babynames"); library(babynames)`) to test whether major hurricanes cause a downtick in the popularity of those hurricane names being used for babies.
