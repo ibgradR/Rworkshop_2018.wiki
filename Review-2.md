@@ -96,6 +96,7 @@ Write a function that calculates the sales tax of a product given its price and 
 Groceries 0%, Clothes 5%, Alcohol 12 %, Other 7.5%
 Test your function!
 
+<!---
 SalesTaxCalc<-function(price, category){
   if(!is.numeric(price))
     stop("object price must be numeric")
@@ -113,7 +114,7 @@ SalesTaxCalc<-function(price, category){
 }
 
 SalesTaxCalc(100, "Alcohol")
-
+-->
 
 ### 7 
 
