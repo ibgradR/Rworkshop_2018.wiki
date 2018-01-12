@@ -67,7 +67,7 @@ for(i in 1:1000){
 hist(sapply(dice.rolls, length))
 -->
 
-### 4
+### 4 \*\*
 
 You are following a population of 80 adult trees and you expect that forty percent of the population dies every year. Create a vector with the number of trees you expect to find a live every year. For how many years do you expect the population to exist (have more than one individual)?
 
@@ -82,7 +82,7 @@ p
 t
 -->
 
-### 5
+### 5 \*\*\*
 
 Populate a 5x5 matrix `mat` with random generated numbers. Use loops to extract the upper off diagonal of `mat`.
 
@@ -91,7 +91,7 @@ mat<-matrix(1:25, ncol=5)
 mat
 
 for(i in 1:nrow(mat)){
-  for(j in i:ncol(mat)){
+  for(j in i+1:ncol(mat)){
     cat(mat[i,j], "\t") #print(mat[i,j]) would work for what was asked
   }
   cat("\n")
@@ -275,7 +275,7 @@ plot(x = babynames$year[babynames$name=="Debora"],
 ```
 -->
 
-#### 13.5 
+#### 13.5 \*\*
 
 - Make a vector with your name and the names of two other students. 
 - Subset the babynames data frame, keeping only data about those names. 
@@ -289,9 +289,9 @@ tapply(X = groupnames$n, INDEX = groupnames$name, FUN = sum)
 ```
 -->
 
-### 14
+### 14 \*
 
-Create a list of mean `Petal.Length` for each of the species in the dataset `iris`. (Hint: What should you be iterating over?)
+Create a list of mean `Petal.Length` for each of the species in the dataset `iris`.
 
 <!---
 ```{r}
@@ -307,7 +307,7 @@ mean.petal.length <- lapply(X = species,
 ```
 -->
 
-### 15 
+### 15 \*
 
 Using the `iris` dataset and writing your own function, calculate the difference in mean `Petal.Length` for each species with the mean `Petal.Length` across all species
 
