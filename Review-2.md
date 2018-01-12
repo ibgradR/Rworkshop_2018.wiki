@@ -1,7 +1,9 @@
 #### Difficulty level:
 
 \* Fair
+
 \*\* Hard
+
 \*\*\* Challenge!
 
 ### 1
