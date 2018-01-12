@@ -44,3 +44,4 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
 
 # Extra Resources
 https://www.r-bloggers.com/strategies-to-speedup-r-code/
+https://www.manning.com/books/r-in-action-second-edition
