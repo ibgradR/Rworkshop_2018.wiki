@@ -166,7 +166,7 @@ storms %>%
 # ... with 10,000 more rows
 ```
 
-**Exercise: use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.**
+> **Exercise:** use `mutate` to create a new variable in the storms dataset, representing the *area* covered by hurricane-force winds, from the `hu_diameter` variable. Do the same for the area covered by tropical storm-force winds, from the `ts_diameter` variable. Finally, create a third new variable that's the ratio of these two areas.
 
 
 ***
@@ -258,7 +258,7 @@ storms %>%
 10          NA          NA
 # ... with 10,000 more rows
 ```
-**EXERCISE: Using the `iris` dataset, select both the `Species` column and all columns that end with `Width`. Then get the same result in a different way, instead dropping the `Sepal.Length` and `Petal.Length` columns.**
+> **EXERCISE:** Using the `iris` dataset, select both the `Species` column and all columns that end with `Width`. Then get the same result in a different way, instead dropping the `Sepal.Length` and `Petal.Length` columns.
 
 
 ***
@@ -343,11 +343,11 @@ storms %>%
 17   Chris  2012     6    21    12  40.5 -43.9 hurricane        1    75      974    149.6014     34.5234
 18   Chris  2012     6    21    18  41.9 -42.9 hurricane        1    70      975    149.6014     28.7695
 ```
-
+***
 
 ### arrange()
 
-`arrange` sorts rows based on values in one or more columns. Pretty straightforward. To arrange in descending order, simply wrap the variable name in `desc()`.
+`arrange` sorts rows based on values in one or more columns, with column names separated by columns. Pretty straightforward. To arrange in descending order, simply wrap the variable name in `desc()`.
 
 ```{R}
 storms %>%
@@ -388,7 +388,9 @@ storms %>%
 10   David  1979     8    31    18  17.9 -69.7 hurricane        5   150      926          NA          NA
 # ... with 10,000 more rows
 ```
+> **EXERCISE:** Filter the `storms` dataset to include only observations of hurricane "Katrina" that are category 2 or greater, and then arrange them in descending order of wind speed. 
 
+***
 
 ### group_by()
 
@@ -416,7 +418,7 @@ storms %>%
 10   Amy  1975     6    29     6  34.0 -74.8      tropical storm        0    40 0.7000000          NA          NA 0.6666667
 # ... with 10,000 more rows
 ```
-
+***
 
 ### summarize()
 
@@ -470,8 +472,9 @@ storms %>%
 # ... with 188 more rows
 ```
 
-**EXERCISE:** use `group_by` and `summarize` twice each to make a table listing the name of the longest-lasting storm (the one with the most records) in each year.
+> **EXERCISE:** With the `storms` dataset, use `group_by` and `summarize` twice each to make a table listing the name of the longest-lasting storm (the one with the most records) in each year.
 
+***
 
 <br>
 
