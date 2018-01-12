@@ -60,8 +60,8 @@ The pipe lets you link function calls together, automatically inserting the resu
 sqrt(10)
 10 %>% sqrt()
 
-c(2, 7, 4)
-2 %>% c(7, 4)
+x <- c(2, 7, 4)
+x <- 2 %>% c(7, 4)
 ```
 
 What if you want to pipe something into an argument that is not the first argument of the function? No problem, just insert a dot where you want the piped expression to go:
