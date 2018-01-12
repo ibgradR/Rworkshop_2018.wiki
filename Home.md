@@ -47,6 +47,8 @@ A great [introductory resource](https://www.manning.com/books/r-in-action-second
 
 R [style guide](http://style.tidyverse.org/): good code is beautiful code!
 
+`tidyverse` [cheat sheets](https://www.rstudio.com/resources/cheatsheets/)
+
 [Find packages](https://cran.r-project.org/web/views/) by field
 
 [Speed up your code](https://www.r-bloggers.com/strategies-to-speedup-r-code/)
