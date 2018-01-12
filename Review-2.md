@@ -1,3 +1,9 @@
+#### Difficulty level:
+
+\* Fair
+\*\* Hard
+\*\*\* Challenge!
+
 ### 1
 Write a function that will take each element in a vector, substract off the mean, then divide by the standard deviation (i.e. centering and scaling your values). Then use the `runif` and `rnorm` functions to generate vectors >100 numbers. Use your function on these 2 vectors and make a histogram of the scaled values. 
 <!---
@@ -218,7 +224,7 @@ library(babynames)
 str(babynames)
 ```
 
-#### 13.1 
+#### 13.1 \*
 
 How many people with your name were born in the US between 1880 and 2015?
 
@@ -228,7 +234,7 @@ sum(babynames[babynames$name=="Debora", "n"])
 ```
 -->
 
-#### 13.2 
+#### 13.2 \*
 
 How many people with your name were born in the US in the year you were born?
 
@@ -238,7 +244,7 @@ sum(babynames$n[babynames$name=="Debora" & babynames$year==1988])
 ```
 -->
 
-#### 13.3 
+#### 13.3 \*\*
 
 The proportion (`$prop`) of names per year doesn't seem to sum to one. What is going on? What does the column `prop` represent? **Hint:** The aggregate function might help you:
 
@@ -254,7 +260,7 @@ aggregate(x = babynames$prop, by = list(babynames$year, babynames$sex), FUN = su
 ```
 -->
 
-#### 13.4 
+#### 13.4 \*\*
 
 Make a plot showing the proportion of babies with your name per year.
 
