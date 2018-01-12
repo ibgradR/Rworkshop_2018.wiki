@@ -1,6 +1,6 @@
 #### Difficulty level:
 
-\* Fair
+\* Easy
 
 \*\* Hard
 
