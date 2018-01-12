@@ -51,7 +51,7 @@ for(i in 1:length(color)){
 ```
 -->
 
-### 3
+### 3 \*\*\*
 
 Lets simulate you are rolling a ten sided die until you get 10, but you want to keep track of all the numbers sampled. To do that, create a vector representing the sequence of dice rolls. The length of the vector is indetermined, it contains only the integers 1 to 10 and number 10 appears only once (the last roll of the die). Repeat this process 1000 times, storing the vectors in a list and then plot a histogram of vector lengths.
 
@@ -98,7 +98,7 @@ for(i in 1:nrow(mat)){
 }
 -->
 
-### 6
+### 6 \*
 
 Write a function that calculates the sales tax of a product given its price and category. Use the following rates: 
 Groceries 0%, Clothes 5%, Alcohol 12 %, Other 7.5%
@@ -124,7 +124,7 @@ SalesTaxCalc<-function(price, category){
 SalesTaxCalc(100, "Alcohol")
 -->
 
-### 7 
+### 7 \*
 
 Using for loops and if/else commands, write a function that will create a dataframe that indicates which letters of the alphabet are vowels. Your answer should be a dataframe with 2 columns and 26 rows. One columns lists all the letters of the alphabet, the other column should be a logical vector indicating if it is a vowel or not. (Hint: the command `letters` and `any` may be useful.)
 <!---
@@ -146,7 +146,7 @@ df.letters
 -->
 
 
-### 8
+### 8 
 
 You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function. Example output: `You owe $26.11 plus a 18% tip of $4.7`
 <!---
@@ -162,7 +162,7 @@ dinner.function(bill= 78.32, people= 3, percent= 18)
 ```
 -->
 
-### 9
+### 9 \*\*\*
 Using the `Titanic` dataset write a loop to create a data frame that contains the survival frequency of adult males, adult females, child males and child females. (Hint: the `Titanic` data needs to be converted to a data frame first using `as.data.frame`)
 
 <!---
