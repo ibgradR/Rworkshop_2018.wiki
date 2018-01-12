@@ -14,8 +14,10 @@ Modify tables (`dplyr`):
 * `mutate()` adds or modifies a column.
 * `select()` subsets columns by name.
 * `filter()` subsets rows based on logical conditions.
+* `group_by()` partitions a data frame into groups for further analysis.
 * `summarize()` calculates statistics across multiple rows.
 * `arrange()` sorts by column values.
+* `do()` performs any arbitrary operation on a grouped dataset.
 
 Join tables (`dplyr`):
 
@@ -393,7 +395,7 @@ storms %>%
 
 ### group_by()
 
-Many analyses require performing the same operation on many subsets of your data. `dplyr` makes this easy with the `group_by` function, which creates a "grouped" table -- essentially, the original table is partitioned into multiple smaller tables based on the value of one or more variables. When we then operate on the grouped table (e.g. using `mutate` as below) the operation is applied individually within each group rather than on the entire dataset.
+Many analyses require performing the same operation on many subsets of your data. `dplyr` makes this easy with the `group_by` function, which creates a "grouped" table -- essentially, the original table is partitioned into multiple smaller tables based on the value of one or more variables. When we then operate on the grouped table (e.g. using `mutate` or `filter` in the two examples below) the operation is applied individually within each group rather than on the entire dataset.
 
 ```{R}
 storms %>%
@@ -417,6 +419,29 @@ storms %>%
 10   Amy  1975     6    29     6  34.0 -74.8      tropical storm        0    40 0.7000000          NA          NA 0.6666667
 # ... with 10,000 more rows
 ```
+
+```{R}
+storms %>%
+      group_by(year, status) %>%
+      filter(wind == max(wind, na.rm=T))
+
+# A tibble: 2,087 x 13
+# Groups:   year, status [123]
+    name  year month   day  hour   lat  long              status category  wind pressure ts_diameter hu_diameter
+   <chr> <dbl> <dbl> <int> <dbl> <dbl> <dbl>               <chr>    <ord> <int>    <int>       <dbl>       <dbl>
+ 1   Amy  1975     6    28    18  34.0 -77.0 tropical depression       -1    30     1006          NA          NA
+ 2   Amy  1975     6    30    12  35.9 -70.5      tropical storm        0    60      987          NA          NA
+ 3   Amy  1975     6    30    18  36.2 -70.2      tropical storm        0    60      987          NA          NA
+ 4   Amy  1975     7     1     0  36.2 -69.8      tropical storm        0    60      984          NA          NA
+ 5   Amy  1975     7     1     6  36.2 -69.4      tropical storm        0    60      984          NA          NA
+ 6   Amy  1975     7     1    12  36.2 -68.3      tropical storm        0    60      984          NA          NA
+ 7   Amy  1975     7     1    18  36.7 -67.2      tropical storm        0    60      984          NA          NA
+ 8   Amy  1975     7     2     0  37.4 -66.7      tropical storm        0    60      984          NA          NA
+ 9   Amy  1975     7     2     6  37.3 -65.9      tropical storm        0    60      984          NA          NA
+10   Amy  1975     7     2    12  37.3 -65.1      tropical storm        0    60      981          NA          NA
+# ... with 2,077 more rows
+```
+
 ***
 
 ### summarize()
@@ -524,6 +549,89 @@ Classes ‘tbl_df’, ‘tbl’ and 'data.frame':	3 obs. of  9 variables:
 ```
 
 > **EXERCISE:** Make a table of the [minimum, median, and maximum] of [`wind` and `pressure`] (6 new variables total) for every unique combination of `month` and `status` in the `storms` dataset.
+
+
+***
+
+### do()
+
+So there's a lot of stuff we've learned so far that you can do on grouped data frames with `dplyr`: mutating, summarizing, filtering, arranging, sampling. But if you want to do something not covered by one of these included functions, `dplyr` still has you covered -- you can use the `do()` function do perform arbitrary operations on each group of a grouped data frame. The most common use case is to run a statistical test, like `lm()` or `t.test()` for each group.
+
+Let's say we wanted to fit a linear model on each storm in the `storms` dataset, with wind speed as a function of pressure. If we wrap an expression in `do()` that works on a data frame, it will be evaluated on each group of a grouped dataset. We have two choices for how to format the output: write a named expression that will be returned as a list, or write an expression that returns a data frame. 
+
+Here's an example of the first way -- the output isn't much to look at, but each row of the `fit` variable is a linear model object that we could later extract and process.
+
+```{R}
+storms %>%
+      group_by(name) %>%
+      do(fit = lm(wind ~ pressure, data = .))
+
+# A tibble: 198 x 2
+       name      fit
+ *    <chr>   <list>
+ 1 AL011993 <S3: lm>
+ 2 AL012000 <S3: lm>
+ 3 AL021992 <S3: lm>
+ 4 AL021994 <S3: lm>
+ 5 AL021999 <S3: lm>
+ 6 AL022000 <S3: lm>
+ 7 AL022001 <S3: lm>
+ 8 AL022003 <S3: lm>
+ 9 AL022006 <S3: lm>
+10 AL031987 <S3: lm>
+# ... with 188 more rows
+```
+
+Here are two ways to execute the second approach. One returns a data frame of each model's slope, while the other uses the `tidy` function from the `broom` package to convert the linear model into a data frame that includes a bunch of statistics.
+
+```{R}
+storms %>%
+      group_by(name) %>%
+      do(data.frame(slope = lm(wind ~ pressure, data = .)$coefficients[2])) %>%
+      arrange(desc(name))
+
+# A tibble: 198 x 2
+# Groups:   name [198]
+    name      slope
+   <chr>      <dbl>
+ 1  Zeta -1.6802775
+ 2 Wilma -1.0536244
+ 3 Vince -2.4756335
+ 4   Two  0.2127660
+ 5  Tony -2.2093023
+ 6 Tomas -2.0837490
+ 7   Ten -0.2764423
+ 8 Tanya -1.2124134
+ 9 Tammy -4.4418605
+10  Stan -1.4790519
+# ... with 188 more rows
+```
+
+```{R}
+library(broom)
+storms %>%
+      group_by(name) %>%
+      do(tidy(lm(wind ~ pressure, data = .))) %>%
+      arrange(desc(name))
+
+# A tibble: 394 x 6
+# Groups:   name [198]
+    name        term    estimate   std.error  statistic      p.value
+   <chr>       <chr>       <dbl>       <dbl>      <dbl>        <dbl>
+ 1  Zeta (Intercept) 1725.276168  48.3725880  35.666402 1.655303e-25
+ 2  Zeta    pressure   -1.680277   0.0483767 -34.733200 3.510792e-25
+ 3 Wilma (Intercept) 1097.281046  46.3471012  23.675290 6.479305e-26
+ 4 Wilma    pressure   -1.053624   0.0485409 -21.705911 1.899164e-24
+ 5 Vince (Intercept) 2509.968811 258.3990010   9.713539 1.054070e-05
+ 6 Vince    pressure   -2.475634   0.2593032  -9.547253 1.198306e-05
+ 7   Two (Intercept) -185.489362 153.5014674  -1.208388 2.484201e-01
+ 8   Two    pressure    0.212766   0.1520312   1.399489 1.850738e-01
+ 9  Tony (Intercept) 2252.596899 336.6769667   6.690677 5.427112e-05
+10  Tony    pressure   -2.209302   0.3356688  -6.581793 6.218823e-05
+# ... with 384 more rows
+```
+
+> **EXERCISE:** Using the `iris` dataset, create a new variable representing the difference between each sample's `Petal.Width` and the overall mean of that variable, and then group the dataset by `Species` and use `do()` to perform a `t.test()` for each species to get a p-value indicating whether it has petal widths significantly different from the mean.
 
 ***
 
@@ -799,7 +907,7 @@ nasa %>%
 # ... with 41,462 more rows
 ```
 
-**EXERCISE:** Use these `tidyr` functions to recreate one of the alternative formats for the `iris` dataset given in the example at the beginning of this section. Since spreading and gathering requires that each row be uniquely identifiable, start by first adding an "ID" column before reshaping the data frame.
+> **EXERCISE:** Use these `tidyr` functions to recreate one of the alternative formats for the `iris` dataset given in the example at the beginning of this section. Since spreading and gathering requires that each row be uniquely identifiable, start by first adding an "ID" column before reshaping the data frame.
 
 <br>
 
