@@ -43,5 +43,10 @@ The schedule is still tentative, but we hope it gives a rough idea of the ground
     * Advanced data manipulation with `dplyr` and `tidyr`
 
 # Extra Resources
-https://www.r-bloggers.com/strategies-to-speedup-r-code/
-https://www.manning.com/books/r-in-action-second-edition (you can check it out of the [library](http://oskicat.berkeley.edu/search~S1?/Xr+in+action&searchscope=1&SORT=D/Xr+in+action&searchscope=1&SORT=D&SUBKEY=r+in+action/1%2C4816%2C4816%2CB/frameset&FF=Xr+in+action&searchscope=1&SORT=D&1%2C1%2C)!)
+A great [introductory resource](https://www.manning.com/books/r-in-action-second-edition) (you can check it out of the [library](http://oskicat.berkeley.edu/search~S1?/Xr+in+action&searchscope=1&SORT=D/Xr+in+action&searchscope=1&SORT=D&SUBKEY=r+in+action/1%2C4816%2C4816%2CB/frameset&FF=Xr+in+action&searchscope=1&SORT=D&1%2C1%2C)!)
+
+R [style guide](http://style.tidyverse.org/): good code is beautiful code!
+
+[Find packages](https://cran.r-project.org/web/views/) by field
+
+[Speed up your code](https://www.r-bloggers.com/strategies-to-speedup-r-code/)
