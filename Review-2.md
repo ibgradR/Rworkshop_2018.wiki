@@ -149,7 +149,7 @@ df.letters
 ### 8 
 
 You like to eat at restaurants and want to more easily be able to split the bill among friends and calculate how much of a tip to leave. Write a function that will determine each person's share of the bill and how much tip to leave for a given percent (make sure to round to 2 digits). Use the `message` command to display the output of the function. Example output: `You owe $26.11 plus a 18% tip of $4.7`
-<!---
+
 ```{R}
 dinner.function <- function(bill, people, percent){
   share <- round(bill/people, 2)
@@ -160,12 +160,12 @@ dinner.function <- function(bill, people, percent){
 dinner.function(bill= 78.32, people= 3, percent= 18)
 
 ```
--->
+
 
 ### 9 \*\*\*
 Using the `Titanic` dataset write a loop to create a data frame that contains the survival frequency of adult males, adult females, child males and child females. (Hint: the `Titanic` data needs to be converted to a data frame first using `as.data.frame`)
 
-<!---
+
 ```{R}
 data(Titanic)
 titanic.df <- as.data.frame(Titanic)
@@ -192,7 +192,7 @@ for(i in 1:length(Sex)){
 survival.df
 
 ```
--->
+
 ### 10
 **Run a t-test** to determine whether
     average storm wind speed (recorded in the R `storms` dataset) differs significantly between the years 1975-1985 and 2005-2015. You will need the code below to clean the data such that each
@@ -230,21 +230,21 @@ str(babynames)
 
 How many people with your name were born in the US between 1880 and 2015?
 
-<!---
+
 ```{R}
 sum(babynames[babynames$name=="Debora", "n"])
 ```
--->
+
 
 #### 13.2 \*
 
 How many people with your name were born in the US in the year you were born?
 
-<!---
+
 ```{R}
 sum(babynames$n[babynames$name=="Debora" & babynames$year==1988])
 ```
--->
+
 
 #### 13.3 \*\*
 
@@ -254,26 +254,26 @@ The proportion (`$prop`) of names per year doesn't seem to sum to one. What is g
 aggregate(x = babynames$prop, by = list(babynames$year), FUN = sum)
 ```
 
-<!---
+
 ```{R}
 aggregate(x = babynames$prop, by = list(babynames$year, babynames$sex), FUN = sum)
 # prop is the proportion of babies of a given sex with that name, per year. 
 # that still doesn't sum to 1 because this table excludes names that occured less than 5 times that year.
 ```
--->
+
 
 #### 13.4 \*\*
 
 Make a plot showing the proportion of babies with your name per year.
 
-<!---
+
 ```{R}
 plot(x = babynames$year[babynames$name=="Debora"], 
      y = babynames$prop[babynames$name=="Debora"])
 # You'll learn how to do nicer plots on Friday
 # There's sometimes two points for the same year, 
 ```
--->
+
 
 #### 13.5 \*\*
 
@@ -281,19 +281,19 @@ plot(x = babynames$year[babynames$name=="Debora"],
 - Subset the babynames data frame, keeping only data about those names. 
 - Use `tapply` to find out who has the most common name.
 
-<!---
+
 ```{R}
 namelist <- c("Debora", "Daniel", "Benjamin")
 groupnames <- subset(babynames, name %in% namelist)
 tapply(X = groupnames$n, INDEX = groupnames$name, FUN = sum)
 ```
--->
+
 
 ### 14 \*
 
 Create a list of mean `Petal.Length` for each of the species in the dataset `iris`.
 
-<!---
+
 ```{r}
 head(iris)
 species <- unique(iris$Species)
@@ -305,26 +305,26 @@ mean.petal.length <- lapply(X = species,
 #mean.petal.lenght <- lapply(X = species, 
 #                            FUN = function(sp){mean(iris[iris$Species==sp,"Petal.Length"])})
 ```
--->
+
 
 ### 15 \*
 
 Using the `iris` dataset and writing your own function, calculate the difference in mean `Petal.Length` for each species with the mean `Petal.Length` across all species
 
-<!---
+
 ```{r}
 all.mean <- mean(iris$Petal.Length)
 calculate.mean.diff <- function(x){mean(x)-all.mean}
 tapply(iris$Petal.Length, iris$Species, calculate.mean.diff)
 ```
---> 
+
 
 
 ### 16
 
 Use the `ChickWeights` dataset to make a scatterplot comparing the linear growth rate of chickens on each diet type. To generate the results to plot, use a `for` loop go through each unique diet type, fit a `lm` of weight as a function of time for chickens on that diet, and store the slope of the regression model in a data frame. 
 
-<!---
+
 ```{r}
 results <- data.frame()
 for(diet in unique(ChickWeight$Diet)){
@@ -336,4 +336,4 @@ for(diet in unique(ChickWeight$Diet)){
 }
 plot(growth_rate ~ diet, data=results)
 ```
---> 
+
