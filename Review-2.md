@@ -8,7 +8,7 @@
 
 ### 1
 Write a function that will take each element in a vector, substract off the mean, then divide by the standard deviation (i.e. centering and scaling your values). Then use the `runif` and `rnorm` functions to generate vectors >100 numbers. Use your function on these 2 vectors and make a histogram of the scaled values. 
-<!---
+
 ```{R}
 
 ## Write function
@@ -28,14 +28,14 @@ hist(unif.vec)
 hist(norm.vec)
 
 ```
--->
+
 
 
 
 ### 2
 
 Write a for loop that will populate a data.frame of dimensions 3x3 with all the unique combinations of red, green, blue and small, medium, and large
-<!---
+
 ```{R}
 
 ## Answer
@@ -49,13 +49,13 @@ for(i in 1:length(color)){
   }
 }
 ```
--->
+
 
 ### 3 \*\*\*
 
 Lets simulate you are rolling a ten sided die until you get 10, but you want to keep track of all the numbers sampled. To do that, create a vector representing the sequence of dice rolls. The length of the vector is indetermined, it contains only the integers 1 to 10 and number 10 appears only once (the last roll of the die). Repeat this process 1000 times, storing the vectors in a list and then plot a histogram of vector lengths.
 
-<!---
+
 dice.rolls <- list(NA)
 for(i in 1:1000){
   d <- sample(x=1:10, size=1)
@@ -65,13 +65,13 @@ for(i in 1:1000){
   dice.rolls[[i]] <- d
 }
 hist(sapply(dice.rolls, length))
--->
+
 
 ### 4 \*\*
 
-You are following a population of 80 adult trees and you expect that forty percent of the population dies every year. Create a vector with the number of trees you expect to find a live every year. For how many years do you expect the population to exist (have more than one individual)?
+You are following a population of 80 adult trees and you expect that forty percent of the population dies every year. Create a vector with the number of trees you expect to find alive every year. For how many years do you expect the population to exist (have more than one individual)?
 
-<!---
+
 p <- 80
 t <- 1
 while(p[t]>1){
@@ -80,13 +80,13 @@ while(p[t]>1){
 }
 p
 t
--->
+
 
 ### 5 \*\*\*
 
 Populate a 5x5 matrix `mat` with random generated numbers. Use loops to extract the upper off diagonal of `mat`.
 
-<!---
+
 mat<-matrix(1:25, ncol=5)
 mat
 
@@ -96,7 +96,7 @@ for(i in 1:nrow(mat)){
   }
   cat("\n")
 }
--->
+
 
 ### 6 \*
 
@@ -104,7 +104,7 @@ Write a function that calculates the sales tax of a product given its price and 
 Groceries 0%, Clothes 5%, Alcohol 12 %, Other 7.5%
 Test your function!
 
-<!---
+
 SalesTaxCalc<-function(price, category){
   if(!is.numeric(price))
     stop("object price must be numeric")
@@ -122,12 +122,12 @@ SalesTaxCalc<-function(price, category){
 }
 
 SalesTaxCalc(100, "Alcohol")
--->
+
 
 ### 7 \*
 
 Using for loops and if/else commands, write a function that will create a dataframe that indicates which letters of the alphabet are vowels. Your answer should be a dataframe with 2 columns and 26 rows. One columns lists all the letters of the alphabet, the other column should be a logical vector indicating if it is a vowel or not. (Hint: the command `letters` and `any` may be useful.)
-<!---
+
 ```{R}
 
 df.letters <- data.frame(letter= letters, vowel= rep(NA, 26), stringsAsFactors = FALSE)
@@ -143,7 +143,7 @@ for(i in 1:length(letters)){
 df.letters
 
 ```
--->
+
 
 
 ### 8 
